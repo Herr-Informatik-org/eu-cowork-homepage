@@ -418,8 +418,9 @@ function prefixLinks(html, lang) {
       return `href="/docs/${lang}${rest}"`;
     }
     if (NO_PREFIX.some(p => href === p || href.startsWith(p))) return full;
-    if (href.startsWith(`/${lang}/`) || href === `/${lang}`) return full;
-    const clean = href === '/' ? '' : href;
+    if (href.startsWith(`/${lang}/`) || href === `/${lang}` || href.startsWith(`/${lang}#`) || href.startsWith(`/${lang}?`)) return full;
+    // "/#anker" wird "/en#anker": /en/ leitet per 308 auf /en um.
+    const clean = href === '/' ? '' : /^\/[#?]/.test(href) ? href.slice(1) : href;
     return `href="/${lang}${clean}"`;
   });
 }

@@ -45,17 +45,25 @@ const GENERISCH = 'kisuno-og.png';
 /* --------------------------------- Farben ---------------------------------
    Alle Werte stammen aus assets/content.css, damit die Karte dieselbe
    Handschrift traegt wie die Seite, auf die sie zeigt. */
+/* Seit 15.12.2026 dunkel wie der Hero der Startseite (Landing.dc.html,
+   .k-hero und .k-sky): Nachthimmel #04070F, Licht in Petrol, Blau und
+   Flieder aus der App-Palette, die letzte Schlagzeilenzeile im selben
+   Verlauf wie .k-hero-h1c. Die Website startet dunkel; die Karte soll
+   aussehen wie das, was man nach dem Tippen sieht. */
 const C = {
-  bg:      '#FAFAF7',  /* --c-bg,       Knochenweiss */
-  ink:     '#0B1E33',  /* --c-ink       */
-  body:    '#41505E',  /* --c-body      */
-  eu700:   '#12326B',  /* --c-eu-700    */
-  eu500:   '#2E6C86',  /* --c-eu-500    */
-  ice300:  '#A5D8E6',  /* --c-ice-300   */
-  iceTint: '#EAF3F7',  /* --c-ice-tint  */
-  gold:    '#F4C542',  /* --c-gold-500  */
-  line:    '#E7ECF0',  /* --c-line      */
-  surface: '#FFFFFF'   /* --c-surface   */
+  night:   '#04070F',  /* .k-hero background */
+  sky1:    '#050B18',  /* .k-sky Verlauf oben */
+  sky2:    '#03060D',  /* .k-sky Verlauf unten */
+  ink:     '#F2F6FA',  /* .k-hero-h1 */
+  body:    '#C9D5E1',  /* .k-hero-sub, rgb(242 246 250 / .72) auf Nacht */
+  soft:    '#9AAEC2',  /* --c-body-soft dunkel */
+  petrol:  '#2E6C86',  /* --ambient-1 der App */
+  blue:    '#3F7CC9',  /* --ambient-2 / --glow-2 */
+  deep:    '#12326B',  /* --ambient-3 */
+  lilac:   '#7068B5',  /* .k-sky zweites Licht */
+  ice:     '#A5D8E6',  /* --glow-1 */
+  mid:     '#6FA8D6',  /* Mitte des Verlaufs von .k-hero-h1c */
+  violet:  '#A79ED6'   /* --glow-3 hell */
 };
 
 /* --------------------------------- Inhalt ---------------------------------
@@ -93,38 +101,38 @@ const C = {
 const CONTENT = {
   de: {
     sub: [
-      'Ein Chat für Ihre Firma: Fragen, Recherche, Dateien.',
-      'Verbunden mit Ihren eigenen Daten. Betrieben in der Schweiz.'
+      'Betrieben in der Schweiz, verbunden mit Ihren Daten.',
+      'GPT, Claude, GLM, Kimi und DeepSeek über einen Zugang.'
     ],
-    badges: ['Rechenzentrum Schweiz', 'Quellcode folgt demnächst', 'revDSG & DSGVO']
+    badges: ['Rechenzentrum Schweiz', 'Kein Training auf Ihren Daten', 'revDSG & DSGVO']
   },
   en: {
     sub: [
-      'A chat for your company: questions, research, files.',
-      'Connected to your own data. Operated in Switzerland.'
+      'Operated in Switzerland, connected to your data.',
+      'GPT, Claude, GLM, Kimi and DeepSeek through one access.'
     ],
-    badges: ['Swiss data centre', 'Source code coming soon', 'revDSG & GDPR']
+    badges: ['Swiss data centre', 'No training on your data', 'revDSG & GDPR']
   },
   fr: {
     sub: [
-      'Un chat pour votre entreprise : questions, recherche, fichiers.',
-      'Relié à vos propres données. Exploité en Suisse.'
+      'Exploitée en Suisse, reliée à vos données.',
+      'GPT, Claude, GLM, Kimi et DeepSeek via un seul accès.'
     ],
-    badges: ['Centre de données suisse', 'Code source à venir', 'nLPD & RGPD']
+    badges: ['Centre de données suisse', 'Aucun entraînement sur vos données', 'nLPD & RGPD']
   },
   it: {
     sub: [
-      'Una chat per la sua azienda: domande, ricerca, file.',
-      'Collegata ai suoi dati. Gestita in Svizzera.'
+      'Gestita in Svizzera, collegata ai vostri dati.',
+      'GPT, Claude, GLM, Kimi e DeepSeek con un unico accesso.'
     ],
-    badges: ['Data center svizzero', 'Codice sorgente in arrivo', 'nLPD & GDPR']
+    badges: ['Data center svizzero', 'Nessun addestramento sui vostri dati', 'nLPD & GDPR']
   },
   es: {
     sub: [
-      'Un chat para su empresa: preguntas, búsqueda, archivos.',
-      'Conectado a sus propios datos. Operado en Suiza.'
+      'Operada en Suiza, conectada a sus datos.',
+      'GPT, Claude, GLM, Kimi y DeepSeek con un solo acceso.'
     ],
-    badges: ['Centro de datos suizo', 'Código fuente en breve', 'nLPD & RGPD']
+    badges: ['Centro de datos suizo', 'Sin entrenamiento con sus datos', 'nLPD & RGPD']
   }
 };
 
@@ -139,39 +147,35 @@ const PAD = 72;              /* linker Rand, wie im bisherigen Bild */
 const TEXT_MAX = 900;        /* rechts davon beginnt die Luft fuer den Verlauf */
 
 const BRAND_Y = 92;          /* Grundlinie der Wortmarke */
-const H1_SIZE = 76;
-const H1_BASE = [232, 310];  /* Grundlinien der beiden Schlagzeilenzeilen */
-const SUB_SIZE = 25;
-const SUB_BASE = [392, 428];
-const RULE_Y = 478;
+const H1_SIZE = 70;
+const H1_BASE = [198, 272, 346]; /* Grundlinien der drei Schlagzeilenzeilen, wie im Hero */
+const SUB_SIZE = 24;
+const SUB_BASE = [410, 444];
+const RULE_Y = 480;
 const BADGE_TOP = 502;
-const BADGE_H = 44;
+const BADGE_H = 42;
 const BADGE_SIZE = 15;
 const BADGE_PAD = 19;
 const BADGE_GAP = 14;
 
-/* ------------------------- Schlagzeile aus dem Titel -------------------------
+/* ------------------------- Schlagzeile aus dem Hero -------------------------
 
-   Der Titel lautet "Kisuno: Ihr KI-Kollege. Bleibt in Europa." (FR mit
-   Leerzeichen vor dem Doppelpunkt). Weg faellt der Markenname, denn der steht
-   oben links schon als Wortmarke; uebrig bleiben zwei Saetze, und die werden
-   die zwei Zeilen der Schlagzeile. Faellt der Titel einmal anders aus, nimmt
-   die Karte die naechstbeste Teilung und meldet es beim Bauen.
+   Seit 15.12.2026 traegt die Karte genau die drei Zeilen der Startseite
+   (Landing.dc.html, hero2: h1a, h1b, h1c in der Reihenfolge de, en, fr, it,
+   es). Die Umbrueche stehen dort schon pro Sprache fest, die Karte uebernimmt
+   sie. og:title in assets/seo-meta-dc.json muss "Kisuno: " plus diese drei
+   Zeilen sein; main() prueft das und meldet eine Abweichung. */
+async function heroLines() {
+  const src = await readFile(join(ROOT, 'Landing.dc.html'), 'utf8');
+  const found = [...src.matchAll(/h1a:\s*'([^']*)',\s*h1b:\s*'([^']*)',\s*h1c:\s*'([^']*)'/g)];
+  if (found.length !== LANGS.length) throw new Error(`hero2 in Landing.dc.html: ${found.length} statt ${LANGS.length} Schlagzeilen gefunden`);
+  const out = {};
+  LANGS.forEach((lang, i) => { out[lang] = found[i].slice(1, 4); });
+  return out;
+}
 
-   Hervorgehoben wird das letzte Wort der zweiten Zeile, so wie bisher
-   "Europa" gelb hinterlegt war. Die Regel traegt auch, wenn der Satz
-   spaeter wieder "100 % europaeisch" heisst. */
-function headline(ogTitle) {
-  const withoutBrand = ogTitle.replace(/^Kisuno\s*:\s*/i, '').trim();
-  const sentences = withoutBrand.match(/[^.]+\.?/g)?.map(s => s.trim()).filter(Boolean) ?? [];
-  const lines = sentences.length === 2 ? sentences : [withoutBrand];
-  /* In FR, IT und ES faengt der Titel hinter dem Doppelpunkt klein an
-     ("Kisuno : votre collegue IA."). Als eigenstaendige Zeile ohne den
-     Markennamen davor muss der Satz gross beginnen. */
-  lines[0] = lines[0].charAt(0).toUpperCase() + lines[0].slice(1);
-  const last = lines[lines.length - 1];
-  const words = last.replace(/\.$/, '').split(' ');
-  return { lines, highlight: words[words.length - 1] };
+function headline(lines) {
+  return { lines, gradient: lines.length - 1 };
 }
 
 /* ------------------------------ Schriftsatz ------------------------------ */
@@ -236,34 +240,53 @@ function fit(text, font, size, maxWidth) {
 }
 
 /* ------------------------------- Hintergrund -------------------------------
-   Die weiche Aurora rechts ist dieselbe Idee wie im bisherigen Bild und auf
-   der Startseite: kaltes Eisblau, das aus der rechten oberen Ecke in das
-   Knochenweiss laeuft. Gebaut aus wenigen Ellipsen hinter einem
-   Weichzeichner, damit keine Kanten entstehen. */
+   Der Nachthimmel des Hero: fast schwarzes Blau, rechts Licht in Petrol, Blau
+   und Flieder hinter einem Weichzeichner, darueber ein paar Sterne. Links
+   liegt ein Schleier, damit der Text auf ruhigem Grund steht. Die Sterne
+   kommen aus einem festen Zufallsgenerator, damit jeder Bau dasselbe Bild
+   ergibt. */
+function stars() {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const out = [];
+  for (let i = 0; i < 90; i++) {
+    const x = 560 + rnd() * 640;
+    const y = rnd() * H;
+    const r = 0.5 + rnd() * rnd() * 1.6;
+    const o = 0.18 + rnd() * 0.62;
+    out.push(`<circle cx="${round(x)}" cy="${round(y)}" r="${round(r)}" fill="#FFFFFF" opacity="${round(o)}"/>`);
+  }
+  return out.join('');
+}
+
 function background() {
   return `
   <defs>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="70"/>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="80"/>
     </filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${C.sky1}"/>
+      <stop offset="1" stop-color="${C.sky2}"/>
+    </linearGradient>
     <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="${C.ink}" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="${C.ink}" stop-opacity="0.5"/>
       <stop offset="1" stop-color="${C.ink}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="veil" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="${C.bg}" stop-opacity="0.94"/>
-      <stop offset="0.45" stop-color="${C.bg}" stop-opacity="0.72"/>
-      <stop offset="1" stop-color="${C.bg}" stop-opacity="0"/>
+      <stop offset="0" stop-color="${C.night}" stop-opacity="0.92"/>
+      <stop offset="0.42" stop-color="${C.night}" stop-opacity="0.62"/>
+      <stop offset="0.75" stop-color="${C.night}" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="${W}" height="${H}" fill="${C.bg}"/>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
   <g filter="url(#soft)">
-    <ellipse cx="1010" cy="150" rx="430" ry="300" fill="${C.ice300}" opacity="0.62"/>
-    <ellipse cx="820" cy="60"  rx="300" ry="200" fill="${C.iceTint}" opacity="0.9"/>
-    <ellipse cx="1180" cy="430" rx="260" ry="230" fill="${C.ice300}" opacity="0.34"/>
-    <ellipse cx="1120" cy="620" rx="240" ry="170" fill="${C.eu500}" opacity="0.10"/>
-    <ellipse cx="700" cy="330" rx="240" ry="220" fill="${C.iceTint}" opacity="0.7"/>
+    <ellipse cx="930" cy="250" rx="380" ry="270" fill="${C.petrol}" opacity="0.72"/>
+    <ellipse cx="1110" cy="110" rx="260" ry="180" fill="${C.blue}" opacity="0.42"/>
+    <ellipse cx="1030" cy="520" rx="300" ry="190" fill="${C.lilac}" opacity="0.50"/>
+    <ellipse cx="720" cy="600" rx="280" ry="160" fill="${C.deep}" opacity="0.60"/>
   </g>
+  <g>${stars()}</g>
   <rect width="${W}" height="${H}" fill="url(#veil)"/>`;
 }
 
@@ -279,7 +302,7 @@ function brand() {
   const mark = `
   <defs><linearGradient id="kmark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4480"/><stop offset="1" stop-color="#0A1C36"/></linearGradient></defs>
   <g transform="translate(${PAD} ${y})">
-    <rect width="${size}" height="${size}" rx="${round(size * 0.225)}" fill="url(#kmark)"/>
+    <rect width="${size}" height="${size}" rx="${round(size * 0.225)}" fill="url(#kmark)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>
     <g transform="scale(${round(k)}) translate(-5.9 -3.23)">
       <path d="${K_PATH}" fill="#FFFFFF"/>
     </g>
@@ -290,17 +313,24 @@ function brand() {
   return mark + wordmark;
 }
 
-/* Die gelbe Markierung sitzt hinter genau einem Wort der zweiten
-   Schlagzeilenzeile, wie bisher hinter "Europa". Gold ist auf dieser Website
-   Interpunktion und nie Flaeche, deshalb bleibt es eine duenne Lasur. */
-function highlight(line, word, font, size, x, baseline) {
-  const at = line.lastIndexOf(word);
-  if (at < 0) return '';
-  const before = measure(line.slice(0, at), font, size);
-  const width = measure(word, font, size);
-  const top = baseline - size * 0.80;
-  const height = size * 1.06;
-  return `<rect x="${round(x + before - 8)}" y="${round(top)}" width="${round(width + 16)}" height="${round(height)}" rx="3" fill="${C.gold}" opacity="0.42"/>`;
+/* Die letzte Schlagzeilenzeile traegt den Verlauf von .k-hero-h1c
+   (Eisblau, Blau, Flieder). Weil die Glyphen einzeln verschoben werden,
+   liefe ein Verlauf als Fuellung pro Glyphe neu an; deshalb dienen die
+   Umrisse als Maske ueber einer Flaeche mit einem einzigen Verlauf. Eine
+   Maske und kein clipPath: librsvg laesst in clipPath keine Gruppen zu und
+   verwirft die Zeile dann still (gesehen am 15.12.2026). */
+function gradientLine(line, font, size, x, baseline, id) {
+  const width = measure(line, font, size);
+  const glyphs = textPath(line, font, size, x, baseline, '#FFFFFF');
+  return `<defs>
+    <mask id="${id}-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">${glyphs}</mask>
+    <linearGradient id="${id}-fill" gradientUnits="userSpaceOnUse" x1="${round(x)}" y1="0" x2="${round(x + width)}" y2="0">
+      <stop offset="0" stop-color="${C.ice}"/>
+      <stop offset="0.55" stop-color="${C.mid}"/>
+      <stop offset="1" stop-color="${C.violet}"/>
+    </linearGradient>
+  </defs>
+  <rect x="${round(x - 4)}" y="${round(baseline - size)}" width="${round(width + 8)}" height="${round(size * 1.3)}" fill="url(#${id}-fill)" mask="url(#${id}-mask)"/>`;
 }
 
 function badges(list) {
@@ -310,8 +340,8 @@ function badges(list) {
   const out = [];
   for (let i = 0; i < list.length; i++) {
     const w = widths[i] + BADGE_PAD * 2;
-    out.push(`<rect x="${round(x)}" y="${BADGE_TOP}" width="${round(w)}" height="${BADGE_H}" rx="${BADGE_H / 2}" fill="${C.surface}" stroke="${C.line}" stroke-width="1.5"/>`);
-    out.push(textPath(list[i], font, BADGE_SIZE, x + BADGE_PAD, BADGE_TOP + 28, C.body));
+    out.push(`<rect x="${round(x)}" y="${BADGE_TOP}" width="${round(w)}" height="${BADGE_H}" rx="${BADGE_H / 2}" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>`);
+    out.push(textPath(list[i], font, BADGE_SIZE, x + BADGE_PAD, BADGE_TOP + 26.5, C.soft));
     x += w + BADGE_GAP;
   }
   return { svg: out.join(''), width: x - BADGE_GAP - PAD };
@@ -323,12 +353,12 @@ function buildSvg(lang, head, report) {
   const c = CONTENT[lang];
   const parts = [background(), brand()];
 
+  /* Alle drei Zeilen in derselben Groesse: die laengste bestimmt sie. */
+  const size = Math.min(...head.lines.map(line => fit(line, FONTS.semibold, H1_SIZE, TEXT_MAX - PAD)));
   head.lines.forEach((line, i) => {
-    const size = fit(line, FONTS.semibold, H1_SIZE, TEXT_MAX - PAD);
     const base = H1_BASE[i];
-    const isLast = i === head.lines.length - 1;
-    if (isLast && head.highlight) parts.push(highlight(line, head.highlight, FONTS.semibold, size, PAD, base));
-    parts.push(textPath(line, FONTS.semibold, size, PAD, base, C.ink));
+    if (i === head.gradient) parts.push(gradientLine(line, FONTS.semibold, size, PAD, base, 'h1c'));
+    else parts.push(textPath(line, FONTS.semibold, size, PAD, base, C.ink));
     report.push({ what: `h1[${i}]`, size, width: measure(line, FONTS.semibold, size) });
   });
 
@@ -363,23 +393,29 @@ async function main() {
   const metaRaw = await readFile(join(ROOT, 'assets/seo-meta-dc.json'), 'utf8');
   const meta = JSON.parse(metaRaw).landing;
   const alts = {};
+  const hero = await heroLines();
 
   for (const lang of LANGS) {
     const report = [];
-    const head = headline(meta[lang].ogTitle ?? meta[lang].title);
+    const head = headline(hero[lang]);
+    const expected = 'Kisuno: ' + hero[lang].join(' ');
+    const ogTitle = meta[lang].ogTitle ?? meta[lang].title;
+    if (ogTitle.replace(/^Kisuno\s*:\s*/i, '').toLowerCase() !== hero[lang].join(' ').toLowerCase())
+      console.log(`${lang}: og:title weicht vom Hero ab. Erwartet sinngemaess: ${expected}`);
     alts[lang] = altText(meta[lang].ogTitle ?? meta[lang].title, lang);
     const svg = buildSvg(lang, head, report);
     const svgPath = join(ROOT, `og/src/kisuno-share-${lang}.svg`);
     await writeFile(svgPath, svg + '\n', 'utf8');
 
-    /* Palettiertes PNG mit voller Fehlerstreuung. Die Karte ist Flaeche,
-       weicher Verlauf und Text; 256 Farben reichen dafuer. Gemessen: als
-       echtes RGBA wiegt dasselbe Bild 272 KB, palettiert 135 KB, und im
-       Verlauf ist bei zweifacher Vergroesserung kein Streifen zu sehen. Das
-       bisherige Bild lag bei 600 KB und damit in dem Bereich, in dem
-       WhatsApp die Vorschau nicht mehr zuverlaessig nachlaedt. */
+    /* Volles PNG ohne Palette. Bis zum 15.12.2026 war die helle Karte auf
+       256 Farben palettiert (135 statt 272 KB). Die dunkle Karte mit ihren
+       weichen Lichtern zeigte palettiert Flecken im Verlauf. Als volles
+       RGB-PNG ohne Alphakanal (die Karte ist ganz deckend) wiegt sie rund
+       210 KB, unter den etwa 300 KB, die WhatsApp fuer eine verlaessliche
+       Vorschau empfohlen werden. */
     const png = await sharp(Buffer.from(svg), { density: 72 })
-      .png({ palette: true, colours: 256, dither: 1, compressionLevel: 9, effort: 10 })
+      .removeAlpha()
+      .png({ compressionLevel: 9, adaptiveFiltering: true }) /* ohne effort: das schaltet in sharp die Palette ein */
       .toBuffer();
 
     const out = join(ROOT, `og/kisuno-share-${lang}.png`);

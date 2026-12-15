@@ -74,7 +74,7 @@ export default defineConfig({
       head: [
         {
           tag: 'meta',
-          attrs: { property: 'og:image', content: 'https://kisuno.ai/og/kisuno-og.png' },
+          attrs: { property: 'og:image', content: 'https://kisuno.ai/og/kisuno-og.png?v=2' },
         },
         {
           tag: 'meta',

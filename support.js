@@ -21,15 +21,32 @@
   ));
 
   // src/parse.ts
+  /* Kisuno, 15.12.2026: Die Seitenvorlagen stecken in
+     <script type="text/x-dc-template"><x-dc>...</x-dc></script>. So bleibt die
+     Vorlage mit ihren {{ }}-Platzhaltern fuer Crawler ohne JavaScript und fuer
+     Textauszieher unsichtbar (sie verwerfen script-Inhalte), die Laufzeit liest
+     sie hier aus dem Rohtext. Ein nacktes <x-dc> im Dokument geht weiter. */
+  function dcHolder(doc) {
+    return doc.querySelector("x-dc") || doc.querySelector('script[type="text/x-dc-template"]');
+  }
+  function dcTemplateOf(el) {
+    if (el.tagName === "X-DC") return el.innerHTML;
+    const src = el.textContent || "";
+    const open = /<x-dc(?:\s[^>]*)?>/.exec(src);
+    const close = src.lastIndexOf("</x-dc>");
+    return open && close > open.index ? src.slice(open.index + open[0].length, close) : null;
+  }
   function parseDcDocument(doc) {
-    const dc = doc.querySelector("x-dc");
+    const dc = dcHolder(doc);
     if (!dc) return null;
+    const template = dcTemplateOf(dc);
+    if (template === null) return null;
     const scriptEl = doc.querySelector("script[data-dc-script]");
     const { props, preview } = parseDataProps(
       scriptEl?.getAttribute("data-props") ?? null
     );
     return {
-      template: dc.innerHTML,
+      template,
       js: scriptEl ? scriptEl.textContent || "" : "",
       props,
       preview
@@ -162,7 +179,7 @@
       }).catch(() => {
       });
     }
-    const dc = doc.querySelector("x-dc");
+    const dc = dcHolder(doc);
     const hostEl = doc.createElement("div");
     hostEl.id = "dc-root";
     dc.replaceWith(hostEl);

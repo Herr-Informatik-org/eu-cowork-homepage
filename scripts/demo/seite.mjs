@@ -267,14 +267,14 @@ ${hreflang}
 <meta property="og:url" content="${ORIGIN}${PFAD}">
 <meta property="og:title" content="${attr(m.ogTitle)}">
 <meta property="og:description" content="${attr(m.ogDescription)}">
-<meta property="og:image" content="${ORIGIN}/og/kisuno-og.png">
+<meta property="og:image" content="${ORIGIN}/og/kisuno-og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kisuno: Ihr KI-Kollege. Bleibt in Europa.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${attr(m.twTitle)}">
 <meta name="twitter:description" content="${attr(m.twDescription)}">
-<meta name="twitter:image" content="${ORIGIN}/og/kisuno-og.png">
+<meta name="twitter:image" content="${ORIGIN}/og/kisuno-og.png?v=2">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">

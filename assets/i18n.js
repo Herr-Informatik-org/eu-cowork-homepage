@@ -415,7 +415,12 @@
       var a = links[i];
       var href = a.getAttribute('href');
       if (!href || href.charAt(0) !== '/') continue;
-      if (href === '/' + urlLang || href.indexOf('/' + urlLang + '/') === 0) continue;
+      /* Schon mit einer Sprache versehen, gleich welcher: so lassen. Sonst
+         wird aus dem Sprachlink "/en/faq" auf /fr/faq ein "/fr/en/faq", und
+         aus "/fr#anker" ein "/fr/fr#anker". Google rendert mit JavaScript und
+         folgte solchen Adressen ins Leere. */
+      var first = href.split(/[\/#?]/)[1];
+      if (SUPPORTED.indexOf(first) >= 0 || a.hasAttribute('data-euc-lang-to')) continue;
       var bare = href.split('#')[0].split('?')[0];
       if (ASSET_RE.test(bare)) continue;
       /* Die Dokumentation zaehlt anders: sie ist ein eigenes Starlight-Projekt
@@ -433,7 +438,10 @@
         if (href === NO_PREFIX[n] || href.indexOf(NO_PREFIX[n]) === 0) { skip = true; break; }
       }
       if (skip) continue;
-      a.setAttribute('href', '/' + urlLang + (href === '/' ? '' : href));
+      /* "/#anker" wird "/en#anker", nicht "/en/#anker": /en/ leitet per 308
+         auf /en um, und jeder Umweg kostet Crawler und Besucher einen Abruf. */
+      var tail = href === '/' ? '' : (href.charAt(1) === '#' || href.charAt(1) === '?') ? href.slice(1) : href;
+      a.setAttribute('href', '/' + urlLang + tail);
     }
   }
 

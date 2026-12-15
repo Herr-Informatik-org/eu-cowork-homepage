@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kisuno: Your AI Colleague. Stays in Europe.</title>
-<meta name="description" content="Sovereign AI for your team: hosted in Switzerland, self-hostable once the repository is released (MIT). GPT, Claude, GLM, Kimi, DeepSeek, ERP with audit log.">
+<title>Kisuno: AI platform for companies. Stays in Europe.</title>
+<meta name="description" content="The AI platform for your company, operated in Switzerland: GPT, Claude, GLM, Kimi and DeepSeek through one access, with ERP integration and audit log.">
 <link rel="canonical" href="https://kisuno.ai/en">
 <!-- i18n:hreflang:start -->
 <link rel="alternate" hreflang="de" href="https://kisuno.ai/">
@@ -18,16 +18,16 @@
 <meta property="og:site_name" content="Kisuno">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://kisuno.ai/en">
-<meta property="og:title" content="Kisuno: Your AI Colleague. Stays in Europe.">
-<meta property="og:description" content="The AI chat for your company: connected to your own data, operated in Switzerland.">
-<meta property="og:image" content="https://kisuno.ai/og/kisuno-share-en.png">
+<meta property="og:title" content="Kisuno: The AI platform for your company. Stays in Europe.">
+<meta property="og:description" content="Operated in Switzerland, connected to your data. GPT, Claude, GLM, Kimi and DeepSeek through one access, with permissions, budget and audit log.">
+<meta property="og:image" content="https://kisuno.ai/og/kisuno-share-en.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kisuno: Your AI Colleague. Stays in Europe. A chat for your company: questions, research, files. Connected to your own data. Operated in Switzerland.">
+<meta property="og:image:alt" content="Kisuno: The AI platform for your company. Stays in Europe. Operated in Switzerland, connected to your data. GPT, Claude, GLM, Kimi and DeepSeek through one access.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kisuno: Your AI Colleague. Stays in Europe.">
-<meta name="twitter:description" content="The AI chat for your company: connected to your own data, operated in Switzerland.">
-<meta name="twitter:image" content="https://kisuno.ai/og/kisuno-share-en.png">
+<meta name="twitter:title" content="Kisuno: The AI platform for your company. Stays in Europe.">
+<meta name="twitter:description" content="Operated in Switzerland, connected to your data. GPT, Claude, GLM, Kimi and DeepSeek through one access, with permissions, budget and audit log.">
+<meta name="twitter:image" content="https://kisuno.ai/og/kisuno-share-en.png?v=2">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -357,7 +357,7 @@
 </div>
 <script>(function(e){if(e&&e.parentNode)e.parentNode.removeChild(e)})(document.getElementById('euc-vorab'))</script>
 <!-- i18n:vorab:end -->
-<x-dc>
+<script type="text/x-dc-template"><x-dc>
 <helmet>
 <style>
   /* ======================================================================
@@ -2225,7 +2225,15 @@
   .k-hero-h1c{
     background:linear-gradient(90deg, #A5D8E6 0%, #6FA8D6 55%, #A79ED6 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent;
+    transition:opacity .35s ease;
   }
+  /* Die dritte Zeile haengt vom Land ab (Schweiz: "Bleibt in der Schweiz.",
+     sonst "Bleibt in Europa."). Beim ersten Besuch ist das Land erst nach
+     /api/locale bekannt; bis dahin, hoechstens 900 ms, bleibt die Zeile
+     unsichtbar, damit sie nicht sichtbar umspringt. Ab dem zweiten Besuch
+     kommt das Land aus dem Speicher und die Zeile steht sofort. */
+  .k-hero-h1c.is-wait{ opacity:0; }
+  @media (prefers-reduced-motion: reduce){ .k-hero-h1c{ transition:none; } }
   .k-hero-sub{ color:rgb(242 246 250 / .72); max-width:42ch; }
   .k-hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(28px,3.2vw,38px); }
   /* Der Hauptknopf: hell auf dem Himmel, mit dem umlaufenden Licht der App */
@@ -2319,7 +2327,7 @@
         <div class="k-hero-copy" data-reveal>
           <!-- Alle drei Umbrueche stehen fest im Markup: der Satz besteht aus drei
                Sinneinheiten, ein Umbruch nach „für Ihr" liest sich als Fehler. -->
-          <h1 class="euc-h1 k-hero-h1">{{ t.hero2.h1a }}<br>{{ t.hero2.h1b }}<br><span class="k-hero-h1c">{{ t.hero2.h1c }}</span></h1>
+          <h1 class="euc-h1 k-hero-h1">{{ t.hero2.h1a }}<br>{{ t.hero2.h1b }}<br><span class="{{ heroH1cCls }}">{{ heroH1c }}</span></h1>
           <p class="euc-hero-sub k-hero-sub">{{ t.hero2.sub }}</p>
           <div class="k-hero-cta">
             <a class="euc-btn is-hero k-btn-glow" href="/warteliste"><span>{{ t.hero2.ctaPrimary }}</span></a>
@@ -3883,7 +3891,7 @@
 
   <dc-import name="SiteFooter" on-landing="{{ true }}" hint-size="100%,440px"></dc-import>
 </div>
-</x-dc>
+</x-dc></script>
 <script type="text/x-dc" data-dc-script data-props="{}">
 /* =======================================================================
    Shader-Laufzeit. Eigener WebGL-Fragment-Shader statt Bibliothek: die Seite
@@ -4286,7 +4294,11 @@ this.mobRef = React.createRef();
     const initLang = (typeof localStorage !== 'undefined' && localStorage.getItem('kisuno_lang')) || 'de';
     /* copied traegt die Nummer der Karte (0 = keine), damit die Rueckmeldung
        an dem Knopf steht, den man gedrueckt hat. */
-    this.state = { lang: initLang, cur:'eur', mobPhase: 0, olkPhase: 0, copied:0, faqOpen:-1, storeNote:false, capI:0, capTick:0 };
+    /* Region fuer die dritte Hero-Zeile: 'ch' fuer Besuche aus der Schweiz,
+       sonst 'eu'. Gemerkt wird nur das Ergebnis, kein Ort (kisuno_region). */
+    let region = null;
+    try { const r = localStorage.getItem('kisuno_region'); if (r === 'ch' || r === 'eu') region = r; } catch(e){}
+    this.state = { lang: initLang, cur:'eur', region, mobPhase: 0, olkPhase: 0, copied:0, faqOpen:-1, storeNote:false, capI:0, capTick:0 };
     /* Startguthaben eines neuen Zugangs. Der Betrag nennt beide Waehrungen
        in einer Zeichenkette, Franken zuerst: der Euro folgt der
        Hausumrechnung der Preisseite, nach oben gerundet. Der Betrag ist in
@@ -4838,31 +4850,31 @@ hero2: {
           /* Drei Teile statt einem Satz, damit die Umbrueche im Markup stehen
              und nicht in der Spaltenbreite: jede Sprache bestimmt selbst, wo
              ihr Satz bricht, ohne HTML durch die Uebersetzung zu schleusen. */
-          h1a: 'Die KI-Plattform', h1b: 'für Ihr Unternehmen.', h1c: 'Bleibt in Europa.',
+          h1a: 'Die KI-Plattform', h1b: 'für Ihr Unternehmen.', h1c: 'Bleibt in Europa.', h1cCh: 'Bleibt in der Schweiz.',
           sub: 'Betrieben in der Schweiz oder, sobald das Repository erscheint, selbst auf Ihrem Server. Modelle von OpenAI und Anthropic in Frankfurt, offene Spitzenmodelle wie GLM, Kimi und DeepSeek in Europa, GLM und DeepSeek auch in der Schweiz. Kein Training auf Ihren Daten. Quelloffen unter MIT-Lizenz, Repository folgt demnächst.',
           ctaPrimary: 'Jetzt starten',
           ctaSecondary: 'Selbst betreiben', peek: 'Live-Einblick ansehen',
         },
         en: {
-          h1a: 'The AI platform', h1b: 'for your company.', h1c: 'Stays in Europe.',
+          h1a: 'The AI platform', h1b: 'for your company.', h1c: 'Stays in Europe.', h1cCh: 'Stays in Switzerland.',
           sub: 'Operated in Switzerland or, once the repository is released, by you on your own server. Models from OpenAI and Anthropic in Frankfurt, open frontier models such as GLM, Kimi and DeepSeek in Europe, GLM and DeepSeek also in Switzerland. No training on your data. Open source under the MIT license, repository coming soon.',
           ctaPrimary: 'Get started',
           ctaSecondary: 'Self-host', peek: 'Watch the live preview',
         },
         fr: {
-          h1a: 'La plateforme IA', h1b: 'pour votre entreprise.', h1c: 'Reste en Europe.',
+          h1a: 'La plateforme IA', h1b: 'pour votre entreprise.', h1c: 'Reste en Europe.', h1cCh: 'Reste en Suisse.',
           sub: 'Exploitée en Suisse ou, dès que le dépôt sera publié, par vous-même sur votre serveur. Modèles d’OpenAI et d’Anthropic à Francfort, modèles ouverts de premier plan comme GLM, Kimi et DeepSeek en Europe, GLM et DeepSeek aussi en Suisse. Aucun entraînement sur vos données. Code source ouvert sous licence MIT, dépôt à venir.',
           ctaPrimary: 'Commencer maintenant',
           ctaSecondary: 'Héberger vous-même', peek: 'Voir l’aperçu en direct',
         },
         it: {
-          h1a: 'La piattaforma IA', h1b: 'per la vostra azienda.', h1c: 'Resta in Europa.',
+          h1a: 'La piattaforma IA', h1b: 'per la vostra azienda.', h1c: 'Resta in Europa.', h1cCh: 'Resta in Svizzera.',
           sub: 'Gestita in Svizzera o, non appena il repository sarà pubblicato, da voi sul vostro server. Modelli di OpenAI e Anthropic a Francoforte, modelli aperti di punta come GLM, Kimi e DeepSeek in Europa, GLM e DeepSeek anche in Svizzera. Nessun addestramento sui vostri dati. Codice sorgente aperto con licenza MIT, repository in arrivo.',
           ctaPrimary: 'Iniziare ora',
           ctaSecondary: 'Ospitare in proprio', peek: 'Guardare l’anteprima dal vivo',
         },
         es: {
-          h1a: 'La plataforma de IA', h1b: 'para su empresa.', h1c: 'Se queda en Europa.',
+          h1a: 'La plataforma de IA', h1b: 'para su empresa.', h1c: 'Se queda en Europa.', h1cCh: 'Se queda en Suiza.',
           sub: 'Operada en Suiza o, en cuanto se publique el repositorio, por usted en su propio servidor. Modelos de OpenAI y Anthropic en Fráncfort, modelos abiertos de primer nivel como GLM, Kimi y DeepSeek en Europa, GLM y DeepSeek también en Suiza. Sin entrenamiento con sus datos. Código abierto con licencia MIT, repositorio en breve.',
           ctaPrimary: 'Empezar ahora',
           ctaSecondary: 'Alojar usted mismo', peek: 'Ver la vista en directo',
@@ -5742,12 +5754,27 @@ sov: {
   _initCur(){
     let gespeichert = null;
     try { gespeichert = localStorage.getItem('kisuno_currency'); } catch(e){}
-    if (gespeichert === 'chf' || gespeichert === 'eur') { this.setState({ cur: gespeichert }); return; }
-    if (typeof fetch !== 'function') return;
+    if (gespeichert === 'chf' || gespeichert === 'eur') this.setState({ cur: gespeichert });
+    /* Dieselbe Antwort liefert auch die Region fuer die Hero-Zeile. Steht die
+       Region schon im Speicher, wird sie hier nur aufgefrischt. Antwortet
+       /api/locale nicht innert 900 ms, gilt Europa. */
+    const setRegion = (r) => {
+      if (this._regionSet) return;
+      this._regionSet = true;
+      clearTimeout(this._regionTimer);
+      if (this.state.region !== r) this.setState({ region: r });
+      try { localStorage.setItem('kisuno_region', r); } catch(e){}
+    };
+    if (this.state.region === null) this._regionTimer = setTimeout(() => { if (this.state.region === null) this.setState({ region: 'eu' }); }, 900);
+    if (typeof fetch !== 'function') { if (this.state.region === null) this.setState({ region: 'eu' }); return; }
     fetch('/api/locale', { headers:{ 'Accept':'application/json' } })
       .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d && (d.country === 'CH' || d.country === 'LI')) this.setState({ cur: 'chf' }); })
-      .catch(() => {});
+      .then(d => {
+        const land = d && d.country;
+        if (!gespeichert && (land === 'CH' || land === 'LI')) this.setState({ cur: 'chf' });
+        setRegion(land === 'CH' ? 'ch' : 'eu');
+      })
+      .catch(() => { if (this.state.region === null) this.setState({ region: 'eu' }); });
   }
 
   componentDidMount(){
@@ -6224,6 +6251,7 @@ this._mobInit();
     if (this._cio) this._cio.disconnect();
     clearTimeout(this._copyTimer);
     clearTimeout(this._fitTimer);
+    clearTimeout(this._regionTimer);
     (this._sgIos||[]).forEach(io=>{ try{ io.disconnect(); }catch(e){} });
     (this._sg||[]).forEach(s=>{ try{ s.release(); }catch(e){} });
     if (this._sgVis) document.removeEventListener('visibilitychange', this._sgVis);
@@ -7213,6 +7241,8 @@ _mobInit(){
     const vm = { t, github: this.selfhostHref, rootRef: this.rootRef, heroRef: this.heroRef };
     // Der Betrag steht genau einmal in der Datei, der Satz im Woerterbuch.
     vm.betaNoteFinal = t.finalcta.betaNote.replace('{credit}', guthaben);
+    vm.heroH1c = this.state.region === 'ch' ? (t.hero2.h1cCh || t.hero2.h1c) : t.hero2.h1c;
+    vm.heroH1cCls = 'k-hero-h1c' + (this.state.region === null ? ' is-wait' : '');
     /* „Nochmal abspielen" erscheint erst, wenn der Ablauf im Endzustand steht. */
     vm.replayOlk  = () => this.replayOlk();
     vm.replayMob  = () => this.replayMob();
