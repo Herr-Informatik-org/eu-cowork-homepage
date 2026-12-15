@@ -18,7 +18,8 @@ export async function handleChallenge(req, res, deps = {}) {
   const { now = () => Date.now(), env = process.env, log = console.error } = deps;
 
   if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.setHeader('Allow', 'GET');
+    res.setHeader('Allow', 'GET, HEAD');
+    res.setHeader('Cache-Control', 'no-store');
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
   }
 

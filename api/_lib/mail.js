@@ -27,7 +27,13 @@
 // Postfach heraus: der Datenschutzgrund von damals bleibt gewahrt. Andere
 // externe Ressourcen gibt es weiterhin keine.
 
+import { MAX_EMAIL_LEN, cleanText, normalizeEmail } from './input.js';
+
 const SMTP2GO_ENDPOINT = 'https://api.smtp2go.com/v3/email/send';
+// Laenger warten wir nicht auf SMTP2GO. Ohne Grenze hinge eine Anfrage bei
+// einer Stoerung dort so lange, bis Vercel die Funktion abbricht, und die
+// Person saehe so lange nur "wird gesendet".
+const SEND_TIMEOUT_MS = 10 * 1000;
 const DEFAULT_FROM = 'Kisuno <noreply@kisuno.ai>';
 const DEFAULT_LEAD_TO = 'info@herr-informatik.ch';
 
@@ -177,8 +183,10 @@ const COPY = {
 /** Standardsprache, sobald etwas Unbekanntes hereinkommt. */
 const FALLBACK_LANG = 'de';
 
-/** Die Wortmarke, wie sie die Kopfleiste der Website fuehrt: ein Wort. */
+/** Wortmarke wie auf der Website: Kisuno mit hochgestelltem AI. */
 const BRAND_MAIN = 'Kisuno';
+const BRAND_AI = 'AI';
+const BRAND_TEXT = `${BRAND_MAIN} ${BRAND_AI}`;
 
 /** Auswahlwerte des Formulars in lesbaren Klartext. */
 const INTEREST_LABEL = {
@@ -337,7 +345,7 @@ ${preheaderHtml}
                   <img src="cid:${LOGO_FILENAME}" width="40" height="40" alt="Kisuno" style="display:block;width:40px;height:40px;border:0;outline:none;text-decoration:none;border-radius:9px;font-family:${FONT};font-size:9px;line-height:1.1;color:${C.ink};background-color:${C.bg};">
                 </td>
                 <td class="euc-ink" valign="middle" style="font-family:${FONT};font-size:19px;font-weight:600;letter-spacing:-.010em;line-height:1.2;color:${C.ink};background-color:${C.bg};white-space:nowrap;">
-                  ${escapeHtml(BRAND_MAIN)}
+                  ${escapeHtml(BRAND_MAIN)}<sup class="euc-ink" style="font-family:inherit;font-size:55%;font-weight:inherit;line-height:0;letter-spacing:0;vertical-align:super;margin-left:.12em;color:${C.ink};">${escapeHtml(BRAND_AI)}</sup>
                 </td>
               </tr>
             </table>
@@ -370,7 +378,7 @@ export function buildConfirmationMail({ lang, confirmUrl }) {
   // Programm zeigen kann. Entsprechend vollstaendig ist sie aufgebaut, und sie
   // nennt die Absenderin gleich in der ersten Zeile.
   const text = [
-    BRAND_MAIN,
+    BRAND_TEXT,
     '',
     t.heading,
     '',
@@ -455,12 +463,31 @@ export function buildConfirmationMail({ lang, confirmUrl }) {
  * @param {{ lead: object, confirmedAt: number }} args
  */
 export function buildLeadMail({ lead, confirmedAt }) {
-  const email = String(lead.email || '');
+  // Die Werte stammen aus dem Token und wurden schon bei der Annahme
+  // bereinigt. Hier laufen sie trotzdem noch einmal durch dieselbe Bereinigung:
+  // Links aus der Zeit vor dieser Pruefung gelten 48 Stunden und tragen noch
+  // ungepruefte Werte, und was im eigenen Postfach landet, soll sich nie auf
+  // eine Pruefung an anderer Stelle verlassen muessen. Entscheidend ist die
+  // einzelne Zeile: mit einem Zeilenwechsel im Firmennamen liessen sich in der
+  // Textfassung sonst eigene Zeilen wie "E-Mail: ..." vortaeuschen.
+  const email = cleanText(lead.email, MAX_EMAIL_LEN);
+  const company = cleanText(lead.company, 200);
+  const teamSize = cleanText(lead.teamSize, 20);
+  const interest = typeof lead.interest === 'string' && Object.hasOwn(INTEREST_LABEL, lead.interest)
+    ? INTEREST_LABEL[lead.interest]
+    : NO_VALUE;
+
+  // Als Antwortadresse taugt nur, was sich zweifelsfrei als eine einzelne
+  // Adresse lesen laesst. Alles andere bleibt in der Mail sichtbar, wird aber
+  // nicht in die Kopfzeile geschrieben.
+  const reply = normalizeEmail(lead.email);
+  const replyTo = reply ? reply.address : '';
+
   const rows = [
-    ['E-Mail', email],
-    ['Unternehmen', lead.company || NO_VALUE],
-    ['Interesse', INTEREST_LABEL[lead.interest] || NO_VALUE],
-    ['Teamgrösse', lead.teamSize || NO_VALUE],
+    ['E-Mail', email || NO_VALUE],
+    ['Unternehmen', company || NO_VALUE],
+    ['Interesse', interest],
+    ['Teamgrösse', teamSize || NO_VALUE],
     ['Sprache', LANG_LABEL[langCode(lead.lang)]],
     ['Eintrag', formatTs(lead.iat)],
     ['Bestätigt', formatTs(confirmedAt)]
@@ -469,10 +496,12 @@ export function buildLeadMail({ lead, confirmedAt }) {
   const heading = 'Warteliste: bestätigter Eintrag';
   const subject = `Warteliste: bestätigter Eintrag von ${email}`;
   const lede = 'Ein Eintrag wurde per Klick im Bestätigungsmail belegt.';
-  const footerNote = 'Antworten auf diese Mail gehen direkt an den Interessenten.';
+  const footerNote = replyTo
+    ? 'Antworten auf diese Mail gehen direkt an den Interessenten.'
+    : 'Die Adresse liess sich nicht als Antwortadresse setzen. Bitte von Hand übernehmen.';
 
   const text = [
-    BRAND_MAIN,
+    BRAND_TEXT,
     '',
     heading,
     '',
@@ -513,7 +542,42 @@ ${rows.map(([label, value]) => `              <tr>
     footerNote
   });
 
-  return { subject, text, html };
+  return { subject, text, html, replyTo };
+}
+
+/**
+ * Kopfzeilen sind einzeilig. Betreff und Antwortadresse laufen an der letzten
+ * Stelle vor dem Versand noch einmal durch diesen Filter, egal woher sie
+ * kommen: ein Zeilenwechsel in einer Kopfzeile waere der Anfang einer zweiten.
+ */
+function oneLine(value) {
+  return String(value).replace(/[\r\n\u2028\u2029]+/g, ' ').trim();
+}
+
+/**
+ * Nimmt Adressen aus einem Text, der ins Log geht. SMTP2GO nennt in seinen
+ * Fehlermeldungen gern den Empfaenger; im Log haette er nichts verloren, denn
+ * die Warteliste verspricht, dass ein unbestaetigter Eintrag nirgends eine
+ * Spur hinterlaesst.
+ */
+/**
+ * Fehler, bei dem offen ist, ob die Mail trotzdem hinausging. Die Aufrufer
+ * lesen `outcomeUnknown` und geben dann kein Kontingent zurueck.
+ */
+function unknownOutcome(message) {
+  const err = new Error(message);
+  err.outcomeUnknown = true;
+  return err;
+}
+
+function withoutAddresses(text) {
+  // Bewusst grosszuegig: alles, was links und rechts am @ haengt, bis zum
+  // naechsten Leerraum oder Trennzeichen. Eine enge Zeichenliste liesse den
+  // Anfang einer Adresse stehen, sobald ein Zeichen darin fehlt (das Hochkomma
+  // in o'brien@firma.ch, oder dasselbe Zeichen in der JSON-Schreibweise mit
+  // Rueckstrich). Lieber ein Wort zu viel geschwaerzt als eine halbe Adresse
+  // im Log.
+  return String(text).replace(/[^\s"<>()\[\]{},;:@]+@[^\s"'<>()\[\]{},;:@\\]+/g, '[Adresse]');
 }
 
 /**
@@ -538,7 +602,7 @@ export async function sendMail({ to, subject, html, text, replyTo, fetchImpl = f
   const payload = {
     sender: env.MAIL_FROM || DEFAULT_FROM,
     to: [to],
-    subject,
+    subject: oneLine(subject),
     html_body: html,
     text_body: text,
     // Eingebettetes Bild statt Verweis auf den Server. SMTP2GO nimmt es als
@@ -556,31 +620,45 @@ export async function sendMail({ to, subject, html, text, replyTo, fetchImpl = f
   // Antwort auf die Lead-Mail beim Interessenten und nicht beim Absender
   // noreply@, aus dem niemand etwas zurueckbekommt.
   if (replyTo) {
-    payload.custom_headers = [{ header: 'Reply-To', value: replyTo }];
+    payload.custom_headers = [{ header: 'Reply-To', value: oneLine(replyTo) }];
   }
 
-  const response = await fetchImpl(SMTP2GO_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Smtp2go-Api-Key': apiKey
-    },
-    body: JSON.stringify(payload)
-  });
+  let response;
+  try {
+    response = await fetchImpl(SMTP2GO_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Smtp2go-Api-Key': apiKey
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS)
+    });
+  } catch (err) {
+    // Keine Antwort ist keine Absage: die Anfrage kann angekommen und die Mail
+    // unterwegs sein, obwohl hier die Zeit ablief oder die Verbindung abriss.
+    const reason = err ? `${err.name || 'Fehler'}: ${err.message || ''}` : 'unbekannt';
+    throw unknownOutcome('SMTP2GO hat nicht geantwortet (' + withoutAddresses(reason).slice(0, 200) + ')');
+  }
 
   if (!response.ok) {
     // Den Text lesen wir nur fuers Log; er landet nie in einer Antwort an den
     // Browser, damit keine Interna nach aussen dringen.
     const detail = await response.text().catch(() => '');
-    throw new Error(`SMTP2GO antwortete mit ${response.status}: ${detail.slice(0, 300)}`);
+    // Erst schwaerzen, dann kuerzen: ein Schnitt mitten in einer Adresse
+    // liesse sonst ihren Anfang stehen.
+    throw new Error(`SMTP2GO antwortete mit ${response.status}: ${withoutAddresses(detail.slice(0, 2000)).slice(0, 300)}`);
   }
 
   // SMTP2GO liefert HTTP 200 auch dann, wenn im Rumpf Fehler stehen.
   // "Abgeschickt" heisst erst, dass succeeded mindestens 1 ist.
-  const body = await response.json().catch(() => null);
+  const body = await response.json().catch(() => undefined);
+  if (body === undefined) {
+    throw unknownOutcome('SMTP2GO antwortete mit 200, aber der Rumpf war nicht lesbar.');
+  }
   const succeeded = body && body.data && Number(body.data.succeeded);
   if (!succeeded) {
-    throw new Error('SMTP2GO hat die Nachricht nicht angenommen: ' + JSON.stringify(body).slice(0, 300));
+    throw new Error('SMTP2GO hat die Nachricht nicht angenommen: ' + withoutAddresses(String(JSON.stringify(body)).slice(0, 2000)).slice(0, 300));
   }
 
   return true;
@@ -602,13 +680,13 @@ export async function sendConfirmationMail({ to, lang, confirmUrl, fetchImpl = f
  *           fetchImpl?: typeof fetch, env?: Record<string,string|undefined> }} args
  */
 export async function sendLeadMail({ lead, confirmedAt, fetchImpl = fetch, env = process.env }) {
-  const { subject, text, html } = buildLeadMail({ lead, confirmedAt });
+  const { subject, text, html, replyTo } = buildLeadMail({ lead, confirmedAt });
   return sendMail({
     to: env.LEAD_TO || DEFAULT_LEAD_TO,
     subject,
     html,
     text,
-    replyTo: String(lead.email || ''),
+    replyTo,
     fetchImpl,
     env
   });
