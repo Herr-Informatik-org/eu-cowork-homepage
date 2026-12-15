@@ -60,7 +60,7 @@ const BCP47 = { de: 'de-CH', en: 'en', fr: 'fr', it: 'it', es: 'es' };
    gepflegte Daten waren zuletzt eine Woche zu alt. */
 const PAGES = [
   { key: 'landing',        path: '/',                src: 'Landing.dc.html',        out: 'index.html',                 kind: 'dc' , lastmod: '2026-08-05', changefreq: 'weekly', priority: '1.0' },
-  { key: 'maintenance', path: '/wartung', src: 'maintenance/index.html', out: 'wartung/index.html', kind: 'static', origin: 'https://kisuno.ai', lastmod: '2026-09-11', changefreq: 'weekly', priority: '0.3' },
+  { key: 'maintenance', path: '/wartung', src: 'maintenance/index.html', out: 'wartung/index.html', kind: 'static', origin: 'https://kisuno.ai', lastmod: '2026-09-11', changefreq: 'weekly', priority: '0.3', sitemap: false },
   { key: 'preise',         path: '/preise',          src: 'Preise.dc.html',         out: 'preise/index.html',          kind: 'dc' , lastmod: '2026-08-13', changefreq: 'monthly', priority: '0.9' },
   { key: 'warteliste',     path: '/warteliste',      src: 'Waitlist.dc.html',       out: 'warteliste/index.html',      kind: 'dc' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },
   { key: 'impressum',      path: '/impressum',       src: 'Impressum.dc.html',      out: 'impressum/index.html',       kind: 'dc' , lastmod: '2026-08-05', changefreq: 'yearly', priority: '0.3' },
@@ -68,10 +68,12 @@ const PAGES = [
   { key: 'agb',            path: '/agb',             src: 'AGB.dc.html',            out: 'agb/index.html',             kind: 'dc' , lastmod: '2026-08-05', changefreq: 'yearly', priority: '0.3' },
   { key: 'avv',            path: '/avv',             src: 'AVV.dc.html',            out: 'avv/index.html',             kind: 'dc' , lastmod: '2026-08-05', changefreq: 'yearly', priority: '0.3' },
   { key: 'subprozessoren', path: '/subprozessoren',  src: 'Subprozessoren.dc.html', out: 'subprozessoren/index.html',  kind: 'dc' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.4' },
-  { key: 'vergleich',      path: '/vergleich',       src: 'vergleich/index.html',   out: 'vergleich/index.html',       kind: 'static' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
-  { key: 'faq',            path: '/faq',             src: 'faq/index.html',         out: 'faq/index.html',             kind: 'static' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
-  { key: 'governance',     path: '/governance',      src: 'governance/index.html',  out: 'governance/index.html',      kind: 'static' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
-  { key: 'integrationen',  path: '/integrationen',   src: 'integrationen/index.html', out: 'integrationen/index.html', kind: 'static' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.7' },
+  { key: 'vergleich',      path: '/vergleich',       src: 'vergleich/index.html',   out: 'vergleich/index.html',       kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
+  { key: 'faq',            path: '/faq',             src: 'faq/index.html',         out: 'faq/index.html',             kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
+  { key: 'funktionen',     path: '/funktionen',      src: 'funktionen/index.html',  out: 'funktionen/index.html',      kind: 'static', ldText: true, lastmod: '2026-12-05', changefreq: 'monthly', priority: '0.9' },
+  { key: 'demo',           path: '/demo',            src: 'demo/index.html',        out: 'demo/index.html',            kind: 'static', ldText: true, lastmod: '2026-12-15', changefreq: 'monthly', priority: '0.8' },
+  { key: 'governance',     path: '/governance',      src: 'governance/index.html',  out: 'governance/index.html',      kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
+  { key: 'integrationen',  path: '/integrationen',   src: 'integrationen/index.html', out: 'integrationen/index.html', kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.7' },
   { key: 'blog',           path: '/blog',            src: 'blog/index.html',        out: 'blog/index.html',            kind: 'static' , ldText: true, lastmod: '2026-08-18', changefreq: 'weekly', priority: '0.7' },
   { key: 'blog-handwerk',  path: '/blog/ki-handwerk-kmu', src: 'blog/ki-handwerk-kmu/index.html', out: 'blog/ki-handwerk-kmu/index.html', kind: 'static', ldText: true, lastmod: '2026-08-18', changefreq: 'monthly', priority: '0.7' },
   { key: 'blog-produktion', path: '/blog/ki-produktion', src: 'blog/ki-produktion/index.html', out: 'blog/ki-produktion/index.html', kind: 'static', ldText: true, lastmod: '2026-08-18', changefreq: 'monthly', priority: '0.7' },
@@ -90,9 +92,9 @@ const PAGES = [
   { key: 'blog-haftung', path: '/blog/ki-haftung-italien', src: 'blog/ki-haftung-italien/index.html', out: 'blog/ki-haftung-italien/index.html', kind: 'static', ldText: true, lastmod: '2026-09-03', changefreq: 'monthly', priority: '0.7' },
   { key: 'blog-quellen', path: '/blog/ki-quellen-statt-halluzination', src: 'blog/ki-quellen-statt-halluzination/index.html', out: 'blog/ki-quellen-statt-halluzination/index.html', kind: 'static', ldText: true, lastmod: '2026-09-03', changefreq: 'monthly', priority: '0.7' },
   { key: 'blog-memory', path: '/blog/ki-memory-wissensgraph', src: 'blog/ki-memory-wissensgraph/index.html', out: 'blog/ki-memory-wissensgraph/index.html', kind: 'static', ldText: true, lastmod: '2026-09-14', changefreq: 'monthly', priority: '0.7' },
-  { key: 'vision',         path: '/vision',          src: 'vision/index.html',      out: 'vision/index.html',          kind: 'static' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.6' },
-  { key: 'sicherheit',     path: '/sicherheit',      src: 'sicherheit/index.html',  out: 'sicherheit/index.html',      kind: 'static' , lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
-  { key: 'self-hosting',   path: '/self-hosting',    src: 'self-hosting/index.html', out: 'self-hosting/index.html',   kind: 'static', lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' }
+  { key: 'vision',         path: '/vision',          src: 'vision/index.html',      out: 'vision/index.html',          kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.6' },
+  { key: 'sicherheit',     path: '/sicherheit',      src: 'sicherheit/index.html',  out: 'sicherheit/index.html',      kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
+  { key: 'self-hosting',   path: '/self-hosting',    src: 'self-hosting/index.html', out: 'self-hosting/index.html',   kind: 'static', ldText: true, lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' }
 ];
 
 /* Pfade, die keine Sprachfassung haben und deshalb nie ein Praefix bekommen.
@@ -950,18 +952,130 @@ function prerender(file, lang, props) {
 
 const NOSCRIPT_START = '<!-- i18n:noscript:start -->';
 const NOSCRIPT_END = '<!-- i18n:noscript:end -->';
+const VORAB_START = '<!-- i18n:vorab:start -->';
+const VORAB_END = '<!-- i18n:vorab:end -->';
 
-/* Idempotent ersetzen, genau wie bei den hreflang-Blocken: beim ersten Lauf
-   tritt der erzeugte Block an die Stelle des von Hand gepflegten Inhalts, bei
-   jedem weiteren nur noch an die Stelle seiner selbst. */
+/* Seit 15.12.2026 steht der vorgerenderte Text nicht mehr IN <noscript>,
+   sondern als gewoehnliches Element vor <x-dc>. Grund: verbreitete
+   Textauszieher (Mozilla Readability und was darauf aufbaut, also die Abrufe
+   von ChatGPT, Claude, Perplexity und viele Trainingskorpora) verwerfen
+   <noscript> ganz. Uebrig blieben fuer sie nur die {{ }}-Platzhalter der
+   Vorlage. Die Begruendung oben gilt weiter: der Block darf im Browser mit
+   JavaScript nie im DOM stehen. Darum
+     - blendet ihn eine Stilregel aus, bevor er gemalt wird (eine Regel im
+       Stylesheet, kein style-Attribut: Readability wertet nur das Attribut
+       als unsichtbar),
+     - zeigt ihn eine <noscript>-Regel wieder, wenn JavaScript aus ist,
+     - entfernt ihn das Skript direkt dahinter, noch waehrend der Parser
+       laeuft. Kein querySelector, kein Observer und keine Messroutine sieht
+       ihn je.
+   Idempotent wie bisher: beim ersten Lauf ersetzt der Block den alten
+   noscript-Block, danach nur noch sich selbst. */
+function vorabMarkup(block) {
+  return `${VORAB_START}
+<style>#euc-vorab{display:none}</style><noscript><style>#euc-vorab{display:block}</style></noscript>
+<div id="euc-vorab">
+${block}
+</div>
+<script>(function(e){if(e&&e.parentNode)e.parentNode.removeChild(e)})(document.getElementById('euc-vorab'))</script>
+${VORAB_END}`;
+}
+
 function injectNoscript(html, block) {
-  const marked = `${NOSCRIPT_START}\n${block}\n${NOSCRIPT_END}`;
-  const existing = new RegExp(`${NOSCRIPT_START}[\\s\\S]*?${NOSCRIPT_END}`);
-  if (existing.test(html)) return html.replace(existing, () => marked);
+  const marked = vorabMarkup(block);
+  const current = new RegExp(`${VORAB_START}[\\s\\S]*?${VORAB_END}`);
+  if (current.test(html)) return html.replace(current, () => marked);
+  const old = new RegExp(`<noscript>\\s*${NOSCRIPT_START}[\\s\\S]*?${NOSCRIPT_END}\\s*</noscript>`, 'i');
+  if (old.test(html)) return html.replace(old, () => marked);
   if (/<noscript>[\s\S]*?<\/noscript>/i.test(html)) {
-    return html.replace(/<noscript>[\s\S]*?<\/noscript>/i, () => `<noscript>\n${marked}\n</noscript>`);
+    return html.replace(/<noscript>[\s\S]*?<\/noscript>/i, () => marked);
   }
-  return html.replace(/<body([^>]*)>/i, (full) => `${full}\n<noscript>\n${marked}\n</noscript>`);
+  return html.replace(/<body([^>]*)>/i, (full) => `${full}\n${marked}`);
+}
+
+/* Die Sprachwahl im Fuss besteht aus Knoepfen; im Vorabtext waeren das fuenf
+   nackte Woerter. Hier werden sie zu echten Verweisen auf dieselbe Seite in
+   der jeweiligen Sprache, damit auch ein Crawler ohne hreflang-Auswertung die
+   Fassungen findet. Erst NACH prefixLinks, sonst bekaeme /en/... ein zweites
+   Praefix. */
+const LANG_NAMES = { de: 'Deutsch', en: 'English', fr: 'Français', it: 'Italiano', es: 'Español' };
+/* Dasselbe fuer die Fussleiste der statischen Seiten: aus den Knoepfen
+   (oder den Verweisen eines frueheren Laufs) werden Verweise auf genau diese
+   Seite in der jeweiligen Sprache. Laeuft bei jedem Bau neu, deshalb stimmt
+   die Adresse auch dort, wo die Fussleiste byteweise aus governance/index.html
+   kopiert wurde (funktionen, demo). Das Skript in i18n.js faengt den Klick
+   weiter ab und merkt sich die Wahl. */
+function footerLangAnchors(html, page) {
+  return html.replace(/<(button|a)\b[^>]*\bdata-euc-lang-to="(de|en|fr|it|es)"[^>]*>([^<]*)<\/(?:button|a)>/g,
+    (full, tag, l, label) => `<a href="${urlFor(l, page.path)}" hreflang="${l}" lang="${l}" data-euc-lang-to="${l}">${label}</a>`);
+}
+
+/* JSON-LD: Viele Seiten verweisen per @id auf #organization und #website,
+   die nur auf der Startseite stehen. Google loest @id nicht seitenuebergreifend
+   auf; der Artikel haette dann keinen Herausgeber. Hier bekommt jede Seite die
+   fehlenden Knoten knapp dazu, die Startseite ihr Logo. Unveraenderte Bloecke
+   bleiben Zeichen fuer Zeichen, wie sie sind. #software bleibt bewusst offen:
+   ein SoftwareApplication-Knoten ohne Angebot und Bewertung erzeugt in der
+   Search Console Warnungen. */
+const LD_ORG = 'https://kisuno.ai/#organization';
+const LD_WEB = 'https://kisuno.ai/#website';
+const LD_LOGO = { '@type': 'ImageObject', url: 'https://kisuno.ai/apple-touch-icon.png', width: 180, height: 180 };
+const LD_ORG_NODE = {
+  '@type': 'Organization', '@id': LD_ORG, name: 'Kisuno', url: 'https://kisuno.ai/', logo: LD_LOGO,
+  parentOrganization: { '@type': 'Organization', name: 'Herr Informatik GmbH', url: 'https://herr-informatik.ch' }
+};
+const LD_WEB_NODE = { '@type': 'WebSite', '@id': LD_WEB, url: 'https://kisuno.ai/', name: 'Kisuno', publisher: { '@id': LD_ORG } };
+
+function ensureOrgNodes(html) {
+  const re = /(<script type="application\/ld\+json">\s*)([\s\S]*?)(\s*<\/script>)/g;
+  const blocks = [];
+  let m;
+  while ((m = re.exec(html))) {
+    try { blocks.push({ start: m.index + m[1].length, len: m[2].length, d: JSON.parse(m[2]) }); }
+    catch { return html; }
+  }
+  if (!blocks.length) return html;
+  const defined = new Set(), refs = new Set();
+  const walk = (o) => {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (!o || typeof o !== 'object') return;
+    if ('@id' in o) (Object.keys(o).length > 1 ? defined : refs).add(o['@id']);
+    Object.values(o).forEach(walk);
+  };
+  blocks.forEach(b => walk(b.d));
+  const changed = new Set();
+  for (const b of blocks) {
+    for (const n of (Array.isArray(b.d['@graph']) ? b.d['@graph'] : [b.d])) {
+      if (n && n['@id'] === LD_ORG && n['@type'] === 'Organization' && !n.logo) { n.logo = LD_LOGO; changed.add(b); }
+    }
+  }
+  const add = [];
+  const needWeb = refs.has(LD_WEB) && !defined.has(LD_WEB);
+  if ((refs.has(LD_ORG) || needWeb) && !defined.has(LD_ORG)) add.push(LD_ORG_NODE);
+  if (needWeb) add.push(LD_WEB_NODE);
+  if (add.length) {
+    let t = blocks.find(b => Array.isArray(b.d['@graph']));
+    if (!t) {
+      t = blocks[0];
+      const ctx = t.d['@context'] || 'https://schema.org';
+      delete t.d['@context'];
+      t.d = { '@context': ctx, '@graph': [t.d] };
+    }
+    t.d['@graph'].push(...add);
+    changed.add(t);
+  }
+  if (!changed.size) return html;
+  let out = html;
+  for (const b of [...blocks].reverse()) {
+    if (changed.has(b)) out = out.slice(0, b.start) + JSON.stringify(b.d, null, 2) + out.slice(b.start + b.len);
+  }
+  return out;
+}
+
+function languageLinks(html, page) {
+  const run = new RegExp(LANGS.map(l => `<p>${LANG_NAMES[l]}</p>`).join('\\s*'));
+  const links = LANGS.map(l => `<a href="${urlFor(l, page.path)}" hreflang="${l}" lang="${l}">${LANG_NAMES[l]}</a>`).join(' ');
+  return html.replace(run, () => `<p>${links}</p>`);
 }
 
 function noscriptBlock(page, lang) {
@@ -969,7 +1083,7 @@ function noscriptBlock(page, lang) {
   // Die Laufzeit setzt die Sprachpraefixe im DOM nach (assets/i18n.js). An den
   // noscript-Inhalt kommt sie nicht heran -- der ist fuer den Browser Text --,
   // also muessen die Verweise hier schon in der Zielsprache stehen.
-  return prefixLinks(blocks.join('\n'), lang);
+  return languageLinks(prefixLinks(blocks.join('\n'), lang), page);
 }
 
 /* --------------------------------- Erzeugung --------------------------------- */
@@ -1003,12 +1117,58 @@ async function buildStatic(page, lang, meta, chrome, metaDe) {
   let out = replaceTagged(src, lookup);
   out = rewriteHead(out, { lang, pagePath: page.path, meta, ldCtx, origin: page.origin });
   out = prefixLinks(out, lang);
+  out = footerLangAnchors(out, page);
+  out = ensureOrgNodes(out);
   return { html: out, missing };
 }
 
-async function buildDc(page, lang, meta) {
+/* JSON-LD der .dc-Seiten: Sie haben keine data-i18n-Blaetter, ihre Texte
+   stehen in den Woerterbuechern des Logikskripts. renderVals() liefert fuer
+   jede Sprache denselben Baum (t, faqItems, ...); beide Baeume werden hier
+   parallel abgeschritten, und jedes Paar aus deutschem und uebersetztem
+   String wandert in denselben Index wie bei den statischen Seiten. Ein
+   deutscher String mit zwei verschiedenen Uebersetzungen fliegt heraus,
+   genau wie dort. Was nicht passt, bleibt unveraendert. */
+function buildLdIndexFromVals(page, lang) {
+  const { script } = splitDc(dcSources.get(page.src) || '');
+  if (!script) return null;
+  const de = runRenderVals(script, 'de', {});
+  const tr = runRenderVals(script, lang, {});
+  const index = new Map();
+  const tainted = new Set();
+  const seen = new Set();
+  const walk = (a, b, depth) => {
+    if (depth > 12 || a === null || b === null || a === undefined || b === undefined) return;
+    if (typeof a === 'string' && typeof b === 'string') {
+      const k = normLd(a), v = normLd(b);
+      if (!k || !v || k === v) return;
+      if (index.has(k) && index.get(k) !== v) tainted.add(k);
+      else index.set(k, v);
+      return;
+    }
+    if (typeof a !== 'object' || typeof b !== 'object' || seen.has(a)) return;
+    seen.add(a);
+    if (Array.isArray(a) && Array.isArray(b)) {
+      for (let i = 0; i < Math.min(a.length, b.length); i++) walk(a[i], b[i], depth + 1);
+      return;
+    }
+    for (const key of Object.keys(a)) {
+      if (Object.prototype.hasOwnProperty.call(b, key)) walk(a[key], b[key], depth + 1);
+    }
+  };
+  walk(de, tr, 0);
+  for (const t of tainted) index.delete(t);
+  return index;
+}
+
+async function buildDc(page, lang, meta, metaDe) {
   const src = dcSources.get(page.src) ?? await readFile(join(ROOT, page.src), 'utf8');
-  let out = rewriteHead(src, { lang, pagePath: page.path, meta });
+  let ldCtx = null;
+  try {
+    const index = buildLdIndexFromVals(page, lang);
+    if (index) ldCtx = { index, meta, metaDe };
+  } catch { /* ohne Index bleibt das JSON-LD wie bisher */ }
+  let out = rewriteHead(src, { lang, pagePath: page.path, meta, ldCtx });
 
   // Relative Verweise brechen eine Ebene tiefer.
   out = out.replace(/src="\.\/support\.js"/g, 'src="/support.js"');
@@ -1027,6 +1187,7 @@ async function buildDc(page, lang, meta) {
       out = injectNoscript(out, `<h1>${escapeText(meta.title)}</h1>\n<p>${escapeText(meta.description || '')}</p>`);
     }
   }
+  out = ensureOrgNodes(out);
   return { html: out, missing: [], errors };
 }
 
@@ -1062,6 +1223,8 @@ async function main() {
        deutsche Fassung wird direkt aus *.dc.html ausgeliefert. */
     const deSrc = await readFile(join(ROOT, page.src), 'utf8');
     let deOut = injectHreflang(deSrc, page.path, page.origin);
+    if (page.kind === 'static') deOut = footerLangAnchors(deOut, page);
+    deOut = ensureOrgNodes(deOut);
     if (page.kind === 'dc') {
       try {
         deOut = injectNoscript(deOut, noscriptBlock(page, 'de'));
@@ -1079,7 +1242,7 @@ async function main() {
       if (pageMeta && !meta) problems.push(`${page.key}/${lang}: Metadaten fehlen`);
       const built = page.kind === 'static'
         ? await buildStatic(page, lang, meta, chrome, pageMeta ? pageMeta.de : null)
-        : await buildDc(page, lang, meta);
+        : await buildDc(page, lang, meta, pageMeta ? pageMeta.de : null);
       if (built.missing.length) {
         problems.push(`${page.key}/${lang}: ${built.missing.length} Schluessel ohne Uebersetzung (${[...new Set(built.missing)].slice(0, 3).join(', ')})`);
       }
@@ -1145,19 +1308,23 @@ async function writeSitemap() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const page of PAGES) {
+    // sitemap:false = erreichbar, aber nicht zur Indexierung angeboten (die
+    // Teepause traegt dazu noindex, follow; Entscheid vom 15.12.2026).
+    if (page.sitemap === false) continue;
     const m = { ...page, lastmod: gitDatum(page.src, page.lastmod) };
     const origin = page.origin || ORIGIN;
     for (const lang of LANGS) {
       lines.push('  <url>');
       lines.push(`    <loc>${origin}${urlFor(lang, page.path)}</loc>`);
-      for (const alt of LANGS) {
-        lines.push(`    <xhtml:link rel="alternate" hreflang="${alt}" href="${origin}${urlFor(alt, page.path)}"/>`);
-      }
-      lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${page.path}"/>`);
       lines.push(`    <lastmod>${m.lastmod}</lastmod>`);
       lines.push(`    <changefreq>${m.changefreq}</changefreq>`);
       // Uebersetzungen stehen eine Stufe unter der deutschen Fassung.
       lines.push(`    <priority>${lang === 'de' ? m.priority : Math.max(0.1, (parseFloat(m.priority) - 0.1)).toFixed(1)}</priority>`);
+      // Das Sitemap-Schema erlaubt fremde Elemente nur nach den eigenen.
+      for (const alt of LANGS) {
+        lines.push(`    <xhtml:link rel="alternate" hreflang="${alt}" href="${origin}${urlFor(alt, page.path)}"/>`);
+      }
+      lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${page.path}"/>`);
       lines.push('  </url>');
     }
   }

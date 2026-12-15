@@ -1,0 +1,405 @@
+/* --------------------------------------------------------------------------
+   25. Funktionsseite: Nutzenkarten, Vergleich der Fassungen, filterbare Liste
+
+   Steht vor dem erzeugten Positionsblock der Figur, weil dieser Block das
+   Dateiende belegt und bei jeder Neuerzeugung ab seinem Markierungskommentar
+   neu geschrieben wird. Alles, was danach stuende, waere beim naechsten Lauf
+   verloren.
+   -------------------------------------------------------------------------- */
+
+/* Untertitel unter einer H2: kleiner als .euc-lead, aber deutlich ueber dem
+   Fliesstext, damit die Einleitung einer Sektion nicht wie ein erster Absatz
+   aussieht. */
+.fx-sub {
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--c-body-soft);
+  max-width: var(--w-measure);
+  margin: 0 0 var(--s-6);
+}
+
+/* ------------------------------------------------------- Nutzenkarten */
+
+.fx-nutzen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s-5);
+  margin: 0 0 var(--s-6);
+}
+
+.fx-nk {
+  position: relative;
+  background: var(--c-surface);
+  border: var(--bd);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-soft);
+  padding: 24px 24px 20px;
+  overflow: hidden;
+}
+
+/* Die Nummer ordnet die sechs Punkte, ohne eine Liste zu sein. Sie ist Dekor:
+   aria-hidden im Markup, damit sie keiner Vorleseeinrichtung begegnet. */
+.fx-nk-nr {
+  position: absolute;
+  top: 10px; right: 16px;
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--c-ice-tint);
+  user-select: none;
+}
+
+.fx-nk-t {
+  position: relative;
+  margin: 0 0 10px;
+  padding-right: 44px;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.fx-nk-p {
+  margin: 0 0 var(--s-4);
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--c-body);
+}
+
+/* Das Beispiel ist der Teil, an dem ein Leser erkennt, ob ihn das betrifft.
+   Deshalb eigene Flaeche und eine Kante links, nicht nur Kursivschrift. */
+.fx-nk-b {
+  border-left: 2px solid var(--c-ice-300);
+  background: var(--c-ice-100);
+  border-radius: 0 var(--r-frame) var(--r-frame) 0;
+  padding: 12px 14px;
+}
+.fx-nk-bl {
+  margin: 0 0 4px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--c-eu-500);
+}
+.fx-nk-bp {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--c-body);
+}
+.fx-nk-l { margin: var(--s-3) 0 0; font-size: 14px; }
+
+/* ------------------------------------------------- Vergleich der Fassungen */
+
+.fx-tab th[scope="row"] { font-weight: 500; color: var(--c-body); }
+.fx-tab td { font-variant-numeric: tabular-nums; }
+/* Die Spalte der erneuerten Fassung ist die Aussage der Tabelle. */
+.fx-tab .fx-tab-neu { color: var(--c-eu-700); font-weight: 600; }
+.fx-tab thead th:last-child { color: var(--c-eu-700); }
+
+.fx-quelle {
+  margin: calc(var(--s-5) * -1) 0 var(--s-6);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-body-soft);
+  max-width: var(--w-measure);
+}
+
+.fx-warum { margin: 0 0 var(--s-5); }
+.fx-warum-k {
+  background: var(--c-surface);
+  border: var(--bd);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-flat);
+  padding: 20px 24px;
+}
+.fx-warum-t {
+  margin: 0 0 var(--s-3);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.fx-warum-k ul { margin: 0; padding-left: 20px; }
+.fx-warum-k li {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--c-body);
+}
+.fx-warum-k li:last-child { margin-bottom: 0; }
+
+/* Der Stand-Kasten sagt, was heute gilt. Er darf nicht wie ein Werbekasten
+   aussehen, deshalb warme Flaeche statt Eisblau und eine Goldkante: dieselbe
+   Interpunktionsfarbe, die die Marke sonst fuer Hinweise benutzt. */
+.fx-stand {
+  border-left: 3px solid var(--c-gold-500);
+  background: var(--c-surface-warm);
+  border-radius: 0 var(--r-card) var(--r-card) 0;
+  box-shadow: var(--sh-flat);
+  padding: 18px 22px;
+  margin: 0 0 var(--s-5);
+  max-width: var(--w-measure);
+}
+.fx-stand-t {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.fx-stand-p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--c-body);
+}
+
+/* ------------------------------------------------------------- Legende */
+
+.fx-legende {
+  background: var(--c-bg-cool);
+  border: 1px solid var(--c-line-soft);
+  border-radius: var(--r-card);
+  padding: 16px 20px;
+  margin: 0 0 var(--s-5);
+}
+.fx-legende-t {
+  margin: 0 0 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-body-soft);
+}
+.fx-legende ul { list-style: none; margin: 0; padding: 0; }
+.fx-legende li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--c-body);
+}
+.fx-legende li:last-child { margin-bottom: 0; }
+.fx-legende li > span:last-child { flex: 1 1 auto; }
+
+/* --------------------------------------------------------------- Marken */
+
+.fx-tag {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  border-radius: var(--r-status);
+  padding: 2px 9px;
+  white-space: nowrap;
+  /* Die Marke steht in der Zeile des Namens und soll sie nicht aufblaehen. */
+  transform: translateY(-1px);
+}
+.fx-tag-heute  { color: var(--c-body-soft); background: #EDF0F2; }
+.fx-tag-neu    { color: #0F5B46; background: rgba(29, 174, 122, .14); }
+.fx-tag-arbeit { color: #6B4E02; background: rgba(244, 197, 66, .20); }
+.fx-tag-geplant { color: var(--c-body-soft); background: transparent; box-shadow: inset 0 0 0 1px #C5CED8; }
+
+/* ---------------------------------------------------- Suche und Sprungleiste */
+
+.fx-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-4);
+  margin: 0 0 var(--s-4);
+}
+.fx-such { display: block; flex: 1 1 280px; max-width: 420px; }
+.fx-such-l {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-body);
+}
+.fx-such-i {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--f-body);
+  font-size: 15px;
+  color: var(--c-ink);
+  background: var(--c-surface);
+  border: 1px solid var(--c-hairline-strong);
+  border-radius: var(--r-frame);
+  padding: 10px 14px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.fx-such-i:focus-visible {
+  outline: 2px solid var(--c-eu-700);
+  outline-offset: 1px;
+  border-color: var(--c-eu-700);
+}
+.fx-zaehler {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--c-body-soft);
+}
+.fx-zaehler b { color: var(--c-eu-700); font-variant-numeric: tabular-nums; }
+
+.fx-sprung { margin: 0 0 var(--s-6); }
+.fx-sprung-t {
+  margin: 0 0 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-body-soft);
+}
+.fx-sprung ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+}
+.fx-sprung li { margin: 0; }
+.fx-sprung a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  font-size: 13.5px;
+  text-decoration: none;
+  color: var(--c-eu-700);
+  background: var(--c-surface);
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--r-status);
+  padding: 6px 14px;
+  transition: border-color var(--d-hover) var(--ease-out),
+              box-shadow var(--d-hover) var(--ease-out);
+}
+.fx-sprung a b {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--c-body-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------- Die Liste */
+
+.fx-gruppe { margin: 0 0 var(--s-7); scroll-margin-top: 90px; }
+.fx-gruppe-t {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.26;
+  letter-spacing: -0.016em;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.fx-gruppe-s {
+  margin: 0 0 var(--s-4);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--c-body-soft);
+  max-width: var(--w-measure);
+}
+
+.fx-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--c-line-soft);
+}
+.fx-e {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 4px var(--s-5);
+  align-items: baseline;
+  margin: 0;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--c-line-soft);
+}
+/* display: grid schlaegt das display: none, das der Browser dem Attribut
+   hidden gibt. Ohne diese Zeile filtert die Suche unsichtbar: die Zaehlung
+   stimmt, die Liste bleibt stehen. Dasselbe gilt fuer die Gruppe. */
+.fx-e[hidden] { display: none; }
+.fx-e-k { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+.fx-e-n {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.fx-e-d {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--c-body);
+}
+/* Was noch nicht fertig ist, steht blasser da: die Marke sagt es, und die
+   Farbe sagt es ein zweites Mal, ohne ein Wort zu brauchen. */
+.fx-e.is-arbeit .fx-e-n,
+.fx-e.is-geplant .fx-e-n { color: var(--c-body); }
+.fx-e.is-arbeit .fx-e-d,
+.fx-e.is-geplant .fx-e-d { color: var(--c-body-soft); }
+
+.fx-leer {
+  margin: 0 0 var(--s-5);
+  padding: 16px 20px;
+  background: var(--c-bg-cool);
+  border-radius: var(--r-card);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--c-body);
+}
+
+/* ---------------------------------------------------------- Unterschiede */
+
+.fx-unter { list-style: none; margin: 0 0 var(--s-5); padding: 0; max-width: var(--w-measure); }
+.fx-unter li {
+  position: relative;
+  margin: 0 0 var(--s-3);
+  padding-left: 26px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--c-body);
+}
+.fx-unter li::before {
+  content: "";
+  position: absolute;
+  left: 4px; top: 9px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--c-gold-500);
+}
+.fx-unter-q { margin: 0 0 var(--s-5); font-size: 14.5px; }
+
+/* ------------------------------------------------------------- Schmaler */
+
+@media (max-width: 760px) {
+  .fx-e { grid-template-columns: 1fr; gap: 4px; padding: 14px 2px; }
+  .fx-nk { padding: 20px 18px 18px; }
+  .fx-nk-nr { font-size: 42px; top: 8px; right: 12px; }
+  .fx-nk-t { padding-right: 36px; font-size: 17px; }
+  .fx-sub { font-size: 16px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-sprung a:hover {
+    border-color: var(--c-ice-300);
+    box-shadow: var(--sh-1);
+  }
+}
+
+@media print {
+  .fx-filter, .fx-sprung { display: none; }
+  .fx-nk, .fx-warum-k, .fx-stand { box-shadow: none; }
+}

@@ -267,18 +267,21 @@ function background() {
   <rect width="${W}" height="${H}" fill="url(#veil)"/>`;
 }
 
-/* Die Wortmarke: dasselbe Zeichen wie icon.svg, daneben "Kisuno" in Tinte.
+/* Die Wortmarke: dasselbe Zeichen wie icon.svg und die App (ui/public/
+   favicon.svg): eine abgerundete Kachel im Kisuno-Blau mit dem weissen K.
    Der blaue Zusatz "AI" ist mit der Umbenennung entfallen, genau wie in der
    Kopfleiste der Website (assets/i18n.js, BRAND_MAIN ohne Beiwort). */
+const K_PATH = 'M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z';
 function brand() {
   const size = 34;
   const y = BRAND_Y - 25;
+  const k = size / 193.55;
   const mark = `
+  <defs><linearGradient id="kmark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4480"/><stop offset="1" stop-color="#0A1C36"/></linearGradient></defs>
   <g transform="translate(${PAD} ${y})">
-    <rect width="${size}" height="${size}" rx="${size * 7 / 32}" fill="${C.ink}"/>
-    <g transform="scale(${size / 32}) translate(3.5 4)">
-      <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" fill="none" stroke="${C.bg}" stroke-width="1.7" stroke-linejoin="round"/>
-      <circle cx="17.5" cy="5.4" r="2.4" fill="${C.gold}"/>
+    <rect width="${size}" height="${size}" rx="${round(size * 0.225)}" fill="url(#kmark)"/>
+    <g transform="scale(${round(k)}) translate(-5.9 -3.23)">
+      <path d="${K_PATH}" fill="#FFFFFF"/>
     </g>
   </g>`;
   const x = PAD + size + 14;

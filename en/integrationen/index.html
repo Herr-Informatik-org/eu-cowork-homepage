@@ -44,6 +44,7 @@
 <link rel="preload" href="/fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/content.css">
+<link rel="stylesheet" href="/assets/kisuno-demo.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18394206044"></script>
 <script>
@@ -58,6 +59,7 @@
      als npm-Paket @vercel/analytics: die Seite hat keinen Build-Schritt, es
      gibt also nichts, was das Paket buendeln koennte. Vercel liefert die Datei
      unter /_vercel/insights/ selbst aus; lokal antwortet sie mit 404. -->
+<script defer src="/assets/kisuno-demo.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -67,33 +69,34 @@
 <!-- ==================== HEADER ==================== -->
 <header class="euc-header">
   <a class="euc-brand" href="/en">
-    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" stroke="#0B1E33" stroke-width="1.5" stroke-linejoin="round"></path>
-      <circle cx="17.5" cy="5.4" r="2.1" fill="#F4C542"></circle>
-    </svg>
+    <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
     <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
   </a>
 
   <nav class="euc-nav" aria-label="Hauptnavigation">
+    <a href="/en/funktionen" data-i18n="chrome.nav.features">Features</a>
     <a href="/en/preise" data-i18n="chrome.nav.pricing">Pricing</a>
     <a href="/docs/en" data-i18n="chrome.nav.docs">Docs</a>
     <a href="/en/blog" data-i18n="chrome.nav.blog">Blog</a>
   </nav>
 
+  <button class="euc-theme" type="button" data-euc-theme aria-pressed="false"><svg class="euc-theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"></path></svg><svg class="euc-theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><span class="euc-vh" data-i18n="chrome.theme">Dark mode</span></button>
+
   <div class="euc-header-cta">
     <select class="euc-lang" data-euc-lang aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
-    <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host for free</a>
+    <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host</a>
     <a class="euc-btn-primary" href="/en/warteliste" data-i18n="chrome.cta.waitlist">Get started</a>
   </div>
 
   <details class="euc-mob">
     <summary aria-label="Menü"><span></span><span></span><span></span></summary>
     <div class="euc-mob-panel">
+      <a href="/en/funktionen" data-i18n="chrome.nav.features">Features</a>
       <a href="/en/preise" data-i18n="chrome.nav.pricing">Pricing</a>
       <a href="/docs/en" data-i18n="chrome.nav.docs">Docs</a>
       <a href="/en/blog" data-i18n="chrome.nav.blog">Blog</a>
       <a class="euc-btn-primary" href="/en/warteliste" data-i18n="chrome.cta.waitlist">Get started</a>
-      <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host for free</a>
+      <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host</a>
       <select class="euc-lang" data-euc-lang aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
     </div>
   </details>
@@ -118,6 +121,13 @@
     <p class="euc-lead" data-i18n="hero.lead">Five connections are prepared and ready to use without any development work: your ERP, SharePoint from Microsoft 365, web search with source references, the generation of Excel, Word and PDF files, and your own documents as a knowledge base. They are activated and released during setup in the admin panel. Every further system with a programming interface is connected via the Model Context Protocol.</p>
   </section>
 
+  <!-- ==================== KLICKBARE DEMO ==================== -->
+  <section class="euc-wrap-wide kd-embed" aria-labelledby="demo">
+    <h2 id="demo" data-i18n="demo.h2">Live preview: from the ERP to the finished file</h2>
+    <p class="fx-sub" data-i18n="demo.p">Kisuno reads the bookings from the ERP and creates an Excel file from them. Pick a task and watch.</p>
+    <div data-kisuno-demo="xls" data-kd-more="/demo"></div>
+  </section>
+
   <div class="euc-wrap">
 
     <div class="kurz-gesagt">
@@ -128,7 +138,7 @@
         <li data-i18n="kurz.item3">For widely used tools such as HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe and Google Drive, ready-made MCP servers exist in the open ecosystem.</li>
         <li data-i18n="kurz.item4">Connections with a shared service account run through the MCP gateway. There, permissions apply per server and per individual tool, evaluated in the order user, role, group, server default.</li>
         <li data-i18n="kurz.item5">If the person’s identity is passed through to the target system, for example with SharePoint via the Microsoft account, the target system enforces the permissions itself and its logging applies.</li>
-        <li data-i18n="kurz.item6">Every tool call through the gateway lands in the audit log and can be exported. The Outlook add-in is in beta and in internal use today, the Excel add-in is in progress.</li>
+        <li data-i18n="kurz.item6">Every tool call through the gateway lands in the audit log and can be exported. The Outlook add-in is available, the Excel add-in is coming soon.</li>
       </ul>
     </div>
 
@@ -274,11 +284,11 @@
     <!-- ==================== 6 ==================== -->
     <section class="euc-section">
       <h2 id="add-ins" data-i18n="sec6.h2">Add-ins for Outlook and Excel</h2>
-      <p data-i18n="sec6.p1">The Outlook add-in is in beta: it runs in internal use with us today and is not yet generally available. It opens as a pane next to the open email and summarises, drafts replies, translates and extracts tasks. The Excel add-in is in progress. The goal remains to make Kisuno usable directly in the mail window and in the spreadsheet, instead of switching between application and browser.</p>
+      <p data-i18n="sec6.p1">The Outlook add-in is available. It opens as a pane next to the open email and summarises, drafts replies, translates and extracts tasks. You work directly in the mail window, without switching between application and browser. The Excel add-in for spreadsheets is coming soon.</p>
 
       <div class="chips">
-        <span class="chip chip-gold" data-i18n="sec6.chip1">Outlook add-in: beta, in internal use</span>
-        <span class="chip chip-neutral" data-i18n="sec6.chip2">Excel add-in: in progress</span>
+        <span class="chip chip-neutral" data-i18n="sec6.chip1">Outlook add-in: available</span>
+        <span class="chip chip-gold" data-i18n="sec6.chip2">Excel add-in: coming soon</span>
       </div>
 
       <p data-i18n="sec6.p2">Until then, both run through the browser: paste in emails and spreadsheet excerpts, download generated Excel and Word files. The range of functions is the same, only the route is longer.</p>
@@ -331,7 +341,7 @@
       </ul>
     </nav>
 
-    <p class="geprueft" data-i18n="meta.checked">Last reviewed: <time datetime="2026-08">August 2026</time></p>
+    <p class="geprueft" data-i18n="meta.checked">Last reviewed: <time datetime="2026-12">December 2026</time></p>
 
   </div>
 </main>
@@ -343,10 +353,7 @@
 
       <div class="euc-footer-brandcol">
         <div class="euc-footer-brand">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-            <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" stroke="#A5D8E6" stroke-width="1.5" stroke-linejoin="round"></path>
-            <circle cx="17.5" cy="5.4" r="2.1" fill="#F4C542"></circle>
-          </svg>
+          <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
           <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
         </div>
         <p class="euc-footer-tagline" data-i18n="chrome.footer.tagline">Your AI coworker. Stays in Europe.</p>
@@ -363,7 +370,7 @@
             </span>
             <div>
               <div class="euc-badge-t" data-i18n="chrome.footer.badge1t">Deployable anywhere</div>
-              <div class="euc-badge-s" data-i18n="chrome.footer.badge1s">Managed, own cloud or on-prem</div>
+              <div class="euc-badge-s" data-i18n="chrome.footer.badge1s">Managed today. Own cloud or on-prem once the repository is released</div>
             </div>
           </div>
           <div class="euc-badge">
@@ -388,7 +395,8 @@
         <div class="euc-footer-col">
           <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.product">Product</p>
           <nav aria-label="Produkt">
-            <a href="/en/#funktionen" data-i18n="chrome.footer.link.features">Features</a>
+            <a href="/en/funktionen" data-i18n="chrome.footer.link.features">Features</a>
+            <a href="/en/demo" data-i18n="chrome.footer.link.demo">Demo</a>
             <a href="/en/preise" data-i18n="chrome.footer.link.pricing">Pricing</a>
             <a href="/en/#souveraenitaet" data-i18n="chrome.footer.link.sovereignty">Sovereignty</a>
             <a href="/en/integrationen" data-i18n="chrome.footer.link.integrations">Integrations</a>
@@ -423,11 +431,11 @@
         <div class="euc-footer-col">
           <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.lang">Language</p>
           <nav aria-label="Sprache">
-            <button type="button" data-euc-lang-to="de">Deutsch</button>
-            <button type="button" data-euc-lang-to="en">English</button>
-            <button type="button" data-euc-lang-to="fr">Français</button>
-            <button type="button" data-euc-lang-to="it">Italiano</button>
-            <button type="button" data-euc-lang-to="es">Español</button>
+            <a href="/integrationen" hreflang="de" lang="de" data-euc-lang-to="de">Deutsch</a>
+            <a href="/en/integrationen" hreflang="en" lang="en" data-euc-lang-to="en">English</a>
+            <a href="/fr/integrationen" hreflang="fr" lang="fr" data-euc-lang-to="fr">Français</a>
+            <a href="/it/integrationen" hreflang="it" lang="it" data-euc-lang-to="it">Italiano</a>
+            <a href="/es/integrationen" hreflang="es" lang="es" data-euc-lang-to="es">Español</a>
           </nav>
         </div>
       </div>
@@ -444,40 +452,70 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://kisuno.ai/en/integrationen#webpage",
-  "url": "https://kisuno.ai/en/integrationen",
-  "name": "Integrationen: Kisuno mit euren Systemen verbinden",
-  "inLanguage": "en",
-  "isPartOf": {
-    "@id": "https://kisuno.ai/#website"
-  },
-  "about": {
-    "@id": "https://kisuno.ai/#software"
-  },
-  "description": "Kisuno bindet euer ERP, SharePoint und jedes System mit API über MCP an. Fünf Anbindungen vorbereitet, Rechte bis auf Werkzeugebene, Audit-Log pro Aufruf.",
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Start",
-        "item": "https://kisuno.ai/en"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://kisuno.ai/en/integrationen#webpage",
+      "url": "https://kisuno.ai/en/integrationen",
+      "name": "Integrations: connecting Kisuno to your systems",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://kisuno.ai/#website"
       },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Integrationen",
-        "item": "https://kisuno.ai/en/integrationen"
+      "about": {
+        "@id": "https://kisuno.ai/#software"
+      },
+      "description": "Kisuno connects your ERP, SharePoint and any system with an API via MCP. Five integrations prepared, tool-level permissions, an audit log per call.",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://kisuno.ai/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Integrations",
+            "item": "https://kisuno.ai/en/integrationen"
+          }
+        ]
+      },
+      "abstract": "Kisuno bringt fünf vorbereitete Anbindungen mit, die pro Kunde aktiviert und konfiguriert werden: das ERP, SharePoint aus Microsoft 365, Websuche mit Quellenangabe, das Erzeugen von Excel-, Word- und PDF-Dateien und eigene Dokumente als Wissensbasis. Jedes weitere System mit Programmierschnittstelle wird über das Model Context Protocol (MCP) angebunden, einen offenen Standard ohne Anbieterbindung. Für verbreitete Werkzeuge wie HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe und Google Drive gibt es fertige MCP-Server aus dem offenen Ökosystem, eigene Systeme werden über ihre REST-API angebunden. Anbindungen mit gemeinsamem Dienstkonto laufen über das MCP-Gateway, das Rechte pro Server und pro einzelnem Werkzeug prüft, in der Reihenfolge Nutzer, Rolle, Gruppe, Voreinstellung des Servers, und jeden Tool-Aufruf im exportierbaren Audit-Log festhält. Wird die Identität der Person bis ins Zielsystem durchgereicht, setzt dieses die Rechte selbst durch. Das Outlook-Add-in ist verfügbar, das Excel-Add-in ist bald verfügbar.",
+      "publisher": {
+        "@id": "https://kisuno.ai/#organization"
+      },
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kisuno.ai/#organization",
+      "name": "Kisuno",
+      "url": "https://kisuno.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kisuno.ai/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Herr Informatik GmbH",
+        "url": "https://herr-informatik.ch"
       }
-    ]
-  },
-  "abstract": "Kisuno bringt fünf vorbereitete Anbindungen mit, die pro Kunde aktiviert und konfiguriert werden: das ERP, SharePoint aus Microsoft 365, Websuche mit Quellenangabe, das Erzeugen von Excel-, Word- und PDF-Dateien und eigene Dokumente als Wissensbasis. Jedes weitere System mit Programmierschnittstelle wird über das Model Context Protocol (MCP) angebunden, einen offenen Standard ohne Anbieterbindung. Für verbreitete Werkzeuge wie HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe und Google Drive gibt es fertige MCP-Server aus dem offenen Ökosystem, eigene Systeme werden über ihre REST-API angebunden. Anbindungen mit gemeinsamem Dienstkonto laufen über das MCP-Gateway, das Rechte pro Server und pro einzelnem Werkzeug prüft, in der Reihenfolge Nutzer, Rolle, Gruppe, Voreinstellung des Servers, und jeden Tool-Aufruf im exportierbaren Audit-Log festhält. Wird die Identität der Person bis ins Zielsystem durchgereicht, setzt dieses die Rechte selbst durch. Das Outlook-Add-in ist in Beta und intern im Einsatz, das Excel-Add-in ist in Arbeit.",
-  "publisher": {
-    "@id": "https://kisuno.ai/#organization"
-  },
-  "dateModified": "2026-08-05"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kisuno.ai/#website",
+      "url": "https://kisuno.ai/",
+      "name": "Kisuno",
+      "publisher": {
+        "@id": "https://kisuno.ai/#organization"
+      }
+    }
+  ]
 }
 </script>
 
@@ -489,42 +527,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Was ist ein MCP-Server?",
+      "name": "What is an MCP server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ein MCP-Server ist ein kleines Programm, das eine Anwendung für KI-Systeme zugänglich macht. Er spricht das Model Context Protocol, einen offenen Standard, und meldet der KI eine Liste benannter Werkzeuge wie „Datensätze suchen“ oder „Datei ablegen“. Die KI ruft diese Werkzeuge auf, statt direkt auf die Anwendung zuzugreifen."
+        "text": "An MCP server is a small program that makes an application accessible to AI systems. It speaks the Model Context Protocol, an open standard, and reports to the AI a list of named tools such as “search records” or “store file”. The AI calls these tools instead of accessing the application directly."
       }
     },
     {
       "@type": "Question",
-      "name": "Können wir unser ERP anbinden, ohne dass jeder alles sieht?",
+      "name": "Can we connect our ERP without everyone seeing everything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Rechte gelten pro Server und pro einzelnem Werkzeug, nicht nur pro System. Ein Werkzeug zum Lesen von Rechnungen kann für die Buchhaltung freigegeben sein, während das Werkzeug für Lohndaten für alle ausser der Geschäftsleitung gesperrt bleibt. Wird zusätzlich die Nutzer-Identität ins ERP durchgereicht, greifen dort auch die bestehenden Benutzerrechte."
+        "text": "Yes. Permissions apply per server and per individual tool, not only per system. A tool for reading invoices can be released to accounting while the tool for payroll data remains blocked for everyone except the management. If the user identity is additionally passed through to the ERP, the existing user permissions apply there as well."
       }
     },
     {
       "@type": "Question",
-      "name": "Was, wenn es für unser System keinen fertigen MCP-Server gibt?",
+      "name": "What if there is no ready-made MCP server for our system?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dann baut ihr einen davor, sofern euer System eine REST-API hat. Der Server übersetzt zwischen Protokoll und Schnittstelle und legt fest, welche Werkzeuge es gibt. Die Fachlogik bleibt in eurem System. Weil MCP ein offener Standard ist, funktioniert dieser Server auch mit anderen KI-Anwendungen weiter."
+        "text": "Then you build one in front of it, provided your system has a REST API. The server translates between the protocol and the interface and defines which tools exist. The business logic stays in your system. Because MCP is an open standard, this server also keeps working with other AI applications."
       }
     },
     {
       "@type": "Question",
-      "name": "Bleiben bei der Websuche alle Daten in Europa?",
+      "name": "Does all data stay in Europe with web search?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein, und das sagen wir bewusst so. Speicherung und Modellverarbeitung bleiben im europäischen Raum, die Suchanfragen selbst werden jedoch an externe Suchmaschinen weitergereicht. Eure Nutzeridentität wird dabei nicht mitgegeben. Wer das nicht will, schaltet die Websuche im Admin-Panel ab."
+        "text": "No, and we say so deliberately. Storage and model processing remain within Europe, but the search queries themselves are passed on to external search engines. Your user identity is not included. Anyone who does not want that switches web search off in the admin panel."
       }
     },
     {
       "@type": "Question",
-      "name": "Wird jeder Zugriff auf unsere Systeme protokolliert?",
+      "name": "Is every access to our systems logged?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, für jede Anbindung, die über das MCP-Gateway läuft. Jeder Tool-Aufruf wird dort im Audit-Log festgehalten, mit Zeitpunkt, Person, Server, Werkzeug und der Entscheidung des Gateways, auch verweigerte Aufrufe. Das Protokoll ist exportierbar und damit für Revision und Nachweispflichten verwendbar. Wo die Identität der Person direkt ins Zielsystem durchgereicht wird, gilt zusätzlich dessen eigene Protokollierung."
+        "text": "Yes, for every connection that runs through the MCP gateway. Every tool call is recorded there in the audit log, with time, person, server, tool and the gateway’s decision, including denied calls. The log can be exported and is therefore usable for audits and documentation obligations. Where the person’s identity is passed straight through to the target system, its own logging applies in addition."
       }
     }
   ],
@@ -562,9 +600,9 @@
     "kurz.item3": "For widely used tools such as HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe and Google Drive, ready-made MCP servers exist in the open ecosystem.",
     "kurz.item4": "Connections with a shared service account run through the MCP gateway. There, permissions apply per server and per individual tool, evaluated in the order user, role, group, server default.",
     "kurz.item5": "If the person’s identity is passed through to the target system, for example with SharePoint via the Microsoft account, the target system enforces the permissions itself and its logging applies.",
-    "kurz.item6": "Every tool call through the gateway lands in the audit log and can be exported. The Outlook add-in is in beta and in internal use today, the Excel add-in is in progress.",
+    "kurz.item6": "Every tool call through the gateway lands in the audit log and can be exported. The Outlook add-in is available, the Excel add-in is coming soon.",
     "kurz.title": "In brief",
-    "meta.checked": "Last reviewed: <time datetime=\"2026-08\">August 2026</time>",
+    "meta.checked": "Last reviewed: <time datetime=\"2026-12\">December 2026</time>",
     "meta.title": "Integrations: ERP and systems via MCP | Kisuno",
     "sec1.h2": "Which connections are prepared",
     "sec1.h3a": "ERP connection",
@@ -633,10 +671,10 @@
     "sec5.tab.th1": "Mode",
     "sec5.tab.th2": "Sign-in to the target system",
     "sec5.tab.th3": "Who enforces the permissions",
-    "sec6.chip1": "Outlook add-in: beta, in internal use",
-    "sec6.chip2": "Excel add-in: in progress",
+    "sec6.chip1": "Outlook add-in: available",
+    "sec6.chip2": "Excel add-in: coming soon",
     "sec6.h2": "Add-ins for Outlook and Excel",
-    "sec6.p1": "The Outlook add-in is in beta: it runs in internal use with us today and is not yet generally available. It opens as a pane next to the open email and summarises, drafts replies, translates and extracts tasks. The Excel add-in is in progress. The goal remains to make Kisuno usable directly in the mail window and in the spreadsheet, instead of switching between application and browser.",
+    "sec6.p1": "The Outlook add-in is available. It opens as a pane next to the open email and summarises, drafts replies, translates and extracts tasks. You work directly in the mail window, without switching between application and browser. The Excel add-in for spreadsheets is coming soon.",
     "sec6.p2": "Until then, both run through the browser: paste in emails and spreadsheet excerpts, download generated Excel and Word files. The range of functions is the same, only the route is longer.",
     "toc.item1": "Which connections are prepared",
     "toc.item2": "What is MCP and why does it matter?",
@@ -649,7 +687,9 @@
     "weiter.item1": "How permissions, roles, costs and audit work in detail",
     "weiter.item2": "Where your data is processed and what does not happen to it",
     "weiter.item3": "41 questions and answers on data protection, operation, features and licensing",
-    "weiter.title": "Next"
+    "weiter.title": "Next",
+    "demo.h2": "Live preview: from the ERP to the finished file",
+    "demo.p": "Kisuno reads the bookings from the ERP and creates an Excel file from them. Pick a task and watch."
   },
   "fr": {
     "crumb.current": "Intégrations",
@@ -676,9 +716,9 @@
     "kurz.item3": "Pour des outils répandus comme HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe et Google Drive, il existe des serveurs MCP prêts à l’emploi issus de l’écosystème ouvert.",
     "kurz.item4": "Les connexions avec un compte de service commun passent par la passerelle MCP. Les droits s’y appliquent par serveur et par outil individuel, évalués dans l’ordre utilisateur, rôle, groupe, réglage par défaut du serveur.",
     "kurz.item5": "Si l’identité de la personne est transmise jusqu’au système cible, par exemple pour SharePoint via le compte Microsoft, c’est le système cible qui applique lui-même les droits et sa propre journalisation s’applique.",
-    "kurz.item6": "Chaque appel d’outil via la passerelle est consigné dans le journal d’audit et reste exportable. L’add-in Outlook est en bêta et utilisé aujourd’hui en interne, l’add-in Excel est en cours de développement.",
+    "kurz.item6": "Chaque appel d’outil via la passerelle est consigné dans le journal d’audit et reste exportable. L’add-in Outlook est disponible, l’add-in Excel sera bientôt disponible.",
     "kurz.title": "En bref",
-    "meta.checked": "Dernière vérification : <time datetime=\"2026-08\">août 2026</time>",
+    "meta.checked": "Dernière vérification : <time datetime=\"2026-12\">décembre 2026</time>",
     "meta.title": "Intégrations : ERP et systèmes via MCP | Kisuno",
     "sec1.h2": "Quelles connexions sont prêtes",
     "sec1.h3a": "Connexion ERP",
@@ -747,10 +787,10 @@
     "sec5.tab.th1": "Mode",
     "sec5.tab.th2": "Connexion au système cible",
     "sec5.tab.th3": "Qui applique les droits",
-    "sec6.chip1": "Add-in Outlook : bêta, utilisé en interne",
-    "sec6.chip2": "Add-in Excel : en cours",
+    "sec6.chip1": "Add-in Outlook : disponible",
+    "sec6.chip2": "Add-in Excel : bientôt disponible",
     "sec6.h2": "Add-ins pour Outlook et Excel",
-    "sec6.p1": "L’add-in Outlook est en bêta : il fonctionne aujourd’hui en interne chez nous et n’est pas encore disponible pour tous. Il s’ouvre comme un volet à côté de l’e-mail ouvert, résume, rédige des réponses, traduit et extrait des tâches. L’add-in Excel est en cours de développement. L’objectif reste de rendre Kisuno utilisable directement dans la fenêtre de messagerie et dans le tableur, sans passer de l’application au navigateur.",
+    "sec6.p1": "L’add-in Outlook est disponible. Il s’ouvre comme un volet à côté de l’e-mail ouvert, résume, rédige des réponses, traduit et extrait des tâches. Vous travaillez directement dans la fenêtre de messagerie, sans passer de l’application au navigateur. L’add-in Excel pour le tableur sera bientôt disponible.",
     "sec6.p2": "En attendant, les deux passent par le navigateur : coller les e-mails et les extraits de tableaux, télécharger les fichiers Excel et Word générés. Le périmètre fonctionnel est identique, seul le chemin est plus long.",
     "toc.item1": "Quelles connexions sont prêtes",
     "toc.item2": "Qu’est-ce que MCP et pourquoi est-ce important ?",
@@ -763,7 +803,9 @@
     "weiter.item1": "Comment fonctionnent en détail les droits, les rôles, les coûts et l’audit",
     "weiter.item2": "Où vos données sont traitées et ce qui ne leur arrive pas",
     "weiter.item3": "41 questions-réponses sur la protection des données, l’exploitation, les fonctionnalités et la licence",
-    "weiter.title": "Pour aller plus loin"
+    "weiter.title": "Pour aller plus loin",
+    "demo.h2": "Aperçu en direct : de l’ERP au fichier terminé",
+    "demo.p": "Kisuno lit les écritures dans l’ERP et en tire un fichier Excel. Choisissez une tâche et observez."
   },
   "it": {
     "crumb.current": "Integrazioni",
@@ -790,9 +832,9 @@
     "kurz.item3": "Per strumenti diffusi come HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe e Google Drive esistono server MCP già pronti nell’ecosistema aperto.",
     "kurz.item4": "I collegamenti con account di servizio comune passano dal gateway MCP. Lì i diritti valgono per server e per singolo strumento, valutati nell’ordine utente, ruolo, gruppo, impostazione predefinita del server.",
     "kurz.item5": "Se l’identità della persona viene trasmessa fino al sistema di destinazione, per esempio in SharePoint tramite l’account Microsoft, è il sistema di destinazione ad applicare i diritti e vale la sua registrazione.",
-    "kurz.item6": "Ogni chiamata a uno strumento tramite il gateway finisce nell’audit log ed è esportabile. L’add-in per Outlook è in beta e oggi in uso interno, quello per Excel è in lavorazione.",
+    "kurz.item6": "Ogni chiamata a uno strumento tramite il gateway finisce nell’audit log ed è esportabile. L’add-in per Outlook è disponibile, quello per Excel sarà presto disponibile.",
     "kurz.title": "In breve",
-    "meta.checked": "Ultima verifica: <time datetime=\"2026-08\">agosto 2026</time>",
+    "meta.checked": "Ultima verifica: <time datetime=\"2026-12\">dicembre 2026</time>",
     "meta.title": "Integrazioni: ERP e sistemi tramite MCP | Kisuno",
     "sec1.h2": "Quali collegamenti sono predisposti",
     "sec1.h3a": "Collegamento all’ERP",
@@ -861,10 +903,10 @@
     "sec5.tab.th1": "Modalità",
     "sec5.tab.th2": "Accesso al sistema di destinazione",
     "sec5.tab.th3": "Chi applica i diritti",
-    "sec6.chip1": "Add-in per Outlook: beta, in uso interno",
-    "sec6.chip2": "Add-in per Excel: in lavorazione",
+    "sec6.chip1": "Add-in per Outlook: disponibile",
+    "sec6.chip2": "Add-in per Excel: presto disponibile",
     "sec6.h2": "Add-in per Outlook ed Excel",
-    "sec6.p1": "L’add-in per Outlook è in beta: oggi è in uso interno presso di noi e non è ancora disponibile in generale. Si apre come riquadro accanto all’e-mail aperta e riassume, redige risposte, traduce ed estrae attività. L’add-in per Excel è in lavorazione. L’obiettivo resta rendere Kisuno utilizzabile direttamente nella finestra di posta e nel foglio di calcolo, invece di passare dall’applicazione al browser.",
+    "sec6.p1": "L’add-in per Outlook è disponibile. Si apre come riquadro accanto all’e-mail aperta e riassume, redige risposte, traduce ed estrae attività. Si lavora direttamente nella finestra di posta, senza passare dall’applicazione al browser. L’add-in per Excel per il foglio di calcolo sarà presto disponibile.",
     "sec6.p2": "Fino ad allora entrambi passano dal browser: incollare e-mail ed estratti di tabelle, scaricare i file Excel e Word generati. Le funzionalità sono le stesse, è solo il percorso a essere più lungo.",
     "toc.item1": "Quali collegamenti sono predisposti",
     "toc.item2": "Che cos’è MCP e perché è importante?",
@@ -877,7 +919,9 @@
     "weiter.item1": "Come funzionano nel dettaglio diritti, ruoli, costi e audit",
     "weiter.item2": "Dove vengono elaborati i Suoi dati e che cosa non succede loro",
     "weiter.item3": "41 domande e risposte su protezione dei dati, esercizio, funzioni e licenza",
-    "weiter.title": "Continua"
+    "weiter.title": "Continua",
+    "demo.h2": "Anteprima dal vivo: dall’ERP al file pronto",
+    "demo.p": "Kisuno legge le registrazioni dall’ERP e ne ricava un file Excel. Scegliete un compito e osservate."
   },
   "es": {
     "crumb.current": "Integraciones",
@@ -904,9 +948,9 @@
     "kurz.item3": "Para herramientas extendidas como HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe y Google Drive existen servidores MCP ya listos en el ecosistema abierto.",
     "kurz.item4": "Las conexiones con una cuenta de servicio compartida pasan por la pasarela MCP. Allí los permisos se aplican por servidor y por herramienta individual, evaluados en el orden usuario, rol, grupo y valor predeterminado del servidor.",
     "kurz.item5": "Si la identidad de la persona se transmite hasta el sistema de destino, por ejemplo en SharePoint mediante la cuenta de Microsoft, es el sistema de destino el que aplica los permisos y rige su propio registro.",
-    "kurz.item6": "Cada llamada a una herramienta a través de la pasarela queda en el registro de auditoría y se puede exportar. El complemento de Outlook está en beta y hoy se usa internamente; el de Excel está en desarrollo.",
+    "kurz.item6": "Cada llamada a una herramienta a través de la pasarela queda en el registro de auditoría y se puede exportar. El complemento de Outlook está disponible; el de Excel estará disponible pronto.",
     "kurz.title": "En resumen",
-    "meta.checked": "Última revisión: <time datetime=\"2026-08\">agosto de 2026</time>",
+    "meta.checked": "Última revisión: <time datetime=\"2026-12\">diciembre de 2026</time>",
     "meta.title": "Integraciones: ERP y sistemas mediante MCP | Kisuno",
     "sec1.h2": "Qué conexiones están preparadas",
     "sec1.h3a": "Conexión con el ERP",
@@ -975,10 +1019,10 @@
     "sec5.tab.th1": "Modo",
     "sec5.tab.th2": "Inicio de sesión en el sistema de destino",
     "sec5.tab.th3": "Quién aplica los permisos",
-    "sec6.chip1": "Complemento de Outlook: beta, en uso interno",
-    "sec6.chip2": "Complemento de Excel: en desarrollo",
+    "sec6.chip1": "Complemento de Outlook: disponible",
+    "sec6.chip2": "Complemento de Excel: disponible pronto",
     "sec6.h2": "Complementos para Outlook y Excel",
-    "sec6.p1": "El complemento de Outlook está en beta: hoy funciona en uso interno en nuestra empresa y todavía no está disponible de forma general. Se abre como un panel junto al correo abierto y resume, redacta respuestas, traduce y extrae tareas. El complemento de Excel está en desarrollo. El objetivo sigue siendo que Kisuno se pueda usar directamente en la ventana de correo y en la hoja de cálculo, en lugar de alternar entre la aplicación y el navegador.",
+    "sec6.p1": "El complemento de Outlook está disponible. Se abre como un panel junto al correo abierto y resume, redacta respuestas, traduce y extrae tareas. Así se trabaja directamente en la ventana de correo, sin alternar entre la aplicación y el navegador. El complemento de Excel para la hoja de cálculo estará disponible pronto.",
     "sec6.p2": "Hasta entonces, ambos funcionan por el navegador: pegar correos y fragmentos de tablas y descargar los archivos de Excel y Word generados. El alcance funcional es el mismo, solo el camino es más largo.",
     "toc.item1": "Qué conexiones están preparadas",
     "toc.item2": "¿Qué es MCP y por qué es importante?",
@@ -991,7 +1035,9 @@
     "weiter.item1": "Cómo funcionan en detalle los permisos, los roles, los costes y la auditoría",
     "weiter.item2": "Dónde se procesan sus datos y qué no ocurre con ellos",
     "weiter.item3": "41 preguntas y respuestas sobre protección de datos, operación, funciones y licencia",
-    "weiter.title": "Continuar"
+    "weiter.title": "Continuar",
+    "demo.h2": "Vista en directo: del ERP al archivo terminado",
+    "demo.p": "Kisuno lee los asientos del ERP y crea con ellos un archivo Excel. Elija una tarea y observe."
   }
 };</script>
 

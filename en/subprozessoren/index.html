@@ -67,12 +67,14 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<noscript>
-<!-- i18n:noscript:start -->
+<!-- i18n:vorab:start -->
+<style>#euc-vorab{display:none}</style><noscript><style>#euc-vorab{display:block}</style></noscript>
+<div id="euc-vorab">
 <p><a href="/en">Kisuno AI</a></p>
-<p><a href="/en/preise">Pricing</a> <a href="/docs/en">Docs</a> <a href="/en/blog">Blog</a></p>
+<p><a href="/en/funktionen">Features</a> <a href="/en/preise">Pricing</a> <a href="/docs/en">Docs</a> <a href="/en/blog">Blog</a></p>
+<p>Dark mode</p>
 <p>EN</p>
-<p><a href="/en/self-hosting">Self-host for free</a> <a href="/en/warteliste">Get started</a></p>
+<p><a href="/en/self-hosting">Self-host</a> <a href="/en/warteliste">Get started</a></p>
 <p><a href="/en/sicherheit">← Back to Trust Center</a></p>
 <h1>Subprocessors</h1>
 <p>Current list of subprocessors. Changes are announced in advance. This list forms part of the DPA.</p>
@@ -96,30 +98,27 @@
 <p>Web search, no third-party tracking</p>
 <p>On Kisuno infrastructure</p>
 <p>CH/EU</p>
-<p>Status: continuously maintained. When self-hosting, all subprocessors are removed except the model providers you choose yourself.</p>
+<p>Status: continuously maintained. When self-hosting, possible once the repository is released, all subprocessors are removed except the model providers you choose yourself.</p>
 <p>Kisuno AI</p>
 <p>Your AI coworker. Stays in Europe.</p>
 <p>Deployable anywhere</p>
-<p>Managed, own cloud or on-prem</p>
+<p>Managed today. Own cloud or on-prem once the repository is released</p>
 <p>GDPR-compliant</p>
 <p>EU deployment</p>
 <p><a href="/en/sicherheit">More about security</a></p>
 <p>Swiss instance · Lupfig --:--:--</p>
 <p>Product</p>
-<p><a href="/en/#funktionen">Features</a> <a href="/en/preise">Pricing</a> <a href="/en/#souveraenitaet">Sovereignty</a> <a href="/en/integrationen">Integrations</a> <a href="/en/vergleich">Comparison</a> <a href="/en/self-hosting">Self-Host</a> <a href="/en/faq">FAQ</a> <a href="/docs/en">Documentation</a> <a href="/en/blog">Blog</a> <a href="/en/vision">Our vision</a> <a href="/en/wartung">Tea break</a> <a href="https://bookings.cloud.microsoft/book/EUCoworkAI@herr-informatik.ch/s/iV6m40hkW0inG5cSVxP46Q2?ismsaljsauthenabled">Book a live demo</a></p>
+<p><a href="/en/funktionen">Features</a> <a href="/en/demo">Demo</a> <a href="/en/preise">Pricing</a> <a href="/en/#souveraenitaet">Sovereignty</a> <a href="/en/integrationen">Integrations</a> <a href="/en/vergleich">Comparison</a> <a href="/en/self-hosting">Self-Host</a> <a href="/en/faq">FAQ</a> <a href="/docs/en">Documentation</a> <a href="/en/blog">Blog</a> <a href="/en/vision">Our vision</a> <a href="/en/wartung">Tea break</a> <a href="https://bookings.cloud.microsoft/book/EUCoworkAI@herr-informatik.ch/s/iV6m40hkW0inG5cSVxP46Q2?ismsaljsauthenabled">Book a live demo</a></p>
 <p>Trust</p>
 <p><a href="/en/sicherheit">Security &amp; Trust</a> <a href="/en/governance">Governance</a> <a href="/en/avv">DPA</a> <a href="/en/sicherheit#toms">TOM overview</a> <a href="/en/subprozessoren">Subprocessors</a></p>
 <p>Legal</p>
 <p><a href="/en/impressum">Imprint</a> <a href="/en/datenschutz">Privacy</a> <a href="/en/agb">Terms (GTC)</a></p>
 <p>Language</p>
-<p>Deutsch</p>
-<p>English</p>
-<p>Français</p>
-<p>Italiano</p>
-<p>Español</p>
+<p><a href="/subprozessoren" hreflang="de" lang="de">Deutsch</a> <a href="/en/subprozessoren" hreflang="en" lang="en">English</a> <a href="/fr/subprozessoren" hreflang="fr" lang="fr">Français</a> <a href="/it/subprozessoren" hreflang="it" lang="it">Italiano</a> <a href="/es/subprozessoren" hreflang="es" lang="es">Español</a></p>
 <p>© 2026 Kisuno by Herr-Informatik GmbH</p>
-<!-- i18n:noscript:end -->
-</noscript>
+</div>
+<script>(function(e){if(e&&e.parentNode)e.parentNode.removeChild(e)})(document.getElementById('euc-vorab'))</script>
+<!-- i18n:vorab:end -->
 <x-dc>
 <helmet>
 <style>
@@ -137,14 +136,42 @@
      Seiten nicht auseinanderdriften. ------------------------------------- */
   :root{
     --f-display:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
-    --c-bg:#FAFAF7; --c-bg-cool:#F5F8FA; --c-surface:#FFFFFF; --c-deep:#0B1E33;
-    --c-ink:#0B1E33; --c-body:#41505E; --c-body-soft:#5A6472; --c-muted:#8A96A2;
-    --c-eu-700:#12326B; --c-eu-500:#2E6C86; --c-ice-300:#A5D8E6;
-    --c-line:#E7ECF0; --c-line-soft:#EEF1F4;
-    --sh-1:0 1px 2px rgba(11,30,51,.05);
-    --sh-2:0 1px 2px rgba(11,30,51,.05), 0 8px 20px -12px rgba(11,30,51,.18);
-    --edge:inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(11,30,51,.06);
+    --c-bg:light-dark(#F7F9FB, #0D1B2A); --c-bg-cool:light-dark(#EEF3F7, #0A1521); --c-surface:light-dark(#FFFFFF, #152639); --c-deep:light-dark(#0B1E33, #07111C);
+    --c-ink:light-dark(#0B1E33, #EEF3F8); --c-body:light-dark(#41505E, #C0CEDB); --c-body-soft:light-dark(#5A6472, #9AAEC2); --c-muted:light-dark(#8A96A2, #6B8196);
+    --c-eu-700:light-dark(#12326B, #8FCBE0); --c-eu-500:light-dark(#2E6C86, #86C3DA); --c-ice-300:#A5D8E6;
+    --c-line:light-dark(#E7ECF0, #22364C); --c-line-soft:light-dark(#EEF1F4, #1A2C40);
+    --sh-1:0 1px 2px light-dark(rgba(11,30,51,.05), rgba(0,0,0,.3));
+    --sh-2:0 1px 2px light-dark(rgba(11,30,51,.05), rgba(0,0,0,.3)), 0 8px 20px -12px light-dark(rgba(11,30,51,.18), rgba(0,0,0,.6));
+    --edge:inset 0 1px 0 light-dark(rgba(255,255,255,.34), rgba(255,255,255,.05)), inset 0 0 0 1px light-dark(rgba(11,30,51,.06), rgba(165,216,230,.09));
+
+    /* neu mit der dunklen Darstellung */
+    --c-surface-sunken:light-dark(#EAF1F6, #09131E);
+    --c-ice-tint:light-dark(#EAF3F7, #15304A);
+    --c-gold-ink:light-dark(#6B4E02, #F0CF6E);
+    --c-btn:light-dark(#0B1E33, #A5D8E6);
+    --c-btn-hover:light-dark(#15304C, #C4E7F1);
+    --c-on-btn:light-dark(#F7FAFC, #0B1E33);
+    --c-ctl:light-dark(#FFFFFF, #152639);
+    --c-ctl-line-hover:light-dark(#9FB0C0, #5F7B95);
+    --c-hover:light-dark(rgba(11,30,51,.05), rgba(165,216,230,.08));
+    --c-press:light-dark(rgba(11,30,51,.06), rgba(165,216,230,.11));
+    --fill-mark:linear-gradient(light-dark(#1B4480, #2B5C9E), light-dark(#0A1C36, #143462));
+    --fill-brand:linear-gradient(135deg, light-dark(#2E6C86, #A5D8E6) 0%, light-dark(#12326B, #6FA8D6) 55%, light-dark(#0B1E33, #3F7CC9) 100%);
+    --ambient-1:light-dark(rgb(155 209 225), rgb(46 108 134));
+    --ambient-2:light-dark(rgb(129 153 218), rgb(63 124 201));
+    --ambient-3:light-dark(rgba(167,158,214,.0), rgb(18 50 107));
+    --ambient-opacity:.42;
+    --mat-bar:light-dark(rgba(247,249,251,.72), rgba(13,27,42,.72));
+    --mat-bar-scrolled:light-dark(rgba(247,249,251,.86), rgba(13,27,42,.88));
+    --ease-spring:cubic-bezier(.34,1.36,.64,1);
+    --motion-shift:14px;
   }
+  /* Hell und dunkel wie in der App, Werte wortgleich zu assets/content.css. */
+  :root{ color-scheme:light dark; }
+  :root[data-theme="light"]{ color-scheme:light; }
+  :root[data-theme="dark"]{ color-scheme:dark; --ambient-opacity:.55; }
+  @media (prefers-reduced-motion: reduce){ :root{ --motion-shift:0px; } }
+
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body{
@@ -167,26 +194,26 @@
 <div id="top">
   <dc-import name="SiteHeader" active-nav="security" on-landing="{{ false }}" hint-size="100%,88px"></dc-import>
   <main style="max-width:940px; margin:0 auto; padding:clamp(124px,15vw,168px) clamp(20px,5vw,40px) clamp(64px,8vw,104px);">
-    <a href="/sicherheit" style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; color:#12326B; text-decoration:none; display:inline-flex; align-items:center; min-height:44px;">← {{ t.back }}</a>
-    <h1 style="font-family:var(--f-display); font-weight:400; font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-.019em; color:#0B1E33; margin:20px 0 0;">{{ t.h1 }}</h1>
-    <p style="font-family:'Inter',sans-serif; font-size:17.5px; line-height:1.58; letter-spacing:-0.005em; color:#41505E; margin:16px 0 0; max-width:640px;">{{ t.intro }}</p>
+    <a href="/sicherheit" style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; color:var(--c-eu-700); text-decoration:none; display:inline-flex; align-items:center; min-height:44px;">← {{ t.back }}</a>
+    <h1 style="font-family:var(--f-display); font-weight:400; font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-.019em; color:var(--c-ink); margin:20px 0 0;">{{ t.h1 }}</h1>
+    <p style="font-family:'Inter',sans-serif; font-size:17.5px; line-height:1.58; letter-spacing:-0.005em; color:var(--c-body); margin:16px 0 0; max-width:640px;">{{ t.intro }}</p>
 
-    <div style="margin-top:36px; border:0; border-radius:20px; overflow-x:auto; -webkit-overflow-scrolling:touch; background:#fff; box-shadow:0 1px 2px rgba(11,30,51,.05), 0 8px 20px -12px rgba(11,30,51,.18), inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(11,30,51,.06);">
-      <div style="display:grid; grid-template-columns:1.4fr 1.6fr 1fr 0.9fr; min-width:640px; gap:0; background:#F5F8FA; border-bottom:1px solid #E7ECF0;">
+    <div style="margin-top:36px; border:0; border-radius:20px; overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--c-surface); box-shadow:var(--sh-2), var(--edge);">
+      <div style="display:grid; grid-template-columns:1.4fr 1.6fr 1fr 0.9fr; min-width:640px; gap:0; background:var(--c-bg-cool); border-bottom:1px solid var(--c-line);">
         <sc-for list="{{ t.head }}" as="h" hint-placeholder-count="4">
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#2E6C86; padding:13px 16px;">{{ h }}</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--c-eu-500); padding:13px 16px;">{{ h }}</div>
         </sc-for>
       </div>
       <sc-for list="{{ t.rows }}" as="r" hint-placeholder-count="4">
-        <div style="display:grid; grid-template-columns:1.4fr 1.6fr 1fr 0.9fr; min-width:640px; gap:0; border-bottom:1px solid #EEF1F4; align-items:center;">
-          <div style="padding:15px 16px; font-family:var(--f-display); font-size:15px; font-weight:500; color:#0B1E33;">{{ r.name }}</div>
-          <div style="padding:15px 16px; font-family:'Inter',sans-serif; font-size:14px; line-height:1.52; color:#41505E;">{{ r.purpose }}</div>
-          <div style="padding:15px 16px; font-family:'Inter',sans-serif; font-size:14px; line-height:1.52; color:#41505E;">{{ r.location }}</div>
+        <div style="display:grid; grid-template-columns:1.4fr 1.6fr 1fr 0.9fr; min-width:640px; gap:0; border-bottom:1px solid var(--c-line-soft); align-items:center;">
+          <div style="padding:15px 16px; font-family:var(--f-display); font-size:15px; font-weight:500; color:var(--c-ink);">{{ r.name }}</div>
+          <div style="padding:15px 16px; font-family:'Inter',sans-serif; font-size:14px; line-height:1.52; color:var(--c-body);">{{ r.purpose }}</div>
+          <div style="padding:15px 16px; font-family:'Inter',sans-serif; font-size:14px; line-height:1.52; color:var(--c-body);">{{ r.location }}</div>
           <div style="padding:15px 16px;"><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:{{ r.tagColor }}; background:{{ r.tagBg }}; border:1px solid {{ r.tagBorder }}; border-radius:99px; padding:4px 10px;">{{ r.region }}</span></div>
         </div>
       </sc-for>
     </div>
-    <p style="font-family:'Inter',sans-serif; font-size:13.5px; line-height:1.6; color:#5A6472; margin:22px 0 0;">{{ t.note }}</p>
+    <p style="font-family:'Inter',sans-serif; font-size:13.5px; line-height:1.6; color:var(--c-body-soft); margin:22px 0 0;">{{ t.note }}</p>
   </main>
   <dc-import name="SiteFooter" on-landing="{{ false }}" hint-size="100%,440px"></dc-import>
 </div>
@@ -208,7 +235,7 @@ class Component extends DCLogic {
           { name:'Europäische Inferenz-Anbieter (GLM, Kimi, DeepSeek)', purpose:'Modell-Inferenz der offenen Spitzenmodelle', location:'Server in Europa', region:'EU', eu:true },
           { name:'SearXNG (self-hosted)', purpose:'Websuche, ohne Drittanbieter-Tracking', location:'Auf Infrastruktur von Kisuno', region:'CH/EU', eu:true }
         ],
-        note:'Stand: laufend gepflegt. Bei Self-Hosting entfallen sämtliche Subprozessoren ausser den von euch selbst gewählten Modellanbietern.'
+        note:'Stand: laufend gepflegt. Bei Self-Hosting, möglich sobald das Repository erscheint, entfallen sämtliche Subprozessoren ausser den von euch selbst gewählten Modellanbietern.'
       },
       en: {
         back:'Back to Trust Center', h1:'Subprocessors',
@@ -220,7 +247,7 @@ class Component extends DCLogic {
           { name:'European inference providers (GLM, Kimi, DeepSeek)', purpose:'Model inference for the open frontier models', location:'Servers in Europe', region:'EU', eu:true },
           { name:'SearXNG (self-hosted)', purpose:'Web search, no third-party tracking', location:'On Kisuno infrastructure', region:'CH/EU', eu:true }
         ],
-        note:'Status: continuously maintained. When self-hosting, all subprocessors are removed except the model providers you choose yourself.'
+        note:'Status: continuously maintained. When self-hosting, possible once the repository is released, all subprocessors are removed except the model providers you choose yourself.'
       },
       fr: {
         back:'Retour au Trust Center', h1:'Sous-traitants ultérieurs',
@@ -232,7 +259,7 @@ class Component extends DCLogic {
           { name:'Fournisseurs d\'inférence européens (GLM, Kimi, DeepSeek)', purpose:'Inférence des modèles ouverts de premier plan', location:'Serveurs en Europe', region:'EU', eu:true },
           { name:'SearXNG (self-hosted)', purpose:'Recherche web, sans traceurs tiers', location:'Sur l\'infrastructure de Kisuno', region:'CH/EU', eu:true }
         ],
-        note:'État : mis à jour en continu. En auto-hébergement, tous les sous-traitants ultérieurs disparaissent, à l\'exception des fournisseurs de modèles que vous choisissez vous-même.'
+        note:'État : mis à jour en continu. En auto-hébergement, possible dès que le dépôt sera publié, tous les sous-traitants ultérieurs disparaissent, à l\'exception des fournisseurs de modèles que vous choisissez vous-même.'
       },
       it: {
         back:'Torna al Trust Center', h1:'Sub-responsabili del trattamento',
@@ -244,7 +271,7 @@ class Component extends DCLogic {
           { name:'Fornitori di inferenza europei (GLM, Kimi, DeepSeek)', purpose:'Inferenza dei modelli aperti di punta', location:'Server in Europa', region:'EU', eu:true },
           { name:'SearXNG (self-hosted)', purpose:'Ricerca web, senza tracciamento di terzi', location:'Sull\'infrastruttura di Kisuno', region:'CH/EU', eu:true }
         ],
-        note:'Stato: aggiornato costantemente. In caso di self-hosting decadono tutti i sub-responsabili del trattamento, ad eccezione dei fornitori di modelli scelti da Lei.'
+        note:'Stato: aggiornato costantemente. In caso di self-hosting, possibile non appena il repository sarà pubblicato, decadono tutti i sub-responsabili del trattamento, ad eccezione dei fornitori di modelli scelti da Lei.'
       },
       es: {
         back:'Volver al Trust Center', h1:'Subencargados del tratamiento',
@@ -256,7 +283,7 @@ class Component extends DCLogic {
           { name:'Proveedores de inferencia europeos (GLM, Kimi, DeepSeek)', purpose:'Inferencia de los modelos abiertos de primer nivel', location:'Servidores en Europa', region:'EU', eu:true },
           { name:'SearXNG (self-hosted)', purpose:'Búsqueda web, sin rastreo de terceros', location:'En la infraestructura de Kisuno', region:'CH/EU', eu:true }
         ],
-        note:'Estado: actualizado de forma continua. En el self-hosting desaparecen todos los subencargados del tratamiento, salvo los proveedores de modelos que usted mismo elija.'
+        note:'Estado: actualizado de forma continua. En el self-hosting, posible en cuanto se publique el repositorio, desaparecen todos los subencargados del tratamiento, salvo los proveedores de modelos que usted mismo elija.'
       }
     };
   }
@@ -266,7 +293,7 @@ class Component extends DCLogic {
     const lang = this.state.lang || 'de';
     const base = this.C[lang] || this.C.de;
     const rows = base.rows.map(r => ({ name:r.name, purpose:r.purpose, location:r.location, region:r.region,
-      tagColor:'#2E6C86', tagBg:'#EAF3F7', tagBorder:'#D6EDF5' }));
+      tagColor:'var(--c-eu-500)', tagBg:'var(--c-ice-tint)', tagBorder:'light-dark(#D6EDF5, #24435A)' }));
     return { t: Object.assign({}, base, { rows }) };
   }
 }
@@ -274,41 +301,71 @@ class Component extends DCLogic {
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://kisuno.ai/en/subprozessoren#webpage",
-  "url": "https://kisuno.ai/en/subprozessoren",
-  "name": "Subprozessoren",
-  "inLanguage": "en",
-  "isPartOf": {
-    "@id": "https://kisuno.ai/#website"
-  },
-  "about": {
-    "@id": "https://kisuno.ai/#software"
-  },
-  "description": "Aktuelle Liste der Unterauftragsverarbeiter von Kisuno; sie ist Teil des AVV, Änderungen werden vorab angekündigt. Green (Lupfig AG) stellt Hosting und Rechenzentrum nach ISO 27001 in Lupfig, Schweiz. Amazon Web Services EMEA SARL übernimmt im Rechenzentrum Frankfurt die Modell-Inferenz der OpenAI- und Anthropic-Modelle über Amazon Bedrock. Europäische Inferenz-Anbieter übernehmen die Modell-Inferenz der offenen Spitzenmodelle GLM, Kimi und DeepSeek auf Servern in Europa. SearXNG läuft self-hosted auf Infrastruktur von Kisuno und liefert Websuche ohne Drittanbieter-Tracking. Bei Self-Hosting entfallen sämtliche Subprozessoren ausser den selbst gewählten Modellanbietern.",
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Start",
-        "item": "https://kisuno.ai/en"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://kisuno.ai/en/subprozessoren#webpage",
+      "url": "https://kisuno.ai/en/subprozessoren",
+      "name": "Subprocessors",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://kisuno.ai/#website"
       },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Trust Center",
-        "item": "https://kisuno.ai/en/sicherheit"
+      "about": {
+        "@id": "https://kisuno.ai/#software"
       },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Subprozessoren",
-        "item": "https://kisuno.ai/en/subprozessoren"
+      "description": "Aktuelle Liste der Unterauftragsverarbeiter von Kisuno; sie ist Teil des AVV, Änderungen werden vorab angekündigt. Green (Lupfig AG) stellt Hosting und Rechenzentrum nach ISO 27001 in Lupfig, Schweiz. Amazon Web Services EMEA SARL übernimmt im Rechenzentrum Frankfurt die Modell-Inferenz der OpenAI- und Anthropic-Modelle über Amazon Bedrock. Europäische Inferenz-Anbieter übernehmen die Modell-Inferenz der offenen Spitzenmodelle GLM, Kimi und DeepSeek auf Servern in Europa. SearXNG läuft self-hosted auf Infrastruktur von Kisuno und liefert Websuche ohne Drittanbieter-Tracking. Bei Self-Hosting, möglich sobald das Repository erscheint, entfallen sämtliche Subprozessoren ausser den selbst gewählten Modellanbietern.",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Start",
+            "item": "https://kisuno.ai/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Trust Center",
+            "item": "https://kisuno.ai/en/sicherheit"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Subprocessors",
+            "item": "https://kisuno.ai/en/subprozessoren"
+          }
+        ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kisuno.ai/#organization",
+      "name": "Kisuno",
+      "url": "https://kisuno.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kisuno.ai/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Herr Informatik GmbH",
+        "url": "https://herr-informatik.ch"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kisuno.ai/#website",
+      "url": "https://kisuno.ai/",
+      "name": "Kisuno",
+      "publisher": {
+        "@id": "https://kisuno.ai/#organization"
+      }
+    }
+  ]
 }
 </script>
 </body>

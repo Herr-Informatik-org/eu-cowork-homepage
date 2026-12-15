@@ -45,6 +45,8 @@ const LANGS = ['de', 'en', 'fr', 'it', 'es'];
    scripts/build-i18n.mjs. */
 const SEITEN = [
   { key: 'landing',        path: '/' },
+  { key: 'funktionen',     path: '/funktionen' },
+  { key: 'demo',           path: '/demo' },
   { key: 'preise',         path: '/preise' },
   { key: 'warteliste',     path: '/warteliste' },
   { key: 'vergleich',      path: '/vergleich' },
@@ -124,7 +126,10 @@ function datei(lang, pfad) {
    verworfen, sonst stuenden 472 Platzhalter im Volltext. Statische Seiten
    haben keinen noscript-Block und werden ganz gelesen. */
 function sichttext(html) {
-  const ns = html.match(/<noscript>([\s\S]*?)<\/noscript>/i);
+  // Seit 15.12.2026 steht der Vorabtext zwischen den vorab-Markern (siehe
+  // build-i18n.mjs, vorabMarkup); der alte noscript-Block bleibt als Rueckfall.
+  const ns = html.match(/<!-- i18n:vorab:start -->([\s\S]*?)<!-- i18n:vorab:end -->/i)
+    || html.match(/<noscript>([\s\S]*?)<\/noscript>/i);
   let s = ns ? ns[1] : html;
   s = s.replace(/<script[\s\S]*?<\/script>/gi, '');
   s = s.replace(/<style[\s\S]*?<\/style>/gi, '');

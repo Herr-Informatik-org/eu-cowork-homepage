@@ -281,15 +281,18 @@ function background(f) {
   <rect width="${f.w}" height="${f.h}" fill="url(#veil)"/>`;
 }
 
+/* Das K der App aus drei Teilen (ui/public/favicon.svg), Zeichenflaeche 5.9 3.23 193.55 193.55. */
+const K_PATH = 'M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z';
+
 function brand(x, baseline, size) {
   const box = size * 1.26;
   const y = baseline - box * 0.74;
   const mark = `
   <g transform="translate(${round(x)} ${round(y)})">
-    <rect width="${round(box)}" height="${round(box)}" rx="${round(box * 7 / 32)}" fill="${C.ink}"/>
-    <g transform="scale(${(box / 32).toFixed(4)}) translate(3.5 4)">
-      <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" fill="none" stroke="${C.bg}" stroke-width="1.7" stroke-linejoin="round"/>
-      <circle cx="17.5" cy="5.4" r="2.4" fill="${C.gold}"/>
+    <defs><linearGradient id="kmark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4480"/><stop offset="1" stop-color="#0A1C36"/></linearGradient></defs>
+    <rect width="${round(box)}" height="${round(box)}" rx="${round(box * 0.225)}" fill="url(#kmark)"/>
+    <g transform="scale(${(box / 193.55).toFixed(5)}) translate(-5.9 -3.23)">
+      <path d="${K_PATH}" fill="#FFFFFF"/>
     </g>
   </g>`;
   const tx = x + box + size * 0.52;
@@ -537,10 +540,10 @@ async function shotFor(motiv, card) {
 function zeichen(x, y, s, radius = 7 / 32) {
   return `
   <g transform="translate(${round(x)} ${round(y)})">
-    <rect width="${round(s)}" height="${round(s)}" rx="${round(s * radius)}" fill="${C.ink}"/>
-    <g transform="scale(${(s / 32).toFixed(5)}) translate(3.5 4)">
-      <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" fill="none" stroke="${C.bg}" stroke-width="1.7" stroke-linejoin="round"/>
-      <circle cx="17.5" cy="5.4" r="2.4" fill="${C.gold}"/>
+    <defs><linearGradient id="kmark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4480"/><stop offset="1" stop-color="#0A1C36"/></linearGradient></defs>
+    <rect width="${round(s)}" height="${round(s)}" rx="${round(s * (radius ? 0.225 : 0))}" fill="url(#kmark)"/>
+    <g transform="scale(${(s / 193.55).toFixed(5)}) translate(-5.9 -3.23)">
+      <path d="${K_PATH}" fill="#FFFFFF"/>
     </g>
   </g>`;
 }

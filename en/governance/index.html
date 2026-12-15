@@ -44,6 +44,7 @@
 <link rel="preload" href="/fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/content.css">
+<link rel="stylesheet" href="/assets/kisuno-demo.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18394206044"></script>
 <script>
@@ -58,6 +59,7 @@
      als npm-Paket @vercel/analytics: die Seite hat keinen Build-Schritt, es
      gibt also nichts, was das Paket buendeln koennte. Vercel liefert die Datei
      unter /_vercel/insights/ selbst aus; lokal antwortet sie mit 404. -->
+<script defer src="/assets/kisuno-demo.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -67,33 +69,34 @@
 <!-- ==================== HEADER ==================== -->
 <header class="euc-header">
   <a class="euc-brand" href="/en">
-    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" stroke="#0B1E33" stroke-width="1.5" stroke-linejoin="round"></path>
-      <circle cx="17.5" cy="5.4" r="2.1" fill="#F4C542"></circle>
-    </svg>
+    <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
     <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
   </a>
 
   <nav class="euc-nav" aria-label="Hauptnavigation">
+    <a href="/en/funktionen" data-i18n="chrome.nav.features">Features</a>
     <a href="/en/preise" data-i18n="chrome.nav.pricing">Pricing</a>
     <a href="/docs/en" data-i18n="chrome.nav.docs">Docs</a>
     <a href="/en/blog" data-i18n="chrome.nav.blog">Blog</a>
   </nav>
 
+  <button class="euc-theme" type="button" data-euc-theme aria-pressed="false"><svg class="euc-theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"></path></svg><svg class="euc-theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><span class="euc-vh" data-i18n="chrome.theme">Dark mode</span></button>
+
   <div class="euc-header-cta">
     <select class="euc-lang" data-euc-lang aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
-    <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host for free</a>
+    <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host</a>
     <a class="euc-btn-primary" href="/en/warteliste" data-i18n="chrome.cta.waitlist">Get started</a>
   </div>
 
   <details class="euc-mob">
     <summary aria-label="Menü"><span></span><span></span><span></span></summary>
     <div class="euc-mob-panel">
+      <a href="/en/funktionen" data-i18n="chrome.nav.features">Features</a>
       <a href="/en/preise" data-i18n="chrome.nav.pricing">Pricing</a>
       <a href="/docs/en" data-i18n="chrome.nav.docs">Docs</a>
       <a href="/en/blog" data-i18n="chrome.nav.blog">Blog</a>
       <a class="euc-btn-primary" href="/en/warteliste" data-i18n="chrome.cta.waitlist">Get started</a>
-      <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host for free</a>
+      <a class="euc-btn-secondary" href="/en/self-hosting" data-i18n="chrome.cta.selfhost">Self-host</a>
       <select class="euc-lang" data-euc-lang aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
     </div>
   </details>
@@ -118,6 +121,13 @@
     <h1 data-i18n="hero.h1">Governance: who may do what, and what it costs</h1>
 
     <p class="euc-lead" data-i18n="hero.lead">In Kisuno it is not the model that decides whether an access is allowed, but a chain of rules that is checked before every tool call. Permissions reach down to individual tools, every call is logged, and consumption is visible before it turns into an invoice.</p>
+  </section>
+
+  <!-- ==================== KLICKBARE DEMO ==================== -->
+  <section class="euc-wrap-wide kd-embed" aria-labelledby="demo">
+    <h2 id="demo" data-i18n="demo.h2">Live preview: permissions apply in the chat</h2>
+    <p class="fx-sub" data-i18n="demo.p">The request for salary data is blocked and recorded in the audit log. Pick a task and watch.</p>
+    <div data-kisuno-demo="rights" data-kd-more="/demo"></div>
   </section>
 
   <div class="euc-wrap">
@@ -278,7 +288,7 @@
       <h3 data-i18n="sec3.h3c">What happens when no rule applies</h3>
       <p data-i18n="sec3.p7">If no user, role or group rule applies, the default of the respective server decides. Set this default to deny immediately after connecting a system and then release individual groups deliberately. That way a freshly connected system cannot accidentally let anyone see more than intended.</p>
 
-      <p data-i18n="sec3.p8">If the permission check itself fails, for example because the rule database is unreachable, the gateway denies the call instead of letting it through. A malfunction therefore leads to an error message in the chat, not to open access. A read-only switch per server that blocks all writing tools at once is planned.</p>
+      <p data-i18n="sec3.p8">If the permission check itself fails, for example because the rule database is unreachable, the gateway denies the call instead of letting it through. A malfunction therefore leads to an error message in the chat, not to open access. The rebuilt platform also has a read-only switch per connected system, and a system without a rule is blocked there from the start.</p>
     </section>
 
     <!-- ==================== ABSCHNITT 4 ==================== -->
@@ -298,7 +308,7 @@
       <p data-i18n="sec4.p2">The audit log is a record of access, not a transcript of conversations. It answers who called which tool on which system and when. The conversations themselves are stored separately in your instance’s database and are subject to the configured retention period.</p>
 
       <h3 data-i18n="sec4.h3b">How long it is kept and where it can be exported</h3>
-      <p data-i18n="sec4.p3">The logs stay in your instance, in your database. When you self-host, they never leave your infrastructure. The export is CSV, filtered by period and person, and can therefore be handed straight to an audit, to the legal department or to an audit tool.</p>
+      <p data-i18n="sec4.p3">The logs stay in your instance, in your database. With self-hosting, possible once the repository is released, they never leave your infrastructure. The export is CSV, filtered by period and person, and can therefore be handed straight to an audit, to the legal department or to an audit tool.</p>
 
       <p data-i18n="sec4.p4">The log of admin actions is chained: every entry carries a checksum over the preceding one, and a built-in check reports when the chain no longer adds up. Removing individual entries after the fact is thus noticed. For conversations the retention period is configurable; expired content is removed together with its search index.</p>
     </section>
@@ -331,7 +341,8 @@
 
       <p data-i18n="sec6.p2">The reason lies in the permissions: an agent comes with a fixed set of instructions and a set of tools. If everyone could build and share their own agents, a second, uncontrolled distribution channel would appear alongside your rule chain. The gateway’s permission check would still apply to every call, but the overview of who works with what would be lost.</p>
 
-      <p data-i18n="sec6.p3">In practice this results in a few well-maintained agents per group instead of many half-finished ones: one for drafting quotes, one for evaluations from the ERP, one for internal knowledge search.</p>
+      <p data-i18n="sec6.p3">In practice this results in a few well-maintained agents per group instead of many half-finished ones: one for drafting quotes, one for evaluations from the ERP, one for internal knowledge search. In the rebuilt platform, projects take the place of agents: they bundle instructions, files and tools and are shared with groups; skills are released by the administration per person and group.</p>
+      <p data-i18n="sec6.p4">How the French data protection authority CNIL describes the risks of agentic AI, and why tool permissions, sign-off and the audit log belong together, is covered in the article <a class="euc-textlink" href="/en/blog/ki-agenten-governance">Agentic AI in France</a>. What the postponed deadlines of the European AI Act leave open and what the Data Act bans is set out in the article <a class="euc-textlink" href="/en/blog/ai-act-fristen-dezember-2026">2 December 2026 and 12 January 2027</a>.</p>
     </section>
 
     <!-- ==================== FAQ ==================== -->
@@ -386,7 +397,7 @@
       </ul>
     </nav>
 
-    <p class="geprueft" data-i18n="meta.checked">Last reviewed: <time datetime="2026-08">August 2026</time></p>
+    <p class="geprueft" data-i18n="meta.checked">Last reviewed: <time datetime="2026-12">December 2026</time></p>
 
   </div>
 </main>
@@ -398,10 +409,7 @@
 
       <div class="euc-footer-brandcol">
         <div class="euc-footer-brand">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-            <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" stroke="#A5D8E6" stroke-width="1.5" stroke-linejoin="round"></path>
-            <circle cx="17.5" cy="5.4" r="2.1" fill="#F4C542"></circle>
-          </svg>
+          <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
           <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
         </div>
         <p class="euc-footer-tagline" data-i18n="chrome.footer.tagline">Your AI coworker. Stays in Europe.</p>
@@ -418,7 +426,7 @@
             </span>
             <div>
               <div class="euc-badge-t" data-i18n="chrome.footer.badge1t">Deployable anywhere</div>
-              <div class="euc-badge-s" data-i18n="chrome.footer.badge1s">Managed, own cloud or on-prem</div>
+              <div class="euc-badge-s" data-i18n="chrome.footer.badge1s">Managed today. Own cloud or on-prem once the repository is released</div>
             </div>
           </div>
           <div class="euc-badge">
@@ -443,7 +451,8 @@
         <div class="euc-footer-col">
           <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.product">Product</p>
           <nav aria-label="Produkt">
-            <a href="/en/#funktionen" data-i18n="chrome.footer.link.features">Features</a>
+            <a href="/en/funktionen" data-i18n="chrome.footer.link.features">Features</a>
+            <a href="/en/demo" data-i18n="chrome.footer.link.demo">Demo</a>
             <a href="/en/preise" data-i18n="chrome.footer.link.pricing">Pricing</a>
             <a href="/en/#souveraenitaet" data-i18n="chrome.footer.link.sovereignty">Sovereignty</a>
             <a href="/en/integrationen" data-i18n="chrome.footer.link.integrations">Integrations</a>
@@ -478,11 +487,11 @@
         <div class="euc-footer-col">
           <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.lang">Language</p>
           <nav aria-label="Sprache">
-            <button type="button" data-euc-lang-to="de">Deutsch</button>
-            <button type="button" data-euc-lang-to="en">English</button>
-            <button type="button" data-euc-lang-to="fr">Français</button>
-            <button type="button" data-euc-lang-to="it">Italiano</button>
-            <button type="button" data-euc-lang-to="es">Español</button>
+            <a href="/governance" hreflang="de" lang="de" data-euc-lang-to="de">Deutsch</a>
+            <a href="/en/governance" hreflang="en" lang="en" data-euc-lang-to="en">English</a>
+            <a href="/fr/governance" hreflang="fr" lang="fr" data-euc-lang-to="fr">Français</a>
+            <a href="/it/governance" hreflang="it" lang="it" data-euc-lang-to="it">Italiano</a>
+            <a href="/es/governance" hreflang="es" lang="es" data-euc-lang-to="es">Español</a>
           </nav>
         </div>
       </div>
@@ -500,40 +509,70 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://kisuno.ai/en/governance#webpage",
-  "url": "https://kisuno.ai/en/governance",
-  "name": "Governance: wer darf was, und was kostet es",
-  "inLanguage": "en",
-  "isPartOf": {
-    "@id": "https://kisuno.ai/#website"
-  },
-  "about": {
-    "@id": "https://kisuno.ai/#software"
-  },
-  "description": "Wer darf welches Werkzeug nutzen, wer sieht welche Daten, was kostet es? Rechte bis auf Werkzeugebene, Audit pro Aufruf, Monatsbudget mit weicher Sperre.",
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Start",
-        "item": "https://kisuno.ai/en"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://kisuno.ai/en/governance#webpage",
+      "url": "https://kisuno.ai/en/governance",
+      "name": "Governance: who may do what, and what it costs",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://kisuno.ai/#website"
       },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Governance",
-        "item": "https://kisuno.ai/en/governance"
+      "about": {
+        "@id": "https://kisuno.ai/#software"
+      },
+      "description": "Who may use which tool, who sees which data, what does it cost? Tool-level permissions, an audit entry per call, a monthly budget with a soft cap.",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://kisuno.ai/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Governance",
+            "item": "https://kisuno.ai/en/governance"
+          }
+        ]
+      },
+      "abstract": "In Kisuno entscheidet eine Regelkette vor dem Modell, ob ein Zugriff auf ein angebundenes System erlaubt ist. Rechte reichen bis auf einzelne Werkzeuge: Rechnungen lesen kann erlaubt sein, während Löhne lesen für dieselbe Person gesperrt bleibt. Die Auswertung folgt der Reihenfolge einzelner Nutzer, Rolle, Gruppe, Voreinstellung des Servers, wobei die erste passende Regel entscheidet. Jeder Tool-Aufruf über das Gateway, jede Admin-Aktion und jede Anmeldung wird protokolliert und ist als CSV exportierbar. Der Verbrauch wird pro Person, Gruppe und Modell in Token und Euro ausgewiesen und gegen ein gemeinsames Monatsbudget verrechnet, mit weicher Sperre statt stiller Überschreitung. Nutzer, Rollen und Gruppen werden lokal gepflegt oder über OIDC aus Entra ID übernommen; die OIDC-Anmeldung wird pro Instanz eingerichtet.",
+      "publisher": {
+        "@id": "https://kisuno.ai/#organization"
+      },
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kisuno.ai/#organization",
+      "name": "Kisuno",
+      "url": "https://kisuno.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kisuno.ai/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Herr Informatik GmbH",
+        "url": "https://herr-informatik.ch"
       }
-    ]
-  },
-  "abstract": "In Kisuno entscheidet eine Regelkette vor dem Modell, ob ein Zugriff auf ein angebundenes System erlaubt ist. Rechte reichen bis auf einzelne Werkzeuge: Rechnungen lesen kann erlaubt sein, während Löhne lesen für dieselbe Person gesperrt bleibt. Die Auswertung folgt der Reihenfolge einzelner Nutzer, Rolle, Gruppe, Voreinstellung des Servers, wobei die erste passende Regel entscheidet. Jeder Tool-Aufruf über das Gateway, jede Admin-Aktion und jede Anmeldung wird protokolliert und ist als CSV exportierbar. Der Verbrauch wird pro Person, Gruppe und Modell in Token und Euro ausgewiesen und gegen ein gemeinsames Monatsbudget verrechnet, mit weicher Sperre statt stiller Überschreitung. Nutzer, Rollen und Gruppen werden lokal gepflegt oder über OIDC aus Entra ID übernommen; die OIDC-Anmeldung wird pro Instanz eingerichtet.",
-  "publisher": {
-    "@id": "https://kisuno.ai/#organization"
-  },
-  "dateModified": "2026-08-05"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kisuno.ai/#website",
+      "url": "https://kisuno.ai/",
+      "name": "Kisuno",
+      "publisher": {
+        "@id": "https://kisuno.ai/#organization"
+      }
+    }
+  ]
 }
 </script>
 
@@ -546,50 +585,50 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Wie verhindern wir, dass Mitarbeiter Firmendaten in öffentliche KI-Tools eingeben?",
+      "name": "How do we stop employees from entering company data into public AI tools?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Indem ihr einen freigegebenen Weg anbietet, der bequemer ist als der private Umweg. Kisuno gibt euch dafür eine eigene Instanz mit euren Konten, euren Systemen und eurem Protokoll. Ein reines Verbot verlagert die Nutzung nur in private Konten, die ihr weder einsehen noch abschalten könnt."
+        "text": "By offering an approved route that is more convenient than the private detour. Kisuno gives you your own instance with your accounts, your systems and your log. A mere ban only shifts usage into private accounts that you can neither inspect nor switch off."
       }
     },
     {
       "@type": "Question",
-      "name": "Kann die KI Lohndaten sehen, wenn wir unser ERP anbinden?",
+      "name": "Can the AI see payroll data if we connect our ERP?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nur wenn ihr das entsprechende Werkzeug freigebt. Die Anbindung besteht aus einzelnen Werkzeugen, und jedes davon wird getrennt freigegeben oder verweigert. Rechnungen lesen kann erlaubt sein, während Löhne lesen für dieselbe Person gesperrt bleibt. Zusätzlich gelten die Zugriffsregeln eures ERP weiter."
+        "text": "Only if you release the corresponding tool. The connection consists of individual tools, and each of them is released or denied separately. Reading invoices can be allowed while reading payroll data remains blocked for the same person. In addition, your ERP’s access rules continue to apply."
       }
     },
     {
       "@type": "Question",
-      "name": "Wie steuern wir, welcher Mitarbeiter welche Daten sehen darf?",
+      "name": "How do we control which employee may see which data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Über Gruppen und Regeln pro Werkzeug. Ihr legt Gruppen an oder übernehmt sie aus Entra ID und gebt jeder Gruppe die Werkzeuge frei, die sie braucht. Die Prüfung erfolgt in der Reihenfolge einzelner Nutzer, Rolle, Gruppe, Voreinstellung des Servers, wobei die erste passende Regel entscheidet."
+        "text": "Through groups and per-tool rules. You create groups or take them from Entra ID and release to each group the tools it needs. The check runs in the order individual user, role, group, server default, with the first matching rule deciding."
       }
     },
     {
       "@type": "Question",
-      "name": "Wie begrenzen wir die KI-Kosten pro Mitarbeiter?",
+      "name": "How do we cap AI costs per employee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Über ein gemeinsames Monatsbudget für die Organisation und ein optionales Monatslimit pro Person. Der Verbrauch wird pro Person, Gruppe und Modell in Token und Euro ausgewiesen. Ist ein Budget erschöpft, wird die nächste Anfrage abgelehnt, statt still weiterzulaufen. Der Admin kann jederzeit anheben."
+        "text": "Through a shared monthly budget for the organisation and an optional monthly limit per person. Consumption is reported per person, group and model in tokens and euros. Once a budget is exhausted, the next request is refused instead of quietly continuing. The admin can raise it at any time."
       }
     },
     {
       "@type": "Question",
-      "name": "Welche Nachweise bekommen wir für ein Audit?",
+      "name": "What evidence do we get for an audit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ein Protokoll aller Tool-Aufrufe mit Zeitpunkt, Person, Zielsystem, Werkzeug und Entscheidung, dazu ein verkettetes Protokoll über Admin-Aktionen, Anmeldungen und Rechteänderungen. Beides ist als CSV exportierbar und bleibt in eurer Instanz. Ob das für eure konkrete Nachweispflicht genügt, klärt ihr mit eurer Rechtsberatung."
+        "text": "A log of all tool calls with time, person, target system, tool and decision, plus a chained log of admin actions, sign-ins and permission changes. Both can be exported as CSV and stay in your instance. Whether that satisfies your specific documentation obligation is something to clarify with your legal advisers."
       }
     },
     {
       "@type": "Question",
-      "name": "Brauchen wir Entra ID, damit Governance funktioniert?",
+      "name": "Do we need Entra ID for governance to work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein. Rollen, Gruppen und Regeln funktionieren vollständig mit lokalen Konten, die ihr per Einladung anlegt. Die Anmeldung über Entra ID wird unterstützt und pro Instanz eingerichtet; sie spart euch die doppelte Pflege, weil Konten bei der ersten Anmeldung entstehen und Gruppenangaben aus dem Anmelde-Token übernommen werden. Automatisches Provisionieren über SCIM ist geplant."
+        "text": "No. Roles, groups and rules work fully with local accounts that you create by invitation. Sign-in via Entra ID is supported and set up per instance; it saves you duplicate maintenance because accounts are created on first sign-in and group claims are taken from the sign-in token. Automatic provisioning via SCIM is planned."
       }
     }
   ],
@@ -630,7 +669,7 @@
     "kurz.item4": "Every tool call through the gateway, every admin action and every sign-in is logged and can be exported as CSV.",
     "kurz.item5": "Consumption is reported per person, group and model in tokens and euros and charged against a shared monthly budget.",
     "kurz.title": "In brief",
-    "meta.checked": "Last reviewed: <time datetime=\"2026-08\">August 2026</time>",
+    "meta.checked": "Last reviewed: <time datetime=\"2026-12\">December 2026</time>",
     "meta.title": "Governance: permissions, budgets, audit | Kisuno",
     "sec1.h2": "Why an AI platform needs its own permission management",
     "sec1.h3": "A ban only displaces usage, it does not end it",
@@ -679,7 +718,7 @@
     "sec3.p5": "Permissions inside a tool, that is on individual fields or rows, are not enforced by Kisuno itself. That is the job of the connected system’s permission management. A tool with a broad range of functions should therefore either not be released at all or only to a group that is allowed to see the data anyway.",
     "sec3.p6": "Permissions are evaluated in a fixed order: individual user, then role, then group, then the server default. The first matching rule decides, and no further search follows. Every decision is therefore explainable, and a one-off approval needs no special role. The fact that permissions apply per individual tool is the distinguishing feature in the <a class=\"euc-textlink\" href=\"/vergleich\">comparison with other platforms</a>.",
     "sec3.p7": "If no user, role or group rule applies, the default of the respective server decides. Set this default to deny immediately after connecting a system and then release individual groups deliberately. That way a freshly connected system cannot accidentally let anyone see more than intended.",
-    "sec3.p8": "If the permission check itself fails, for example because the rule database is unreachable, the gateway denies the call instead of letting it through. A malfunction therefore leads to an error message in the chat, not to open access. A read-only switch per server that blocks all writing tools at once is planned.",
+    "sec3.p8": "If the permission check itself fails, for example because the rule database is unreachable, the gateway denies the call instead of letting it through. A malfunction therefore leads to an error message in the chat, not to open access. The rebuilt platform also has a read-only switch per connected system, and a system without a rule is blocked there from the start.",
     "sec3.tab.caption": "Order of the permission check in the gateway. The first match wins.",
     "sec3.tab.r1c1": "1. User",
     "sec3.tab.r1c2": "Exception for a single person",
@@ -706,7 +745,7 @@
     "sec4.li5": "Creating, inviting, blocking and deleting accounts.",
     "sec4.p1": "Every tool call through the gateway is recorded with time, person, target system, tool and decision, including denied ones. In addition, the platform keeps a continuously chained log of admin actions, sign-ins and permission changes. Both logs reside in your own instance and can be exported as CSV.",
     "sec4.p2": "The audit log is a record of access, not a transcript of conversations. It answers who called which tool on which system and when. The conversations themselves are stored separately in your instance’s database and are subject to the configured retention period.",
-    "sec4.p3": "The logs stay in your instance, in your database. When you self-host, they never leave your infrastructure. The export is CSV, filtered by period and person, and can therefore be handed straight to an audit, to the legal department or to an audit tool.",
+    "sec4.p3": "The logs stay in your instance, in your database. With self-hosting, possible once the repository is released, they never leave your infrastructure. The export is CSV, filtered by period and person, and can therefore be handed straight to an audit, to the legal department or to an audit tool.",
     "sec4.p4": "The log of admin actions is chained: every entry carries a checksum over the preceding one, and a built-in check reports when the chain no longer adds up. Removing individual entries after the fact is thus noticed. For conversations the retention period is configurable; expired content is removed together with its search index.",
     "sec5.h2": "Making costs visible and capping them",
     "sec5.h3a": "Consumption per person, group and model",
@@ -722,7 +761,8 @@
     "sec6.h2": "Approving agents instead of banning them",
     "sec6.p1": "Agents and skills are released in a curated way, neither allowed across the board nor banned across the board. Ordinary accounts use the agents assigned to them and never see the agent builder. A privileged role creates and shares agents, and the admin releases skills per person.",
     "sec6.p2": "The reason lies in the permissions: an agent comes with a fixed set of instructions and a set of tools. If everyone could build and share their own agents, a second, uncontrolled distribution channel would appear alongside your rule chain. The gateway’s permission check would still apply to every call, but the overview of who works with what would be lost.",
-    "sec6.p3": "In practice this results in a few well-maintained agents per group instead of many half-finished ones: one for drafting quotes, one for evaluations from the ERP, one for internal knowledge search.",
+    "sec6.p3": "In practice this results in a few well-maintained agents per group instead of many half-finished ones: one for drafting quotes, one for evaluations from the ERP, one for internal knowledge search. In the rebuilt platform, projects take the place of agents: they bundle instructions, files and tools and are shared with groups; skills are released by the administration per person and group.",
+    "sec6.p4": "How the French data protection authority CNIL describes the risks of agentic AI, and why tool permissions, sign-off and the audit log belong together, is covered in the article <a class=\"euc-textlink\" href=\"/blog/ki-agenten-governance\">Agentic AI in France</a>. What the postponed deadlines of the European AI Act leave open and what the Data Act bans is set out in the article <a class=\"euc-textlink\" href=\"/blog/ai-act-fristen-dezember-2026\">2 December 2026 and 12 January 2027</a>.",
     "toc.item1": "Why an AI platform needs its own permission management",
     "toc.item2": "Where users, roles and groups come from",
     "toc.item3": "Permissions down to tool level",
@@ -734,7 +774,9 @@
     "weiter.item1": "Which systems can be connected and how MCP works",
     "weiter.item2": "Where your data resides and what does not happen to it",
     "weiter.item3": "Frequently asked questions about data, operation and licensing",
-    "weiter.title": "Next"
+    "weiter.title": "Next",
+    "demo.h2": "Live preview: permissions apply in the chat",
+    "demo.p": "The request for salary data is blocked and recorded in the audit log. Pick a task and watch."
   },
   "fr": {
     "crumb.current": "Gouvernance",
@@ -764,7 +806,7 @@
     "kurz.item4": "Chaque appel d’outil via la passerelle, chaque action d’administration et chaque connexion est journalisé et exportable en CSV.",
     "kurz.item5": "La consommation est indiquée par personne, groupe et modèle, en tokens et en euros, et imputée sur un budget mensuel commun.",
     "kurz.title": "En bref",
-    "meta.checked": "Dernière vérification : <time datetime=\"2026-08\">août 2026</time>",
+    "meta.checked": "Dernière vérification : <time datetime=\"2026-12\">décembre 2026</time>",
     "meta.title": "Gouvernance : droits, budgets, audit | Kisuno",
     "sec1.h2": "Pourquoi une plateforme d’IA a besoin de sa propre gestion des droits",
     "sec1.h3": "Une interdiction ne fait que déplacer l’usage, elle n’y met pas fin",
@@ -813,7 +855,7 @@
     "sec3.p5": "Les droits à l’intérieur d’un outil, c’est-à-dire sur des champs ou des lignes, ne sont pas appliqués par Kisuno. C’est la gestion des droits du système connecté qui s’en charge. Un outil au périmètre fonctionnel large ne doit donc pas être autorisé du tout, ou seulement à un groupe qui a de toute façon le droit de voir ces données.",
     "sec3.p6": "Les droits sont évalués dans un ordre fixe : utilisateur individuel, puis rôle, puis groupe, puis réglage par défaut du serveur. La première règle correspondante décide, la recherche s’arrête là. Chaque décision est donc explicable et une autorisation ponctuelle ne nécessite aucun rôle spécial. Le fait que les droits s’appliquent par outil individuel constitue l’élément différenciant dans le <a class=\"euc-textlink\" href=\"/vergleich\">comparatif avec d’autres plateformes</a>.",
     "sec3.p7": "Si aucune règle d’utilisateur, de rôle ou de groupe ne s’applique, c’est le réglage par défaut du serveur concerné qui décide. Réglez ce paramètre sur « refuser » juste après la connexion d’un système, puis autorisez de façon ciblée certains groupes. Ainsi, un système fraîchement connecté ne peut pas laisser voir par mégarde plus que prévu.",
-    "sec3.p8": "Si le contrôle des droits lui-même tombe en panne, par exemple parce que la base de règles est injoignable, la passerelle refuse l’appel au lieu de le laisser passer. Une panne se traduit donc par un message d’erreur dans le chat, et non par un accès ouvert. Un interrupteur « lecture seule » par serveur, bloquant globalement les outils d’écriture, est prévu.",
+    "sec3.p8": "Si le contrôle des droits lui-même tombe en panne, par exemple parce que la base de règles est injoignable, la passerelle refuse l’appel au lieu de le laisser passer. Une panne se traduit donc par un message d’erreur dans le chat, et non par un accès ouvert. La plateforme refondue dispose en outre d’un interrupteur « lecture seule » par système raccordé, et un système sans règle y est bloqué dès le départ.",
     "sec3.tab.caption": "Ordre du contrôle des droits dans la passerelle. La première correspondance l’emporte.",
     "sec3.tab.r1c1": "1. Utilisateur",
     "sec3.tab.r1c2": "Exception pour une seule personne",
@@ -840,7 +882,7 @@
     "sec4.li5": "La création, l’invitation, le blocage et la suppression de comptes.",
     "sec4.p1": "Chaque appel d’outil via la passerelle est consigné avec l’horodatage, la personne, le système cible, l’outil et la décision, y compris les appels refusés. La plateforme tient en outre un journal chaîné en continu des actions d’administration, des connexions et des modifications de droits. Les deux journaux résident dans votre propre instance et sont exportables en CSV.",
     "sec4.p2": "Le journal d’audit est une preuve d’accès, pas un enregistrement des conversations. Il indique qui a appelé quel outil, sur quel système et quand. Les conversations elles-mêmes sont stockées séparément dans la base de données de votre instance et sont soumises à la durée de conservation configurée.",
-    "sec4.p3": "Les journaux restent dans votre instance, dans votre base de données. En auto-hébergement, ils ne quittent pas votre infrastructure. L’export se fait en CSV, filtré par période et par personne, et peut donc être remis directement à une révision, au service juridique ou à un outil d’audit.",
+    "sec4.p3": "Les journaux restent dans votre instance, dans votre base de données. En auto-hébergement, possible dès que le dépôt sera publié, ils ne quittent pas votre infrastructure. L’export se fait en CSV, filtré par période et par personne, et peut donc être remis directement à une révision, au service juridique ou à un outil d’audit.",
     "sec4.p4": "Le journal des actions d’administration est chaîné : chaque entrée porte une somme de contrôle de l’entrée précédente, et une vérification intégrée signale si la chaîne ne se referme plus. La suppression a posteriori d’entrées est donc détectée. Pour les conversations, la durée de conservation est paramétrable ; les contenus expirés sont supprimés avec leur index de recherche.",
     "sec5.h2": "Rendre les coûts visibles et les plafonner",
     "sec5.h3a": "Consommation par personne, groupe et modèle",
@@ -856,7 +898,8 @@
     "sec6.h2": "Autoriser les agents au lieu de les interdire",
     "sec6.p1": "Les agents et les skills sont autorisés de manière encadrée, ni permis ni interdits en bloc. Les comptes ordinaires utilisent les agents qui leur sont attribués et ne voient pas l’atelier de création d’agents. Un rôle privilégié crée et partage les agents, et l’administrateur autorise les skills personne par personne.",
     "sec6.p2": "La raison tient aux droits : un agent embarque une consigne fixe et un jeu d’outils. Si chacun pouvait créer et partager ses propres agents, un second canal de diffusion incontrôlé s’ajouterait à votre chaîne de droits. Le contrôle des droits à la passerelle continuerait certes de s’appliquer à chaque appel, mais la vue d’ensemble de qui travaille avec quoi serait perdue.",
-    "sec6.p3": "En pratique, cela donne quelques agents bien entretenus par groupe plutôt que de nombreux agents à moitié finis : un pour l’établissement des offres, un pour les analyses issues de l’ERP, un pour la recherche de connaissances internes.",
+    "sec6.p3": "En pratique, cela donne quelques agents bien entretenus par groupe plutôt que de nombreux agents à moitié finis : un pour l’établissement des offres, un pour les analyses issues de l’ERP, un pour la recherche de connaissances internes. Dans la plateforme refondue, les projets prennent la place des agents : ils regroupent instructions, fichiers et outils et sont partagés avec des groupes ; l’administration autorise les skills par personne et par groupe.",
+    "sec6.p4": "Comment la CNIL décrit les risques de l’IA agentique, et pourquoi droits sur les outils, validation et journal vont ensemble, est expliqué dans l’article <a class=\"euc-textlink\" href=\"/blog/ki-agenten-governance\">L’IA agentique en France</a>. Ce que les échéances reportées du règlement européen sur l’IA laissent ouvert et ce que le Data Act interdit est présenté dans l’article <a class=\"euc-textlink\" href=\"/blog/ai-act-fristen-dezember-2026\">2 décembre 2026 et 12 janvier 2027</a>.",
     "toc.item1": "Pourquoi une plateforme d’IA a besoin de sa propre gestion des droits",
     "toc.item2": "D’où viennent les utilisateurs, les rôles et les groupes",
     "toc.item3": "Des droits jusqu’au niveau de l’outil",
@@ -868,7 +911,9 @@
     "weiter.item1": "Quels systèmes peuvent être connectés et comment fonctionne MCP",
     "weiter.item2": "Où résident vos données et ce qui ne leur arrive pas",
     "weiter.item3": "Questions fréquentes sur les données, l’exploitation et la licence",
-    "weiter.title": "Pour aller plus loin"
+    "weiter.title": "Pour aller plus loin",
+    "demo.h2": "Aperçu en direct : les droits s’appliquent dans le chat",
+    "demo.p": "La demande de données salariales est bloquée et consignée dans le journal d’audit. Choisissez une tâche et observez."
   },
   "it": {
     "crumb.current": "Governance",
@@ -898,7 +943,7 @@
     "kurz.item4": "Ogni chiamata a uno strumento tramite il gateway, ogni azione amministrativa e ogni accesso vengono registrati e sono esportabili in CSV.",
     "kurz.item5": "Il consumo è indicato per persona, gruppo e modello, in token e in euro, e viene imputato a un budget mensile comune.",
     "kurz.title": "In breve",
-    "meta.checked": "Ultima verifica: <time datetime=\"2026-08\">agosto 2026</time>",
+    "meta.checked": "Ultima verifica: <time datetime=\"2026-12\">dicembre 2026</time>",
     "meta.title": "Governance: diritti, budget, audit | Kisuno",
     "sec1.h2": "Perché una piattaforma di IA ha bisogno di una propria gestione dei diritti",
     "sec1.h3": "Un divieto sposta soltanto l’uso, non lo elimina",
@@ -947,7 +992,7 @@
     "sec3.p5": "I diritti all’interno di uno strumento, cioè su singoli campi o righe, non sono applicati da Kisuno. Se ne occupa la gestione dei diritti del sistema collegato. Uno strumento con un ambito funzionale ampio va quindi o non abilitato affatto oppure abilitato solo a un gruppo che può comunque vedere quei dati.",
     "sec3.p6": "I diritti vengono valutati in un ordine fisso: singolo utente, poi ruolo, poi gruppo, infine impostazione predefinita del server. Decide la prima regola corrispondente e la ricerca si ferma lì. Ogni decisione è quindi spiegabile e una singola abilitazione non richiede un ruolo speciale. Il fatto che i diritti valgano per singolo strumento è l’elemento distintivo nel <a class=\"euc-textlink\" href=\"/vergleich\">confronto con altre piattaforme</a>.",
     "sec3.p7": "Se non si applica alcuna regola di utente, ruolo o gruppo, decide l’impostazione predefinita del server. Imposti questo valore su «nega» subito dopo aver collegato un sistema e abiliti poi in modo mirato i singoli gruppi. In questo modo un sistema appena collegato non può far vedere per errore più di quanto previsto.",
-    "sec3.p8": "Se la verifica dei diritti stessa non funziona, per esempio perché il database delle regole non è raggiungibile, il gateway nega la chiamata invece di lasciarla passare. Un guasto porta quindi a un messaggio di errore nella chat, non a un accesso libero. È previsto un interruttore di sola lettura per server che blocca in blocco gli strumenti di scrittura.",
+    "sec3.p8": "Se la verifica dei diritti stessa non funziona, per esempio perché il database delle regole non è raggiungibile, il gateway nega la chiamata invece di lasciarla passare. Un guasto porta quindi a un messaggio di errore nella chat, non a un accesso libero. La piattaforma rinnovata ha inoltre un interruttore di sola lettura per ogni sistema collegato, e lì un sistema senza regola è bloccato fin dall’inizio.",
     "sec3.tab.caption": "Ordine della verifica dei diritti nel gateway. Vince la prima corrispondenza.",
     "sec3.tab.r1c1": "1. Utente",
     "sec3.tab.r1c2": "Eccezione per una singola persona",
@@ -974,7 +1019,7 @@
     "sec4.li5": "La creazione, l’invito, il blocco e l’eliminazione di account.",
     "sec4.p1": "Ogni chiamata a uno strumento tramite il gateway viene registrata con data e ora, persona, sistema di destinazione, strumento e decisione, comprese quelle negate. La piattaforma tiene inoltre un registro concatenato in modo continuo di azioni amministrative, accessi e modifiche dei diritti. Entrambi i registri risiedono nella Sua istanza e sono esportabili in CSV.",
     "sec4.p2": "L’audit log è una prova degli accessi, non una trascrizione delle conversazioni. Indica chi ha chiamato quale strumento su quale sistema e quando. Le conversazioni stesse sono archiviate separatamente nel database della Sua istanza e sono soggette al periodo di conservazione impostato.",
-    "sec4.p3": "I registri restano nella Sua istanza, nel Suo database. In self-hosting non lasciano la Sua infrastruttura. L’export avviene in CSV, filtrato per periodo e persona, ed è quindi consegnabile direttamente a una revisione, all’ufficio legale o a uno strumento di audit.",
+    "sec4.p3": "I registri restano nella Sua istanza, nel Suo database. In self-hosting, possibile non appena il repository sarà pubblicato, non lasciano la Sua infrastruttura. L’export avviene in CSV, filtrato per periodo e persona, ed è quindi consegnabile direttamente a una revisione, all’ufficio legale o a uno strumento di audit.",
     "sec4.p4": "Il registro delle azioni amministrative è concatenato: ogni voce porta un checksum della voce precedente e un controllo integrato segnala quando la catena non torna più. L’eliminazione successiva di singole voci viene quindi rilevata. Per le conversazioni il periodo di conservazione è configurabile; i contenuti scaduti vengono rimossi insieme all’indice di ricerca.",
     "sec5.h2": "Rendere visibili i costi e limitarli",
     "sec5.h3a": "Consumo per persona, gruppo e modello",
@@ -990,7 +1035,8 @@
     "sec6.h2": "Abilitare gli agenti invece di vietarli",
     "sec6.p1": "Agenti e skill vengono abilitati in modo curato, non consentiti né vietati in blocco. Gli account normali usano gli agenti loro assegnati e non vedono affatto il generatore di agenti. Un ruolo privilegiato crea e condivide gli agenti, mentre le skill vengono abilitate dall’amministratore persona per persona.",
     "sec6.p2": "Il motivo sta nei diritti: un agente porta con sé istruzioni fisse e un insieme di strumenti. Se tutti potessero creare e condividere agenti propri, accanto alla Sua catena dei diritti nascerebbe un secondo canale di distribuzione incontrollato. La verifica dei diritti al gateway continuerebbe a valere per ogni chiamata, ma si perderebbe la visione d’insieme su chi lavora con che cosa.",
-    "sec6.p3": "In pratica questo produce pochi agenti ben curati per gruppo invece di molti a metà: uno per la creazione delle offerte, uno per le analisi dall’ERP, uno per la ricerca interna delle informazioni.",
+    "sec6.p3": "In pratica questo produce pochi agenti ben curati per gruppo invece di molti a metà: uno per la creazione delle offerte, uno per le analisi dall’ERP, uno per la ricerca interna delle informazioni. Nella piattaforma rinnovata i progetti prendono il posto degli agenti: raggruppano istruzioni, file e strumenti e vengono condivisi con i gruppi; le skill vengono abilitate dall’amministrazione per persona e per gruppo.",
+    "sec6.p4": "Come la CNIL francese descrive i rischi dell’IA agentica, e perché diritti sugli strumenti, approvazione e registro stanno insieme, lo spiega l’articolo <a class=\"euc-textlink\" href=\"/blog/ki-agenten-governance\">IA agentica in Francia</a>. Che cosa lasciano aperto le scadenze rinviate del regolamento europeo sull’IA e che cosa vieta il Data Act lo illustra l’articolo <a class=\"euc-textlink\" href=\"/blog/ai-act-fristen-dezember-2026\">Il 2 dicembre 2026 e il 12 gennaio 2027</a>.",
     "toc.item1": "Perché una piattaforma di IA ha bisogno di una propria gestione dei diritti",
     "toc.item2": "Da dove arrivano utenti, ruoli e gruppi",
     "toc.item3": "Diritti fino al livello del singolo strumento",
@@ -1002,7 +1048,9 @@
     "weiter.item1": "Quali sistemi si possono collegare e come funziona MCP",
     "weiter.item2": "Dove risiedono i Suoi dati e che cosa non succede loro",
     "weiter.item3": "Domande frequenti su dati, esercizio e licenza",
-    "weiter.title": "Continua"
+    "weiter.title": "Continua",
+    "demo.h2": "Anteprima dal vivo: i permessi valgono nella chat",
+    "demo.p": "La richiesta di dati salariali viene bloccata e registrata nel registro di audit. Scegliete un compito e osservate."
   },
   "es": {
     "crumb.current": "Gobernanza",
@@ -1032,7 +1080,7 @@
     "kurz.item4": "Cada llamada a una herramienta a través de la pasarela, cada acción de administración y cada inicio de sesión queda registrada y se puede exportar como CSV.",
     "kurz.item5": "El consumo se indica por persona, grupo y modelo, en tokens y euros, y se imputa a un presupuesto mensual común.",
     "kurz.title": "En resumen",
-    "meta.checked": "Última revisión: <time datetime=\"2026-08\">agosto de 2026</time>",
+    "meta.checked": "Última revisión: <time datetime=\"2026-12\">diciembre de 2026</time>",
     "meta.title": "Gobernanza: permisos, presupuestos, auditoría | Kisuno",
     "sec1.h2": "Por qué una plataforma de IA necesita su propia gestión de permisos",
     "sec1.h3": "Una prohibición solo desplaza el uso, no lo termina",
@@ -1081,7 +1129,7 @@
     "sec3.p5": "Los permisos dentro de una herramienta, es decir, sobre campos o filas concretos, no los aplica Kisuno. De ello se encarga la gestión de permisos del sistema conectado. Por eso, una herramienta con un alcance funcional amplio no debe habilitarse en absoluto o solo a un grupo que de todos modos puede ver esos datos.",
     "sec3.p6": "Los permisos se evalúan en un orden fijo: usuario individual, luego rol, luego grupo y por último el valor predeterminado del servidor. Decide la primera regla que coincide y la búsqueda se detiene ahí. Así, cada decisión es explicable y una autorización puntual no necesita un rol especial. Que los permisos se apliquen por herramienta individual es el rasgo diferenciador en la <a class=\"euc-textlink\" href=\"/vergleich\">comparativa con otras plataformas</a>.",
     "sec3.p7": "Si no se aplica ninguna regla de usuario, rol o grupo, decide el valor predeterminado del servidor correspondiente. Configure ese valor como «denegar» justo después de conectar un sistema y habilite después grupos concretos. Así, un sistema recién conectado no puede mostrar por descuido más de lo previsto.",
-    "sec3.p8": "Si falla la propia comprobación de permisos, por ejemplo porque la base de datos de reglas no es accesible, la pasarela deniega la llamada en lugar de dejarla pasar. Una avería produce, por tanto, un mensaje de error en el chat y no un acceso abierto. Está previsto un interruptor de solo lectura por servidor que bloquee de forma general las herramientas de escritura.",
+    "sec3.p8": "Si falla la propia comprobación de permisos, por ejemplo porque la base de datos de reglas no es accesible, la pasarela deniega la llamada en lugar de dejarla pasar. Una avería produce, por tanto, un mensaje de error en el chat y no un acceso abierto. La plataforma renovada cuenta además con un interruptor de solo lectura por sistema conectado, y allí un sistema sin regla queda bloqueado desde el principio.",
     "sec3.tab.caption": "Orden de la comprobación de permisos en la pasarela. Gana la primera coincidencia.",
     "sec3.tab.r1c1": "1. Usuario",
     "sec3.tab.r1c2": "Excepción para una sola persona",
@@ -1108,7 +1156,7 @@
     "sec4.li5": "La creación, invitación, bloqueo y eliminación de cuentas.",
     "sec4.p1": "Cada llamada a una herramienta a través de la pasarela se registra con la hora, la persona, el sistema de destino, la herramienta y la decisión, también las denegadas. Además, la plataforma lleva un registro encadenado de forma continua de las acciones de administración, los inicios de sesión y los cambios de permisos. Ambos registros residen en su propia instancia y se pueden exportar como CSV.",
     "sec4.p2": "El registro de auditoría es una prueba de acceso, no una transcripción de las conversaciones. Responde a quién llamó a qué herramienta, en qué sistema y cuándo. Las conversaciones se guardan aparte, en la base de datos de su instancia, y están sujetas al periodo de conservación configurado.",
-    "sec4.p3": "Los registros permanecen en su instancia, en su base de datos. En autoalojamiento no salen de su infraestructura. La exportación se realiza en CSV, filtrada por periodo y persona, y puede entregarse directamente a una revisión, al departamento jurídico o a una herramienta de auditoría.",
+    "sec4.p3": "Los registros permanecen en su instancia, en su base de datos. En autoalojamiento, posible en cuanto se publique el repositorio, no salen de su infraestructura. La exportación se realiza en CSV, filtrada por periodo y persona, y puede entregarse directamente a una revisión, al departamento jurídico o a una herramienta de auditoría.",
     "sec4.p4": "El registro de acciones de administración está encadenado: cada entrada lleva una suma de comprobación de la anterior y una verificación integrada avisa cuando la cadena deja de cuadrar. Así se detecta la eliminación posterior de entradas concretas. Para las conversaciones, el periodo de conservación es configurable; los contenidos vencidos se eliminan junto con el índice de búsqueda.",
     "sec5.h2": "Hacer visibles los costes y limitarlos",
     "sec5.h3a": "Consumo por persona, grupo y modelo",
@@ -1124,7 +1172,8 @@
     "sec6.h2": "Autorizar agentes en lugar de prohibirlos",
     "sec6.p1": "Los agentes y las skills se habilitan de forma curada, ni se permiten ni se prohíben en bloque. Las cuentas normales usan los agentes que se les han asignado y no ven el constructor de agentes. Un rol con privilegios crea y comparte agentes, y el administrador habilita las skills persona por persona.",
     "sec6.p2": "El motivo está en los permisos: un agente incorpora unas instrucciones fijas y un conjunto de herramientas. Si cualquiera pudiera crear y compartir sus propios agentes, junto a su cadena de permisos surgiría un segundo canal de distribución sin control. La comprobación de permisos en la pasarela seguiría aplicándose en cada llamada, pero se perdería la visión de conjunto sobre quién trabaja con qué.",
-    "sec6.p3": "En la práctica, esto da como resultado unos pocos agentes bien mantenidos por grupo en lugar de muchos a medias: uno para elaborar ofertas, uno para análisis del ERP y uno para la búsqueda de conocimiento interno.",
+    "sec6.p3": "En la práctica, esto da como resultado unos pocos agentes bien mantenidos por grupo en lugar de muchos a medias: uno para elaborar ofertas, uno para análisis del ERP y uno para la búsqueda de conocimiento interno. En la plataforma renovada, los proyectos ocupan el lugar de los agentes: reúnen instrucciones, archivos y herramientas y se comparten con grupos; la administración habilita las skills por persona y por grupo.",
+    "sec6.p4": "Cómo describe la CNIL francesa los riesgos de la IA agéntica, y por qué los permisos sobre herramientas, la aprobación y el registro van juntos, lo explica el artículo <a class=\"euc-textlink\" href=\"/blog/ki-agenten-governance\">IA agéntica en Francia</a>. Qué dejan abierto los plazos aplazados del reglamento europeo de IA y qué prohíbe el Data Act lo expone el artículo <a class=\"euc-textlink\" href=\"/blog/ai-act-fristen-dezember-2026\">El 2 de diciembre de 2026 y el 12 de enero de 2027</a>.",
     "toc.item1": "Por qué una plataforma de IA necesita su propia gestión de permisos",
     "toc.item2": "De dónde vienen los usuarios, los roles y los grupos",
     "toc.item3": "Permisos hasta el nivel de herramienta",
@@ -1136,7 +1185,9 @@
     "weiter.item1": "Qué sistemas se pueden conectar y cómo funciona MCP",
     "weiter.item2": "Dónde residen sus datos y qué no ocurre con ellos",
     "weiter.item3": "Preguntas frecuentes sobre datos, operación y licencia",
-    "weiter.title": "Continuar"
+    "weiter.title": "Continuar",
+    "demo.h2": "Vista en directo: los permisos se aplican en el chat",
+    "demo.p": "La solicitud de datos salariales se bloquea y queda registrada en el registro de auditoría. Elija una tarea y observe."
   }
 };</script>
 

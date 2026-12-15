@@ -25,13 +25,21 @@
 <!-- Bewusst ohne externe Stylesheets und ohne i18n.js: eine Fehlerseite muss
      auch dann lesbar bleiben, wenn genau das kaputt ist, was den Fehler
      ausgeloest hat. Alles Noetige steht hier. -->
+<script>try{var t=localStorage.getItem('kisuno_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
   .euc-brand-ai { font-family: inherit; font-size: .55em; font-weight: inherit; line-height: 0; letter-spacing: 0; vertical-align: super; margin-left: .12em; color: inherit; }
   :root{
-    --c-bg:#FAFAF7; --c-surface:#FFFFFF; --c-ink:#0B1E33; --c-body:#41505E;
-    --c-muted:#8A96A2; --c-eu-700:#12326B; --c-gold:#F4C542; --c-line:#E7ECF0;
+    color-scheme:light dark;
+    --c-bg:light-dark(#F7F9FB,#0D1B2A); --c-surface:light-dark(#FFFFFF,#152639);
+    --c-ink:light-dark(#0B1E33,#EEF3F8); --c-body:light-dark(#41505E,#C0CEDB);
+    --c-muted:light-dark(#8A96A2,#6B8196); --c-eu-700:light-dark(#12326B,#8FCBE0);
+    --c-gold:#F4C542; --c-line:light-dark(#E7ECF0,rgba(165,216,230,.14));
+    --c-btn:light-dark(#0B1E33,#A5D8E6); --c-btn-hover:light-dark(#15304C,#C4E7F1);
+    --c-on-btn:light-dark(#F7FAFC,#0B1E33); --c-line-hover:light-dark(#C6D0DA,#5F7B95);
     --f-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
   }
+  :root[data-theme="light"]{color-scheme:light}
+  :root[data-theme="dark"]{color-scheme:dark}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
@@ -55,9 +63,12 @@
   .euc-404-links a{display:inline-block; padding:10px 18px; border-radius:4px;
     text-decoration:none; font-size:15px; font-weight:500; border:1px solid var(--c-line);
     background:var(--c-surface); color:var(--c-ink)}
-  .euc-404-links a:first-child{background:var(--c-ink); color:#F7FAFC; border-color:var(--c-ink)}
-  .euc-404-links a:hover{border-color:#C6D0DA}
-  .euc-404-links a:first-child:hover{background:#123456}
+  .euc-404-links a:first-child{background:var(--c-btn); color:var(--c-on-btn); border-color:var(--c-btn)}
+  .euc-404-links a:hover{border-color:var(--c-line-hover)}
+  .euc-404-links a:first-child:hover{background:var(--c-btn-hover); border-color:var(--c-btn-hover)}
+  .euc-mark{flex:0 0 auto; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:22.5%;
+    background:linear-gradient(light-dark(#1B4480,#2B5C9E), light-dark(#0A1C36,#143462))}
+  .euc-mark svg{display:block; width:100%; height:100%; fill:#FFFFFF}
   a:focus-visible{outline:2px solid var(--c-eu-700); outline-offset:2px}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -80,10 +91,7 @@
 
 <div class="euc-404-head">
   <a class="euc-brand" href="/" data-home>
-    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <path d="M2.5 21.5 L10.5 6.5 L14.5 14 L17.5 8.5 L23.5 21.5 Z" stroke="#0B1E33" stroke-width="1.5" stroke-linejoin="round"></path>
-      <circle cx="17.5" cy="5.4" r="2.1" fill="#F4C542"></circle>
-    </svg>
+    <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
     <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
   </a>
 </div>

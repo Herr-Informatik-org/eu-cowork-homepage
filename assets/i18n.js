@@ -29,15 +29,17 @@
   var CHROME = {
     en: {
       'chrome.skip': 'Skip to content',
+      'chrome.theme': 'Dark mode',
+      'chrome.nav.features': 'Features',
       'chrome.nav.pricing': 'Pricing',
       'chrome.nav.docs': 'Docs',
       'chrome.nav.blog': 'Blog',
-      'chrome.cta.selfhost': 'Self-host for free',
+      'chrome.cta.selfhost': 'Self-host',
       'chrome.cta.waitlist': 'Get started',
       'chrome.crumb.home': 'Home',
       'chrome.footer.tagline': 'Your AI coworker. Stays in Europe.',
       'chrome.footer.badge1t': 'Deployable anywhere',
-      'chrome.footer.badge1s': 'Managed, own cloud or on-prem',
+      'chrome.footer.badge1s': 'Managed today. Own cloud or on-prem once the repository is released',
       'chrome.footer.badge2t': 'GDPR-compliant',
       'chrome.footer.badge2s': 'EU processing',
       'chrome.footer.more': 'More about security',
@@ -47,6 +49,7 @@
       'chrome.footer.col.trust': 'Trust',
       'chrome.footer.col.legal': 'Legal',
       'chrome.footer.link.features': 'Features',
+      'chrome.footer.link.demo': 'Demo',
       'chrome.footer.link.sovereignty': 'Sovereignty',
       'chrome.footer.link.pricing': 'Pricing',
       'chrome.footer.link.selfhost': 'Self-Host',
@@ -71,6 +74,8 @@
     },
     fr: {
       'chrome.skip': 'Aller au contenu',
+      'chrome.theme': 'Mode sombre',
+      'chrome.nav.features': 'Fonctionnalités',
       'chrome.nav.pricing': 'Tarifs',
       'chrome.nav.docs': 'Docs',
       'chrome.nav.blog': 'Blog',
@@ -79,7 +84,7 @@
       'chrome.crumb.home': 'Accueil',
       'chrome.footer.tagline': 'Votre collègue IA. Il reste en Europe.',
       'chrome.footer.badge1t': 'Déployable partout',
-      'chrome.footer.badge1s': 'Managé, votre cloud ou on-premise',
+      'chrome.footer.badge1s': 'Managé aujourd’hui. Votre cloud ou on-premise dès que le dépôt sera publié',
       'chrome.footer.badge2t': 'Conforme au RGPD',
       'chrome.footer.badge2s': 'Traitement dans l’UE',
       'chrome.footer.more': 'En savoir plus sur la sécurité',
@@ -89,6 +94,7 @@
       'chrome.footer.col.trust': 'Trust',
       'chrome.footer.col.legal': 'Juridique',
       'chrome.footer.link.features': 'Fonctionnalités',
+      'chrome.footer.link.demo': 'Démo',
       'chrome.footer.link.sovereignty': 'Souveraineté',
       'chrome.footer.link.pricing': 'Tarifs',
       'chrome.footer.link.selfhost': 'Self-Host',
@@ -113,6 +119,8 @@
     },
     it: {
       'chrome.skip': 'Vai al contenuto',
+      'chrome.theme': 'Modalità scura',
+      'chrome.nav.features': 'Funzioni',
       'chrome.nav.pricing': 'Prezzi',
       'chrome.nav.docs': 'Docs',
       'chrome.nav.blog': 'Blog',
@@ -121,7 +129,7 @@
       'chrome.crumb.home': 'Home',
       'chrome.footer.tagline': 'Il vostro collega IA. Resta in Europa.',
       'chrome.footer.badge1t': 'Eseguibile ovunque',
-      'chrome.footer.badge1s': 'Gestito, cloud proprio o on-premise',
+      'chrome.footer.badge1s': 'Gestito oggi. Cloud proprio o on-premise non appena il repository sarà pubblicato',
       'chrome.footer.badge2t': 'Conforme al GDPR',
       'chrome.footer.badge2s': 'Trattamento nell’UE',
       'chrome.footer.more': 'Maggiori informazioni sulla sicurezza',
@@ -131,6 +139,7 @@
       'chrome.footer.col.trust': 'Trust',
       'chrome.footer.col.legal': 'Legale',
       'chrome.footer.link.features': 'Funzionalità',
+      'chrome.footer.link.demo': 'Demo',
       'chrome.footer.link.sovereignty': 'Sovranità',
       'chrome.footer.link.pricing': 'Prezzi',
       'chrome.footer.link.selfhost': 'Self-Host',
@@ -155,6 +164,8 @@
     },
     es: {
       'chrome.skip': 'Saltar al contenido',
+      'chrome.theme': 'Modo oscuro',
+      'chrome.nav.features': 'Funciones',
       'chrome.nav.pricing': 'Precios',
       'chrome.nav.docs': 'Docs',
       'chrome.nav.blog': 'Blog',
@@ -163,7 +174,7 @@
       'chrome.crumb.home': 'Inicio',
       'chrome.footer.tagline': 'Su colega de IA. Se queda en Europa.',
       'chrome.footer.badge1t': 'Desplegable en cualquier lugar',
-      'chrome.footer.badge1s': 'Gestionado, nube propia u on-premise',
+      'chrome.footer.badge1s': 'Gestionado hoy. Nube propia u on-premise en cuanto se publique el repositorio',
       'chrome.footer.badge2t': 'Conforme al RGPD',
       'chrome.footer.badge2s': 'Tratamiento en la UE',
       'chrome.footer.more': 'Más sobre la seguridad',
@@ -173,6 +184,7 @@
       'chrome.footer.col.trust': 'Trust',
       'chrome.footer.col.legal': 'Legal',
       'chrome.footer.link.features': 'Funciones',
+      'chrome.footer.link.demo': 'Demo',
       'chrome.footer.link.sovereignty': 'Soberanía',
       'chrome.footer.link.pricing': 'Precios',
       'chrome.footer.link.selfhost': 'Self-Host',
@@ -196,6 +208,84 @@
       'chrome.footer.rights': '© 2026 Kisuno by Herr-Informatik GmbH'
     }
   };
+
+  /* ------------------------ Darstellung: hell oder dunkel ------------------------
+     Wie appearance.js der App: Die Wahl wird angewendet, bevor die Seite zum
+     ersten Mal gezeichnet wird, deshalb steht dieser Teil ganz oben und laeuft
+     synchron im Kopf. Ohne gespeicherte Wahl folgt die Seite dem System,
+     und zwar mit Dunkel als Vorgabe: hell nur, wenn der Browser ausdruecklich
+     hell meldet (Entscheid des Inhabers vom 15.12.2026).
+     data-theme traegt immer die wirksame Darstellung, damit CSS und die
+     Zeichenflaechen (WebGL) nur eine Stelle fragen muessen. Wer zurueck auf die
+     Darstellung des Systems schaltet, folgt danach wieder dem System. */
+  var THEME_KEY = 'kisuno_theme';
+  var rootEl = document.documentElement;
+  var lightQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+  function storedTheme() {
+    try {
+      var t = localStorage.getItem(THEME_KEY);
+      return (t === 'light' || t === 'dark') ? t : null;
+    } catch (e) { return null; }
+  }
+  function systemTheme() { return lightQuery && lightQuery.matches ? 'light' : 'dark'; }
+  function currentTheme() { return storedTheme() || systemTheme(); }
+  function paintTheme() { rootEl.setAttribute('data-theme', currentTheme()); }
+
+  function syncThemeButtons() {
+    var dark = currentTheme() === 'dark' ? 'true' : 'false';
+    var bs = document.querySelectorAll('[data-euc-theme]');
+    for (var i = 0; i < bs.length; i++) {
+      if (bs[i].getAttribute('aria-pressed') !== dark) bs[i].setAttribute('aria-pressed', dark);
+    }
+  }
+  function announceTheme() {
+    syncThemeButtons();
+    try { window.dispatchEvent(new CustomEvent('kisuno:themechange', { detail: currentTheme() })); } catch (e) {}
+  }
+  function setTheme(t) {
+    if (t !== 'light' && t !== 'dark') return;
+    try {
+      if (t === systemTheme()) localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, t);
+    } catch (e) {}
+    paintTheme();
+    announceTheme();
+  }
+  function toggleTheme() {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Ein weicher Uebergang wie in der App, wo der Browser ihn kann. */
+    if (document.startViewTransition && !still) {
+      document.startViewTransition(function () { setTheme(next); });
+    } else {
+      setTheme(next);
+    }
+  }
+
+  paintTheme();
+  if (lightQuery) {
+    var onSystem = function () { if (!storedTheme()) { paintTheme(); announceTheme(); } };
+    if (lightQuery.addEventListener) lightQuery.addEventListener('change', onSystem);
+    else if (lightQuery.addListener) lightQuery.addListener(onSystem);
+  }
+  /* Ein Schalter kann spaeter entstehen als dieses Skript (die Kopfleiste der
+     .dc-Seiten zeichnet React). Deshalb ein Klick-Delegat am Dokument und ein
+     Beobachter, der neue Schalter auf den richtigen Stand bringt. */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-euc-theme]') : null;
+    if (!b) return;
+    e.preventDefault();
+    toggleTheme();
+  });
+  if (typeof MutationObserver !== 'undefined') {
+    var themeTimer = null;
+    new MutationObserver(function () {
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(syncThemeButtons, 30);
+    }).observe(rootEl, { childList: true, subtree: true });
+  }
+  window.EUCTheme = { get: currentTheme, set: setTheme, toggle: toggleTheme };
 
   /* ------------------------------ Erkennung ------------------------------ */
 
@@ -259,9 +349,14 @@
   /* Suchmaschinen duerfen nie umgeleitet werden: sie sollen genau die Sprache
      sehen, die sie angefragt haben. Sonst landet die franzoesische Fassung
      unter der deutschen Adresse im Index, oder die deutsche Startseite
-     verschwindet daraus. */
+     verschwindet daraus. Seit 15.12.2026 auch die Pruefwerkzeuge von Google
+     (Google-InspectionTool, GoogleOther: ohne "bot" im Namen) und die Abrufer
+     der KI-Dienste (ChatGPT-User, Claude-User, Perplexity-User und andere).
+     Bewusst die genauen Kennungen und nicht "claude" oder "google" allein:
+     Browser wie der in der Claude-App tragen "Claude/" in der Kennung, und
+     dort sitzen Menschen, die ihre Sprachwahl behalten sollen. */
   function isCrawler() {
-    return /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|showyoubot|outbrain|pinterest|vkshare|w3c_validator|whatsapp|telegram|lighthouse|headlesschrome/i
+    return /bot|crawl|spider|slurp|bingpreview|google-inspectiontool|googleother|google-extended|chatgpt-user|claude-user|claude-web|perplexity-user|mistralai-user|cohere-ai|meta-external|facebookexternalhit|embedly|quora link preview|showyoubot|outbrain|pinterest|vkshare|w3c_validator|whatsapp|telegram|lighthouse|headlesschrome/i
       .test(navigator.userAgent || '');
   }
 
@@ -416,7 +511,7 @@
     document.querySelectorAll('select[data-euc-lang]').forEach(function (s) {
       if (s.value !== lang) s.value = lang;
     });
-    document.querySelectorAll('button[data-euc-lang-to]').forEach(function (b) {
+    document.querySelectorAll('[data-euc-lang-to]').forEach(function (b) {
       b.classList.toggle('is-current', b.getAttribute('data-euc-lang-to') === lang);
     });
   }
@@ -427,10 +522,14 @@
       s.addEventListener('change', function () { setLang(s.value); });
     });
     /* Sprachspalte der Fussleiste: jede Sprache hat ihre eigene Adresse,
-       deshalb wird navigiert statt nur ausgetauscht. */
-    document.querySelectorAll('button[data-euc-lang-to]').forEach(function (b) {
-      b.addEventListener('click', function () {
+       deshalb wird navigiert statt nur ausgetauscht. Seit 15.12.2026 sind es
+       echte Verweise (der Bau setzt href und hreflang, damit Crawler die
+       Fassungen finden); der Klick bleibt hier, damit die Wahl gespeichert
+       wird. Knoepfe aelterer Seiten funktionieren weiter. */
+    document.querySelectorAll('[data-euc-lang-to]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
         var l = b.getAttribute('data-euc-lang-to');
+        if (e && e.preventDefault && SUPPORTED.indexOf(l) >= 0) e.preventDefault();
         if (SUPPORTED.indexOf(l) < 0) return;
         persist(l);
         var here = location.pathname + location.search + location.hash;
@@ -450,6 +549,7 @@
       tickClock();
       setInterval(tickClock, 1000);
     }
+    syncThemeButtons();
     apply(readCurrent());
   }
 
