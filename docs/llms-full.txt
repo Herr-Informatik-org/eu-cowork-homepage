@@ -88,7 +88,8 @@ Kapitel: Erste Schritte
 
 Überblick über die Plattform, ihre Grenzen und die Lizenz. Für IT-Verantwortliche, die entscheiden, ob Kisuno passt.
 
-Kisuno ist eine KI-Chatplattform für Unternehmen, die auf einem eigenen Server läuft.
+Kisuno ist eine KI-Chatplattform für Unternehmen, die auf einem eigenen Server läuft, betreut in
+der Schweiz oder, sobald das Repository erscheint, bei Ihnen selbst.
 Diese Seite sagt in wenigen Minuten, was das System ist, woraus es besteht, was es kann und
 was es bewusst nicht kann. Sie richtet sich an IT-Verantwortliche, die vor der Entscheidung
 stehen, ob sie die Plattform einsetzen.
@@ -100,7 +101,7 @@ was die Plattform kann.
 
 | Ausgangslage | Wer betreibt den Server | Was Sie tun |
 |---|---|---|
-| **Sie nutzen die Plattform selbst** | Ihre eigene IT | Server aufsetzen, Instanz installieren, Mitarbeitende einladen |
+| **Sie nutzen die Plattform selbst** | Ihre eigene IT, sobald das Repository erscheint | Server aufsetzen, Instanz installieren, Mitarbeitende einladen |
 | **Sie sind KMU-Kunde und lassen betreiben** | Ihr IT-Dienstleister | Sie bekommen eine fertige Instanz und arbeiten im Chat und in der Administration |
 | **Sie sind IT-Dienstleister** | Sie, für mehrere Kunden | pro Kunde eine eigene Instanz, wahlweise auf eigener oder geteilter Maschine |
 
@@ -159,8 +160,8 @@ heisst das:
 - **Kein Feature-Gating.** Es gibt keine Enterprise-Ausgabe mit zusätzlichen Funktionen. Was
   im Repository liegt, ist der volle Funktionsumfang.
 - **Kein Branding-Zwang.** Name, Logo und Begrüssungstext sind Konfiguration.
-- **Selbst hosten ist kostenlos.** Bezahlt werden Betrieb, Support und Integration, wenn Sie
-  das von jemandem beziehen wollen.
+- **Selbst hosten ist kostenlos.** Möglich ist das, sobald das Repository erscheint; bezahlt
+  werden Betrieb, Support und Integration, wenn Sie das von jemandem beziehen wollen.
 
 Das offizielle Admin-Panel von LibreChat steht unter der AGPL und wird deshalb bewusst
 **nicht** verwendet. Stattdessen gibt es eine eigene, permissiv lizenzierte Administration. So
@@ -173,8 +174,9 @@ Instanz. Hochgeladene Dateien liegen daneben auf demselben Server. Es gibt keine
 uns, Telemetrie ist ausgeschaltet.
 
 Für die Modellantworten selbst verlassen die Inhalte den Server, denn die Rechenlast liegt beim
-Inferenz-Anbieter. Standard ist **EuRouter**, dort wird in der EU verarbeitet. **OpenRouter**
-ist optional zuschaltbar und **nicht** EU-resident. Modellkarten ausserhalb der EU sind in der
+Inferenz-Anbieter. Standard ist **EuRouter**, dort wird in der EU verarbeitet. Jeder
+weitere Anbieter mit OpenAI-kompatibler Schnittstelle lässt sich zuschalten; ob dort in der EU
+verarbeitet wird, hängt vom Anbieter ab. Modellkarten ausserhalb der EU sind in der
 Oberfläche sichtbar gekennzeichnet.
 
 **Web-Suche und Datenresidenz**
@@ -357,8 +359,8 @@ Kapitel: Erste Schritte
 Der Weg zu einer eigenen Instanz in groben Zügen, von der Serverwahl bis zum ersten Konto.
 
 Es gibt zwei Wege zu einer eigenen Instanz. Entweder Sie nutzen eine gehostete Instanz in der
-Schweiz und bekommen einen fertigen Zugang, oder Sie betreiben die Plattform selbst auf einem
-eigenen Linux-Server. Diese Seite beschreibt den zweiten Weg in groben Zügen.
+Schweiz und bekommen einen fertigen Zugang, oder Sie betreiben die Plattform, sobald das
+Repository erscheint, selbst auf einem eigenen Linux-Server. Diese Seite beschreibt den zweiten Weg in groben Zügen.
 
 1. **Server bereitstellen**
 
@@ -413,8 +415,8 @@ Kapitel: Installation und Betrieb
 
 Welche Grundlagen eine Maschine mitbringen muss, bevor Kisuno darauf installiert wird.
 
-Kisuno wird self-hosted betrieben und läuft als Docker-Compose-Anwendung, so wie
-LibreChat selbst es für den eigenen Betrieb vorsieht. Bevor die Anwendung installiert wird,
+Selbst betreiben lässt sich Kisuno, sobald das Repository erscheint. Es läuft als
+Docker-Compose-Anwendung, so wie LibreChat selbst es für den eigenen Betrieb vorsieht. Bevor die Anwendung installiert wird,
 muss die Maschine dafür vorbereitet sein.
 
 ## Was der Server mitbringen muss
@@ -1701,8 +1703,8 @@ werden.
 2. **Benutzerdefinierte Apps hochladen**, danach *Office-Add-In* und *Manifestdatei
    hochladen*.
 
-3. Zuweisen an **Nur ich** zum Testen, an einzelne **Benutzer/Gruppen** für einen Piloten
-   oder an die **Gesamte Organisation** für den Rollout. Berechtigungen bestätigen und
+3. Zuweisen an **Nur ich** zum Ausprobieren, an einzelne **Benutzer/Gruppen** für eine
+   schrittweise Einführung oder an die **Gesamte Organisation** für den Rollout. Berechtigungen bestätigen und
    bereitstellen.
 
 **Rechnen Sie mit 24 Stunden**
@@ -1710,7 +1712,7 @@ werden.
 Bis das Add-in bei allen Nutzern im Menüband erscheint, vergehen laut Microsoft **bis zu 24
 Stunden**. Das klassische Outlook hat zusätzlich einen lokalen Zwischenspeicher.
 
-Für einen Piloten ist der Weg über [aka.ms/olksideload](https://aka.ms/olksideload) deutlich
+Für die ersten Postfächer ist der Weg über [aka.ms/olksideload](https://aka.ms/olksideload) deutlich
 schneller. Er wirkt pro Postfach und sofort auf allen Clients dieses Postfachs.
 
 **Bei Updates** zählen Sie die Versionsnummer im Manifest hoch und aktualisieren es unter
@@ -1729,7 +1731,7 @@ Senden wird bewusst nicht gebeten.
 
 | Symptom | Ursache und Lösung |
 |---|---|
-| Add-in erscheint nicht im Menüband | Verteilung braucht bis zu 24 Stunden. Sofort testen über Sideload. Klassisches Outlook neu starten |
+| Add-in erscheint nicht im Menüband | Verteilung braucht bis zu 24 Stunden. Sofort prüfen über Sideload. Klassisches Outlook neu starten |
 | Pane bleibt weiss | Zertifikat prüfen. Es braucht ein öffentlich gültiges, keine interne Zertifizierungsstelle |
 | Pane leer nur in Outlook im Web | Das Pane darf nicht durch Framing-Header blockiert werden |
 | Zugriff auf den Agenten wird verweigert | Die Freigabe des Agenten für den Fernzugriff fehlt, oder das Rollen-Recht ist aus |
@@ -2792,7 +2794,7 @@ Was das für Sie als Kunde konkret heisst:
 
 | Zusage | Was dahintersteckt |
 |---|---|
-| **Selbst hosten ist kostenlos** | Für die Software zahlen Sie nichts. Bezahlt werden Betrieb, Support und Integration, wenn Sie das von jemandem beziehen wollen |
+| **Selbst hosten ist kostenlos** | Sobald das Repository erscheint, zahlen Sie für die Software nichts. Bezahlt werden Betrieb, Support und Integration, wenn Sie das von jemandem beziehen wollen |
 | **Kein Per-Seat-Gating** | Die Nutzerzahl ist technisch nirgends begrenzt und lizenzrechtlich nirgends gedeckelt. Zehn Personen kosten dasselbe wie dreihundert, nämlich nichts |
 | **Kein Feature-Gating** | Es gibt keine Enterprise-Ausgabe mit zusätzlichen Funktionen. Was im Repository liegt, ist der volle Funktionsumfang |
 | **Keine Branding-Klausel** | Name, Logo, Favicon und Begrüssungstext sind Konfiguration. Sie dürfen die Oberfläche auf Ihr eigenes Unternehmen umbenennen, ohne eine Nutzerzahl oder eine Frist zu beachten |
@@ -2880,15 +2882,15 @@ bereitgestellt und nie verteilt wird.
 
 Für ein Produkt, das ausdrücklich permissiv bleiben soll, ist das der falsche Weg. Deshalb:
 
-- **Das AGPL-Panel ist nicht Teil der Distribution.** Es war eine Übergangslösung für interne
-  Tests, bevor unser eigenes Panel fertig war.
+- **Das AGPL-Panel ist nicht Teil der Distribution.** Es war eine Übergangslösung, bevor unser
+  eigenes Panel fertig war.
 - **Unser Panel ist ein eigenständiger Neubau** und erscheint unter der MIT-Lizenz. Es arbeitet
   gegen dieselbe Administrations-Schnittstelle von LibreChat, die selbst unter MIT steht.
 - **Es wurde kein Code aus dem AGPL-Panel übernommen.** Das Panel diente als Vorbild für die
   Bedienung, nicht als Quelle. Dieselbe Regel gilt für Beiträge von aussen.
 
-Das Ergebnis: Sie können Kisuno selbst hosten, verändern und weitergeben, ohne
-Copyleft-Pflichten. Das ist der eigentliche Grund für den Mehraufwand.
+Das Ergebnis: Sobald das Repository erscheint, können Sie Kisuno selbst hosten, verändern und
+weitergeben, ohne Copyleft-Pflichten. Das ist der eigentliche Grund für den Mehraufwand.
 
 ## Beitragen
 
