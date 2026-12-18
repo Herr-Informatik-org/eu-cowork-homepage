@@ -130,3 +130,34 @@ export function cleanText(value, maxLen) {
   }
   return s;
 }
+
+/**
+ * Auswahl aus dem Preisrechner ("Offerte anfragen"): Personen, Betrieb und
+ * Tarif. Angenommen wird nur, was der Rechner selbst erzeugen kann; alles
+ * andere faellt still weg, statt die Anfrage scheitern zu lassen. Freier Text
+ * kommt hier nie durch, nur Zahl und feste Schluessel.
+ *
+ * Ergebnis ist eine kurze Zeichenkette "20|managed|standard" fuer den Token,
+ * oder '' ohne gueltige Auswahl.
+ */
+const OFFER_PLANS = { managed: ['flex', 'standard', 'plus'], self: ['own', 'services'] };
+export const MAX_OFFER_PEOPLE = 99999;
+
+export function offerCode(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return '';
+  const people = value.people;
+  const hosting = value.hosting;
+  const plan = value.plan;
+  if (!Number.isInteger(people) || people < 1 || people > MAX_OFFER_PEOPLE) return '';
+  if (typeof hosting !== 'string' || !Object.hasOwn(OFFER_PLANS, hosting)) return '';
+  if (typeof plan !== 'string' || !OFFER_PLANS[hosting].includes(plan)) return '';
+  return `${people}|${hosting}|${plan}`;
+}
+
+/** Liest eine Zeichenkette aus offerCode() wieder ein, mit derselben Pruefung. */
+export function offerParts(code) {
+  if (typeof code !== 'string') return null;
+  const [p, hosting, plan] = code.split('|');
+  const people = /^[0-9]{1,5}$/.test(p || '') ? Number(p) : NaN;
+  return offerCode({ people, hosting, plan }) ? { people, hosting, plan } : null;
+}

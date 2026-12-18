@@ -300,6 +300,22 @@
     try { localStorage.setItem(KEY, l); } catch (e) {}
   }
 
+  /* Sprachwunsch fuer die deutschen Wurzelpfade, in dieser Reihenfolge: ein
+     ausdrueckliches ?lang=xx in der Adresse (so verlinkt die neue Website,
+     etwa "Offerte anfragen" auf /preise), dann die Wahl, die die neue Website
+     unter 'kisuno.language.v1' speichert, zuletzt der eigene Speicher. Ohne
+     die ersten beiden landete, wer auf der neuen Seite Deutsch gewaehlt hat,
+     hier wegen eines alten Eintrags oder der Browsersprache auf Englisch. */
+  function preferred() {
+    try {
+      var q = String(new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase();
+      if (SUPPORTED.indexOf(q) >= 0) return q;
+      var v = localStorage.getItem('kisuno.language.v1');
+      if (SUPPORTED.indexOf(v) >= 0) return v;
+    } catch (e) {}
+    return stored();
+  }
+
   function fromBrowser() {
     var list = (navigator.languages && navigator.languages.length)
       ? navigator.languages
@@ -369,8 +385,11 @@
     current = urlLang;
     persist(current);
   } else {
-    var choice = stored();
+    var choice = preferred();
     current = 'de';
+    // Deutsch ist gewaehlt: auch so merken, damit die Seite selbst (sie liest
+    // denselben Speicher) nicht mit einer alten Wahl in Englisch aufbaut.
+    if (choice === 'de' && stored() !== 'de') persist('de');
     if (!isCrawler()) {
       if (choice && choice !== 'de') {
         location.replace(urlForLang(choice, location.pathname) + location.search + location.hash);

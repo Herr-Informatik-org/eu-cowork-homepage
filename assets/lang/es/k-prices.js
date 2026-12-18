@@ -32,11 +32,12 @@
  document.addEventListener('pointerdown',e=>{if(!note.hidden&&!info.contains(e.target))showInfo(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')showInfo(false)});
  const request=(key,n)=>{
-  const tar=planName(key);
-  const name=host==='self'?"Alojamiento propio con "+(key==='own'?"nuestras propias claves API":"modelos de Kisuno"):"Alojamiento con Kisuno · plan "+tar;
-  const title="Solicitud de presupuesto para Kisuno · "+number(n)+(n===1?" persona":" personas");
-  const body="Buenos días,\n\nNos interesa Kisuno y nos gustaría recibir un presupuesto para la siguiente configuración.\n\n"+name+"\nEquipo de "+number(n)+(n===1?" persona":" personas")+"\n\nUn saludo";
-  return 'mailto:info@herr-informatik.ch?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)
+  // Zur Anfrage auf der Warteliste statt in ein Mailprogramm. Personen,
+  // Betrieb und Tarif reisen als Parameter mit; dort sind Teamgroesse und
+  // Interesse vorbelegt, und die Auswahl steht in der Mail an das Team.
+  // Deutsch hat keinen Pfad-Praefix und nennt die Sprache darum ausdruecklich.
+  const pre=(location.pathname.match(/^\/(en|fr|it|es)(?=\/|$)/)||[''])[0];
+  return pre+'/warteliste?team='+n+'&betrieb='+host+'&tarif='+key+(pre?'':'&lang=de')
  };
  function render(){
   const n=readPeople(count.value);

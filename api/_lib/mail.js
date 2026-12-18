@@ -16,8 +16,9 @@
 // dieselbe Mail, bloss ohne die Anpassung an schmale Bildschirme.
 //
 // Aussehen: Die Mail traegt dieselben Werte wie kisuno.ai. Farben, Radien
-// und die Schriftreihenfolge stammen aus assets/content.css und stehen hier
-// ausgeschrieben, weil kein Mailprogramm CSS-Variablen aufloest.
+// und die Schrift stammen aus assets/base.css der Website (Stand Dezember
+// 2026) und stehen hier ausgeschrieben, weil kein Mailprogramm CSS-Variablen
+// aufloest.
 //
 // Bilder: Frueher enthielt die Mail bewusst gar keines, weil ein nachgeladenes
 // Bild verraet, wann wer die Mail oeffnet. Das Logo liegt deshalb nicht auf
@@ -27,7 +28,7 @@
 // Postfach heraus: der Datenschutzgrund von damals bleibt gewahrt. Andere
 // externe Ressourcen gibt es weiterhin keine.
 
-import { MAX_EMAIL_LEN, cleanText, normalizeEmail } from './input.js';
+import { MAX_EMAIL_LEN, cleanText, normalizeEmail, offerParts } from './input.js';
 
 const SMTP2GO_ENDPOINT = 'https://api.smtp2go.com/v3/email/send';
 // Laenger warten wir nicht auf SMTP2GO. Ohne Grenze hinge eine Anfrage bei
@@ -38,77 +39,101 @@ const DEFAULT_FROM = 'Kisuno <noreply@kisuno.ai>';
 const DEFAULT_LEAD_TO = 'info@herr-informatik.ch';
 
 /**
- * Gestaltungswerte, wortgleich aus assets/content.css uebernommen.
- * Die Namen entsprechen den dortigen Tokens, damit eine Aenderung an der
- * Website hier wiederfindbar ist.
+ * Gestaltungswerte aus assets/base.css der Website. Die Kommentare nennen
+ * die dortigen Tokens, damit eine Aenderung an der Website hier
+ * wiederfindbar ist.
  */
 const C = {
-  bg: '#FAFAF7', // --c-bg, Knochenweiss, Grundflaeche
-  surface: '#FFFFFF', // --c-surface, Karte
-  ink: '#0B1E33', // --c-ink, Ueberschrift
-  deep: '#0B1E33', // --c-deep, Navy: Primaerknopf und dunkle Bloecke
-  onDeep: '#F7FAFC', // --c-on-deep, Schrift auf Navy
-  body: '#41505E', // --c-body, Fliesstext
-  bodySoft: '#5A6472', // --c-body-soft, Nebentext und Kleingedrucktes
-  line: '#E7ECF0', // --c-line, Trenner in der Karte
-  hairline: '#DDE4EA', // --c-hairline, Kartenkante (--bd)
-  link: '#12326B' // --c-eu-700, Europa-Blau: Links
+  bg: '#F4F7FB', // --muted, Grundflaeche um die Karte
+  surface: '#FFFFFF', // --paper, Karte
+  ink: '#0D2039', // --ink, Ueberschrift und Wortmarke
+  deep: '#0D2039', // --ink als Flaeche: Primaerknopf (.btn.solid)
+  onDeep: '#FFFFFF', // Schrift auf dem Knopf
+  body: '#4E6075', // --sub, Fliesstext
+  bodySoft: '#5F6F82', // Nebentext und Kleingedrucktes, auf Weiss ueber 4.5:1
+  line: '#DBE2EA', // --line, Trenner in der Karte
+  hairline: '#DBE2EA', // --line, Kartenkante
+  link: '#175BC4' // --accent, Links und Augenbraue
 };
-// Das Gold der Website (--c-gold-500) taucht hier nicht als Wert auf: es steckt
-// im Punkt des Logos und bleibt damit das, was es auf der Website ist, naemlich
-// Interpunktion und keine Flaeche.
 
-/** --r-card und --r-control. Die Karte ist rund, der Knopf fast eckig. */
-const R_CARD = '12px';
-const R_CONTROL = '4px';
+/** --radius der Karten und die Pillenform der Knoepfe (.btn). */
+const R_CARD = '24px';
+const R_BUTTON = '100px';
 
 /**
- * --f-body aus content.css. Inter ist die Schrift der Website; nachladen
- * koennen wir sie in einer Mail nicht, also bleibt sie ein Wunsch mit
- * vollstaendiger Ersatzkette bis hinunter zu Arial.
+ * --sans aus base.css. Geist ist die Schrift der Website; nachladen koennen
+ * wir sie in einer Mail nicht, also bleibt sie ein Wunsch mit vollstaendiger
+ * Ersatzkette bis hinunter zu Arial.
  */
-const FONT = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif";
+const FONT = "'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif";
+
+/** Absenderin in der Fusszeile, wie im Fuss der Website. */
+const COMPANY = 'Herr Informatik GmbH';
+const SITE = 'https://kisuno.ai';
 
 /**
- * Das Logo, erzeugt aus icon.svg und im Repository als
- * assets/kisuno-mail-logo.png abgelegt. Zweimal so gross wie die
- * Darstellung (80 px Bild, 40 px im HTML), damit es auf feinen Bildschirmen
- * nicht ausfranst.
- *
- * Gewaehlt ist die Kachelfassung der Marke und nicht die freistehende
- * Bildmarke der Kopfleiste: die freistehende hat einen durchsichtigen Grund
- * und navyfarbene Linien, die in einem erzwungenen Dunkelmodus im Hintergrund
- * verschwinden wuerden. Die Kachel bringt ihre eigene Flaeche mit und bleibt
- * darum ueberall sichtbar.
+ * Das Logo: die K-Kachel aus assets/icon.svg, in der hellen Fassung als PNG
+ * mit 108 px gerendert und im HTML mit 36 px gezeigt, damit es auch auf
+ * Bildschirmen mit dreifacher Dichte scharf bleibt. Die Kachel bringt ihre
+ * eigene Flaeche mit und bleibt darum auch in einem erzwungenen Dunkelmodus
+ * sichtbar.
  *
  * Die Daten stehen hier als Text und nicht als Dateizugriff, weil eine
  * Serverless-Function nur ihren eigenen Bundle sieht und statische Dateien
  * aus assets/ dort nicht liegen. Neu erzeugen laesst sich das Bild mit sharp:
- *   sharp('icon.svg', { density: 900 }).resize(80, 80).png({ palette: true })
+ *   sharp('assets/icon.svg', { density: 600 }).resize(108, 108)
+ *     .png({ palette: true, colors: 128 })
  */
 const LOGO_FILENAME = 'kisuno-mail-logo.png';
 const LOGO_MIMETYPE = 'image/png';
 const LOGO_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAMAAAC5zwKfAAAAh1BMVEVMaXEMHDMKHTIKHTILHTIK' +
-  'HTILHjIKHTILHTIAGTYLHjIKHjILHjMLHjP6+vf0xULa3d1rdoL09fIYKTgrPE4QIjfKztBJWGYd' +
-  'L0L5+fassreAipPr7Ovk5uU8S1u7wMRtZDlcaXbY29txfIcrNTanjT2MlZ2cpKqUnKPTrD9aZ3S6' +
-  'rH7k0JO4c7aWAAAADXRSTlMAJ9F8huP28UAFFrq4ziOMfwAAAAlwSFlzAACKaQAAimkBsWWzMgAA' +
-  'Ao1JREFUeNrNmdl6wiAQhVGzVok1MYvGajTaprbv/3wVzAIBQXAueq6q/fI7DDMnZILQoDBw5q6P' +
-  'jeS7cycIkUxvjost5TpvAi6cefgFebNRlJMpflHTCcsLfPyy/IDheRhAXk+c+BhEfrvqcIqBNL3v' +
-  'zAyDaUbrz4MDeqQeHQwo55ZBFxLohijAoApgV0zWPIcFLpALC3SRDwv0kfk156qqzg//awxMLkui' +
-  'SwIETL6Xd30nMMDLstMFBHheDjpDACsGWP0XYJ5lOSSw2EXRrgDM4Wd00yfcLq9jAozXYHX4FVF9' +
-  'QXXKPUA2xFsef35/rHt5S2AEuh2+K28fS0vgfkOWS5a92bPbHn0kdsADXS1d94HPam0FzNuSoaWT' +
-  'c1l9T22AWXQvarrKbMgq0dECeIy69Jc9Im95Hd8EmJ767Ccf3SpJ0DGbAgPgily24v++0qAp/2AK' +
-  'pFedUi7aLmiagr0hkF505fNZtxVDd2lrBmR3tt/xPuhm1I5PAMeJ77f32ldjYwIs4nHeD1y50CYv' +
-  'DIB8//Z93QdNP5XPA9exmHXaI1s2YJlFoMe2tVmLPzJ8lz+wCKSwrfG3dRzX/LZLLAIpbEus9WTc' +
-  '6cfngDl/p1O0evYcsLMttWqpRSClbalPdlKLQErbUktqEUhtW9pTimARSG1bajWSakUa29IfAxoN' +
-  'cGxb+nNAoQaq7hfyjiqVQNG2tCeBXaICiraFtUeBWgGU2RbWnQU4i0B621JKsAgkJjlbmSgeFQXC' +
-  'kvuGsZiq4B5vC0seU9w+9wCe7iyBNfMAPucfct4tdGpSZkQAPsQAH7OAD4LAR1XwwzTwcR/8QBJ8' +
-  'ZAo/1IUfO8MPxuFH9/AvF9rXHwvz1x8L/vXHH/0CS+6inmbAAAAAAElFTkSuQmCC';
+  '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';
+
+/**
+ * Das Schweizerkreuz der Herkunftszeile (.cross in base.css: rotes Quadrat
+ * #ef323c mit weissem Kreuz), 42 px gerendert, 14 px gezeigt.
+ */
+const CROSS_FILENAME = 'kisuno-mail-kreuz.png';
+const CROSS_MIMETYPE = 'image/png';
+const CROSS_BASE64 =
+  'iVBORw0KGgoAAAANSUhEUgAAACoAAAAqBAMAAAA37dRoAAAAMFBMVEVMaXHvMTvvMTvvMTvtMTrv' +
+  'MTvuMjzvMjruMTvuMTvvMjz////809X2jZL1eX/+9vZPo9V6AAAACnRSTlMA8kfZKMSdQZ+bjr+1' +
+  'wQAAAAlwSFlzAABcRgAAXEYBFJRDQQAAAJRJREFUeNpjYGBgSpZahQALzRQYgIAlahUqWOoAFC1c' +
+  'hQ7EgUqlMEQXOjCwrsIEAQxaWEQXMXRhEV3JYAVlrbt79+4rKHsxA8yyNbt37z4Fs45hFRbRVYNb' +
+  'dN0ZIDgPFP0DYryCiq7djQxuDYgodpcNqfDFnkqwp6gsrKkPe0rFnqqx5wDsuQVHzmJgmoySCy0V' +
+  'GBgAgZU/JhASxLAAAAAASUVORK5CYII=';
 
 /** Textbausteine je Sprache. Alles Unbekannte faellt auf Deutsch zurueck. */
 const COPY = {
   de: {
+    eyebrow: 'Fast geschafft',
+    madeIn: 'Entwickelt in der Schweiz',
+    productBy: 'Ein Produkt von',
     subject: 'Bitte bestätigen Sie Ihre E-Mail-Adresse',
     preheader: 'Ein Klick, dann steht Ihr Platz auf der Warteliste von Kisuno fest.',
     heading: 'Bitte bestätigen Sie Ihre E-Mail-Adresse',
@@ -123,6 +148,9 @@ const COPY = {
     footerNote: 'Diese Nachricht wurde automatisch versendet, weil auf kisuno.ai eine Anmeldung mit dieser Adresse erfolgt ist.'
   },
   en: {
+    eyebrow: 'Almost there',
+    madeIn: 'Built in Switzerland',
+    productBy: 'A product by',
     subject: 'Please confirm your email address',
     preheader: 'One click and your spot on the Kisuno waiting list is set.',
     heading: 'Please confirm your email address',
@@ -137,6 +165,9 @@ const COPY = {
     footerNote: 'This message was sent automatically because someone signed up on kisuno.ai using this address.'
   },
   fr: {
+    eyebrow: 'Presque terminé',
+    madeIn: 'Conçu en Suisse',
+    productBy: 'Un produit de',
     subject: 'Veuillez confirmer votre adresse e-mail',
     preheader: 'Un clic et votre place sur la liste d’attente de Kisuno est assurée.',
     heading: 'Veuillez confirmer votre adresse e-mail',
@@ -151,6 +182,9 @@ const COPY = {
     footerNote: 'Ce message a été envoyé automatiquement parce qu’une inscription avec cette adresse a été effectuée sur kisuno.ai.'
   },
   it: {
+    eyebrow: 'Quasi fatto',
+    madeIn: 'Sviluppato in Svizzera',
+    productBy: 'Un prodotto di',
     subject: 'La preghiamo di confermare il Suo indirizzo e-mail',
     preheader: 'Un clic e il Suo posto nella lista d’attesa di Kisuno è assicurato.',
     heading: 'La preghiamo di confermare il Suo indirizzo e-mail',
@@ -165,6 +199,9 @@ const COPY = {
     footerNote: 'Questo messaggio è stato inviato automaticamente perché su kisuno.ai è stata effettuata una registrazione con questo indirizzo.'
   },
   es: {
+    eyebrow: 'Casi listo',
+    madeIn: 'Desarrollado en Suiza',
+    productBy: 'Un producto de',
     subject: 'Confirme su dirección de correo electrónico',
     preheader: 'Un clic y su lugar en la lista de espera de Kisuno queda asegurado.',
     heading: 'Confirme su dirección de correo electrónico',
@@ -183,10 +220,8 @@ const COPY = {
 /** Standardsprache, sobald etwas Unbekanntes hereinkommt. */
 const FALLBACK_LANG = 'de';
 
-/** Wortmarke wie auf der Website: Kisuno mit hochgestelltem AI. */
-const BRAND_MAIN = 'Kisuno';
-const BRAND_AI = 'AI';
-const BRAND_TEXT = `${BRAND_MAIN} ${BRAND_AI}`;
+/** Wortmarke wie in der Kopfleiste der Website. */
+const BRAND = 'Kisuno';
 
 /** Auswahlwerte des Formulars in lesbaren Klartext. */
 const INTEREST_LABEL = {
@@ -194,6 +229,20 @@ const INTEREST_LABEL = {
   selfhost: 'Self-Hosting',
   both: 'Beides'
 };
+
+/** Auswahl aus dem Preisrechner in Klartext, wie auf der deutschen Preisseite. */
+const OFFER_HOSTING_LABEL = { managed: 'Kisuno hostet', self: 'Selbst hosten' };
+const OFFER_PLAN_LABEL = {
+  flex: 'Tarif Flex',
+  standard: 'Tarif Standard',
+  plus: 'Tarif Plus',
+  own: 'eigene KI-Zugänge',
+  services: 'Modelle von Kisuno'
+};
+function offerLabel({ people, hosting, plan }) {
+  const count = new Intl.NumberFormat('de-CH').format(people);
+  return `${count} ${people === 1 ? 'Person' : 'Personen'}, ${OFFER_HOSTING_LABEL[hosting]}, ${OFFER_PLAN_LABEL[plan]}`;
+}
 
 /** Sprachcodes in Klartext fuer die Lead-Mail, die bleibt deutsch. */
 const LANG_LABEL = {
@@ -253,26 +302,26 @@ function formatTs(ms) {
 }
 
 /**
- * Der gemeinsame Rahmen beider Mails: Grundflaeche, Logo mit Wortmarke, eine
- * weisse Karte und darunter die Fussnote. Beide Mails bekommen denselben
- * Rahmen, weil beide dieselbe Absenderin haben.
+ * Der gemeinsame Rahmen beider Mails, gebaut wie die Website: oben die Marke
+ * (K-Kachel und Wortmarke wie in der Kopfleiste), darunter eine weisse Karte
+ * mit runden Ecken auf hellem Grund und am Schluss die Fusszeile mit dem
+ * Schweizerkreuz, wie die Herkunftszeile der Startseite.
  *
  * `cardRows` sind fertige <tr>-Zeilen der Kartentabelle. So bleibt die Struktur
  * an einer Stelle und nur der Inhalt unterscheidet sich.
  */
 function mailShell({ lang, title, preheader, cardRows, footerNote }) {
+  const t = copyForLang(lang);
   const preheaderHtml = preheader
     ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.bg};">${escapeHtml(preheader)}</div>`
     : '';
 
-  const footerHtml = footerNote
-    ? `      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
-        <tr>
-          <td class="euc-pad euc-soft" style="padding:18px 28px 0 28px;font-family:${FONT};font-size:12.5px;line-height:1.55;color:${C.bodySoft};background-color:${C.bg};">
+  const footerNoteHtml = footerNote
+    ? `        <tr>
+          <td class="euc-soft" style="padding:10px 4px 0 4px;font-family:${FONT};font-size:12px;line-height:1.55;color:${C.bodySoft};background-color:${C.bg};">
             ${escapeHtml(footerNote)}
           </td>
-        </tr>
-      </table>`
+        </tr>`
     : '';
 
   return `<!doctype html>
@@ -280,8 +329,9 @@ function mailShell({ lang, title, preheader, cardRows, footerNote }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Die Mail ist hell gebaut. Wo ein Programm die Angabe beachtet, laesst es
-     sie hell; wo nicht, greifen die Regeln im Media-Query weiter unten. -->
+<!-- Die Mail ist hell gebaut, wie die Website. Wo ein Programm die Angabe
+     beachtet, laesst es sie hell; wo nicht, greifen die Regeln im
+     Media-Query weiter unten. -->
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>${escapeHtml(title)}</title>
@@ -290,9 +340,9 @@ function mailShell({ lang, title, preheader, cardRows, footerNote }) {
      als Inline-Style an seinem Element; ein Programm, das <style> verwirft,
      bekommt dieselbe Mail, bloss ohne die Anpassung an schmale Fenster. */
   @media only screen and (max-width:620px) {
-    .euc-outer { padding:20px 12px !important; }
-    .euc-pad { padding-left:20px !important; padding-right:20px !important; }
-    .euc-h1 { font-size:21px !important; }
+    .euc-outer { padding:24px 12px !important; }
+    .euc-pad { padding-left:22px !important; padding-right:22px !important; }
+    .euc-h1 { font-size:24px !important; }
     /* Auf dem Telefon nimmt der Knopf die ganze Breite: er ist dann mit dem
        Daumen sicher zu treffen. */
     .euc-btn { display:block !important; text-align:center !important; }
@@ -326,26 +376,24 @@ function mailShell({ lang, title, preheader, cardRows, footerNote }) {
 ${preheaderHtml}
 <table role="presentation" class="euc-page" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:${C.bg};">
   <tr>
-    <td class="euc-outer" align="center" style="padding:32px 16px;background-color:${C.bg};">
+    <td class="euc-outer" align="center" style="padding:36px 16px;background-color:${C.bg};">
 
-      <!-- Kopfzeile wie die Kopfleiste der Website: Bildmarke, daneben die
+      <!-- Kopfzeile wie die Kopfleiste der Website: K-Kachel, daneben die
            Wortmarke als echter Text. Bleibt das Bild blockiert, steht die
            Marke trotzdem lesbar da. -->
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
         <tr>
-          <td class="euc-pad" style="padding:0 28px 18px 28px;background-color:${C.bg};">
+          <td style="padding:0 4px 20px 4px;background-color:${C.bg};">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td style="padding:0 11px 0 0;background-color:${C.bg};" valign="middle">
+                <td style="padding:0 10px 0 0;background-color:${C.bg};" valign="middle">
                   <!-- Der alt-Text nennt die Marke, weil Vorleseprogramme und
                        Programme mit blockierten Bildern sonst nur ein leeres
-                       Kaestchen haetten. Klein gesetzt, damit er das Kaestchen
-                       nicht sprengt; lesbar bleibt die Marke ohnehin durch die
-                       Wortmarke rechts daneben. -->
-                  <img src="cid:${LOGO_FILENAME}" width="40" height="40" alt="Kisuno" style="display:block;width:40px;height:40px;border:0;outline:none;text-decoration:none;border-radius:9px;font-family:${FONT};font-size:9px;line-height:1.1;color:${C.ink};background-color:${C.bg};">
+                       Kaestchen haetten. -->
+                  <img src="cid:${LOGO_FILENAME}" width="36" height="36" alt="Kisuno" style="display:block;width:36px;height:36px;border:0;outline:none;text-decoration:none;border-radius:8px;font-family:${FONT};font-size:9px;line-height:1.1;color:${C.ink};background-color:${C.bg};">
                 </td>
-                <td class="euc-ink" valign="middle" style="font-family:${FONT};font-size:19px;font-weight:600;letter-spacing:-.010em;line-height:1.2;color:${C.ink};background-color:${C.bg};white-space:nowrap;">
-                  ${escapeHtml(BRAND_MAIN)}<sup class="euc-ink" style="font-family:inherit;font-size:55%;font-weight:inherit;line-height:0;letter-spacing:0;vertical-align:super;margin-left:.12em;color:${C.ink};">${escapeHtml(BRAND_AI)}</sup>
+                <td class="euc-ink" valign="middle" style="font-family:${FONT};font-size:24px;font-weight:650;letter-spacing:-.05em;line-height:1.1;color:${C.ink};background-color:${C.bg};white-space:nowrap;">
+                  ${escapeHtml(BRAND)}
                 </td>
               </tr>
             </table>
@@ -353,16 +401,79 @@ ${preheaderHtml}
         </tr>
       </table>
 
-      <table role="presentation" class="euc-surface" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:${C.surface};border:1px solid ${C.hairline};border-radius:${R_CARD};border-collapse:separate;">
+      <table role="presentation" class="euc-surface" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:${C.surface};border:1px solid ${C.hairline};border-radius:${R_CARD};border-collapse:separate;overflow:hidden;">
 ${cardRows}
       </table>
 
-${footerHtml}
+      <!-- Fusszeile wie auf der Website: Herkunft mit Schweizerkreuz, dann
+           die Absenderin. Das Kreuz reist wie das Logo als eingebettetes
+           Bild mit; es ist Schmuck, darum ein leerer alt-Text. -->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+        <tr>
+          <td style="padding:22px 4px 0 4px;background-color:${C.bg};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding:0 8px 0 0;background-color:${C.bg};" valign="middle">
+                  <img src="cid:${CROSS_FILENAME}" width="14" height="14" alt="" style="display:block;width:14px;height:14px;border:0;outline:none;text-decoration:none;">
+                </td>
+                <td class="euc-ink" valign="middle" style="font-family:${FONT};font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:${C.ink};background-color:${C.bg};">
+                  ${escapeHtml(t.madeIn)}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="euc-soft" style="padding:8px 4px 0 4px;font-family:${FONT};font-size:12px;line-height:1.55;color:${C.bodySoft};background-color:${C.bg};">
+            ${escapeHtml(BRAND)} &middot; ${escapeHtml(t.productBy)} ${escapeHtml(COMPANY)} &middot; <a class="euc-link" href="${SITE}" style="color:${C.link};text-decoration:none;background-color:${C.bg};">kisuno.ai</a>
+          </td>
+        </tr>
+${footerNoteHtml}
+      </table>
     </td>
   </tr>
 </table>
 </body>
 </html>`;
+}
+
+/**
+ * Ueberschrift fuers HTML: Woerter mit Bindestrich bleiben zusammen, sonst
+ * bricht "E-Mail-Adresse" auf dem Telefon nach dem "E-" um.
+ */
+function headingHtml(text) {
+  return escapeHtml(text).replace(/[^\s-]+(?:-[^\s-]+)+/g, (w) => `<span style="white-space:nowrap;">${w}</span>`);
+}
+
+/**
+ * Augenbraue ueber der Ueberschrift, wie auf der Website (.eyebrow):
+ * klein, im Akzentblau.
+ */
+function eyebrowRow(text) {
+  return `        <tr>
+          <td class="euc-pad euc-link" style="padding:36px 40px 10px 40px;font-family:${FONT};font-size:14px;font-weight:600;letter-spacing:-.012em;line-height:1.3;color:${C.link};background-color:${C.surface};">
+            ${escapeHtml(text)}
+          </td>
+        </tr>`;
+}
+
+/** Trenner als Tabellenzelle statt <hr>: Outlook zeichnet ein <hr> in eigener Dicke und Farbe. */
+const RULE_ROW = `        <tr>
+          <td class="euc-pad" style="padding:0 40px;background-color:${C.surface};">
+            <div class="euc-rule" style="height:1px;line-height:1px;font-size:0;background-color:${C.line};">&nbsp;</div>
+          </td>
+        </tr>`;
+
+/** Die Fusszeile der Textfassung, passend zur Fusszeile im HTML. */
+function textFooter(t, footerNote) {
+  return [
+    // Zwei Bindestriche trennen die Fussnote ab. Das ist die alte
+    // Signaturmarke aus der Mailwelt und kein Gedankenstrich.
+    '--',
+    `${BRAND} · ${t.productBy} ${COMPANY} · ${SITE}`,
+    t.madeIn,
+    ...(footerNote ? ['', footerNote] : [])
+  ];
 }
 
 /**
@@ -378,7 +489,7 @@ export function buildConfirmationMail({ lang, confirmUrl }) {
   // Programm zeigen kann. Entsprechend vollstaendig ist sie aufgebaut, und sie
   // nennt die Absenderin gleich in der ersten Zeile.
   const text = [
-    BRAND_TEXT,
+    BRAND,
     '',
     t.heading,
     '',
@@ -394,49 +505,41 @@ export function buildConfirmationMail({ lang, confirmUrl }) {
     t.signoff,
     t.team,
     '',
-    // Zwei Bindestriche trennen die Fussnote ab. Das ist die alte
-    // Signaturmarke aus der Mailwelt und kein Gedankenstrich.
-    '--',
-    t.footerNote
+    ...textFooter(t, t.footerNote)
   ].join('\n');
 
-  const cardRows = `        <tr>
-          <td class="euc-pad euc-ink euc-h1" style="padding:30px 32px 18px 32px;font-family:${FONT};font-size:24px;line-height:1.28;letter-spacing:-.018em;font-weight:600;color:${C.ink};background-color:${C.surface};">
-            ${escapeHtml(t.heading)}
+  const cardRows = `${eyebrowRow(t.eyebrow)}
+        <tr>
+          <td class="euc-pad euc-ink euc-h1" style="padding:0 40px 18px 40px;font-family:${FONT};font-size:28px;line-height:1.18;letter-spacing:-.035em;font-weight:600;color:${C.ink};background-color:${C.surface};">
+            ${headingHtml(t.heading)}
           </td>
         </tr>
         <tr>
-          <td class="euc-pad euc-body" style="padding:0 32px;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.body};background-color:${C.surface};">
+          <td class="euc-pad euc-body" style="padding:0 40px;font-family:${FONT};font-size:16px;line-height:1.6;letter-spacing:-.01em;color:${C.body};background-color:${C.surface};">
             <p class="euc-body" style="margin:0 0 16px 0;color:${C.body};background-color:${C.surface};">${escapeHtml(t.intro)}</p>
-            <p class="euc-body" style="margin:0 0 24px 0;color:${C.body};background-color:${C.surface};">${escapeHtml(t.why)}</p>
+            <p class="euc-body" style="margin:0 0 26px 0;color:${C.body};background-color:${C.surface};">${escapeHtml(t.why)}</p>
           </td>
         </tr>
         <tr>
-          <td class="euc-pad euc-btn-cell" style="padding:0 32px 26px 32px;background-color:${C.surface};">
-            <a class="euc-btn" href="${urlHtml}" style="display:inline-block;padding:15px 22px;background-color:${C.deep};color:${C.onDeep};font-family:${FONT};font-size:15px;font-weight:600;letter-spacing:-.004em;line-height:1;text-decoration:none;border-radius:${R_CONTROL};">${escapeHtml(t.button)}</a>
+          <td class="euc-pad euc-btn-cell" style="padding:0 40px 30px 40px;background-color:${C.surface};">
+            <a class="euc-btn" href="${urlHtml}" style="display:inline-block;padding:16px 28px;background-color:${C.deep};color:${C.onDeep};font-family:${FONT};font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-decoration:none;border-radius:${R_BUTTON};">${escapeHtml(t.button)}</a>
           </td>
         </tr>
         <tr>
-          <td class="euc-pad euc-soft" style="padding:0 32px 22px 32px;font-family:${FONT};font-size:13px;line-height:1.6;color:${C.bodySoft};background-color:${C.surface};">
+          <td class="euc-pad euc-soft" style="padding:0 40px 22px 40px;font-family:${FONT};font-size:13px;line-height:1.6;color:${C.bodySoft};background-color:${C.surface};">
             <p class="euc-soft" style="margin:0 0 6px 0;color:${C.bodySoft};background-color:${C.surface};">${escapeHtml(t.fallback)}</p>
             <p class="euc-soft" style="margin:0;word-break:break-all;background-color:${C.surface};"><a class="euc-link" href="${urlHtml}" style="color:${C.link};background-color:${C.surface};text-decoration:underline;">${urlHtml}</a></p>
           </td>
         </tr>
         <tr>
-          <td class="euc-pad euc-soft" style="padding:0 32px 24px 32px;font-family:${FONT};font-size:13px;line-height:1.6;color:${C.bodySoft};background-color:${C.surface};">
+          <td class="euc-pad euc-soft" style="padding:0 40px 26px 40px;font-family:${FONT};font-size:13px;line-height:1.6;color:${C.bodySoft};background-color:${C.surface};">
             <p class="euc-soft" style="margin:0 0 10px 0;color:${C.bodySoft};background-color:${C.surface};">${escapeHtml(t.validity)}</p>
             <p class="euc-soft" style="margin:0;color:${C.bodySoft};background-color:${C.surface};">${escapeHtml(t.ignore)}</p>
           </td>
         </tr>
+${RULE_ROW}
         <tr>
-          <td class="euc-pad" style="padding:0 32px;background-color:${C.surface};">
-            <!-- Trenner als Tabellenzelle statt <hr>: Outlook zeichnet ein <hr>
-                 in eigener Dicke und eigener Farbe. -->
-            <div class="euc-rule" style="height:1px;line-height:1px;font-size:0;background-color:${C.line};">&nbsp;</div>
-          </td>
-        </tr>
-        <tr>
-          <td class="euc-pad euc-body" style="padding:20px 32px 28px 32px;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.body};background-color:${C.surface};">
+          <td class="euc-pad euc-body" style="padding:22px 40px 34px 40px;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.body};background-color:${C.surface};">
             ${escapeHtml(t.signoff)}<br>${escapeHtml(t.team)}
           </td>
         </tr>`;
@@ -476,6 +579,9 @@ export function buildLeadMail({ lead, confirmedAt }) {
   const interest = typeof lead.interest === 'string' && Object.hasOwn(INTEREST_LABEL, lead.interest)
     ? INTEREST_LABEL[lead.interest]
     : NO_VALUE;
+  // Auswahl aus dem Preisrechner, wenn die Anfrage ueber "Offerte anfragen"
+  // kam. offerParts prueft dieselben festen Werte wie die Annahme.
+  const offer = offerParts(lead.offer);
 
   // Als Antwortadresse taugt nur, was sich zweifelsfrei als eine einzelne
   // Adresse lesen laesst. Alles andere bleibt in der Mail sichtbar, wird aber
@@ -488,20 +594,24 @@ export function buildLeadMail({ lead, confirmedAt }) {
     ['Unternehmen', company || NO_VALUE],
     ['Interesse', interest],
     ['Teamgrösse', teamSize || NO_VALUE],
+    ...(offer ? [['Offerte für', offerLabel(offer)]] : []),
     ['Sprache', LANG_LABEL[langCode(lead.lang)]],
     ['Eintrag', formatTs(lead.iat)],
     ['Bestätigt', formatTs(confirmedAt)]
   ];
 
-  const heading = 'Warteliste: bestätigter Eintrag';
-  const subject = `Warteliste: bestätigter Eintrag von ${email}`;
-  const lede = 'Ein Eintrag wurde per Klick im Bestätigungsmail belegt.';
+  const kind = offer ? 'Offertanfrage' : 'Warteliste';
+  const heading = `${kind}: bestätigter Eintrag`;
+  const subject = `${kind}: bestätigter Eintrag von ${email}`;
+  const lede = offer
+    ? 'Eine Offerte wurde im Preisrechner angefragt und per Klick im Bestätigungsmail belegt.'
+    : 'Ein Eintrag wurde per Klick im Bestätigungsmail belegt.';
   const footerNote = replyTo
     ? 'Antworten auf diese Mail gehen direkt an den Interessenten.'
     : 'Die Adresse liess sich nicht als Antwortadresse setzen. Bitte von Hand übernehmen.';
 
   const text = [
-    BRAND_TEXT,
+    BRAND,
     '',
     heading,
     '',
@@ -513,22 +623,24 @@ export function buildLeadMail({ lead, confirmedAt }) {
     footerNote
   ].join('\n');
 
-  const cardRows = `        <tr>
-          <td class="euc-pad euc-ink euc-h1" style="padding:28px 32px 14px 32px;font-family:${FONT};font-size:20px;line-height:1.3;letter-spacing:-.014em;font-weight:600;color:${C.ink};background-color:${C.surface};">
-            ${escapeHtml(heading)}
+  const cardRows = `${eyebrowRow(offer ? 'Neue Offertanfrage' : 'Neuer Eintrag')}
+        <tr>
+          <td class="euc-pad euc-ink euc-h1" style="padding:0 40px 12px 40px;font-family:${FONT};font-size:24px;line-height:1.2;letter-spacing:-.03em;font-weight:600;color:${C.ink};background-color:${C.surface};">
+            ${headingHtml(heading)}
           </td>
         </tr>
         <tr>
-          <td class="euc-pad euc-body" style="padding:0 32px 18px 32px;font-family:${FONT};font-size:14.5px;line-height:1.55;color:${C.body};background-color:${C.surface};">
+          <td class="euc-pad euc-body" style="padding:0 40px 20px 40px;font-family:${FONT};font-size:15px;line-height:1.55;color:${C.body};background-color:${C.surface};">
             ${escapeHtml(lede)}
           </td>
         </tr>
+${RULE_ROW}
         <tr>
-          <td class="euc-pad" style="padding:0 32px 26px 32px;background-color:${C.surface};">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;font-family:${FONT};font-size:14px;line-height:1.6;">
+          <td class="euc-pad" style="padding:14px 40px 32px 40px;background-color:${C.surface};">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;font-family:${FONT};font-size:14.5px;line-height:1.6;">
 ${rows.map(([label, value]) => `              <tr>
-                <td class="euc-soft" style="padding:5px 14px 5px 0;color:${C.bodySoft};vertical-align:top;white-space:nowrap;background-color:${C.surface};">${escapeHtml(label)}</td>
-                <td class="euc-ink" style="padding:5px 0;color:${C.ink};background-color:${C.surface};word-break:break-word;">${escapeHtml(value)}</td>
+                <td class="euc-soft" style="padding:6px 16px 6px 0;color:${C.bodySoft};vertical-align:top;white-space:nowrap;background-color:${C.surface};">${escapeHtml(label)}</td>
+                <td class="euc-ink" style="padding:6px 0;color:${C.ink};font-weight:500;background-color:${C.surface};word-break:break-word;">${escapeHtml(value)}</td>
               </tr>`).join('\n')}
             </table>
           </td>
@@ -607,12 +719,16 @@ export async function sendMail({ to, subject, html, text, replyTo, fetchImpl = f
     text_body: text,
     // Eingebettetes Bild statt Verweis auf den Server. SMTP2GO nimmt es als
     // `inlines` entgegen und macht den Dateinamen zur Content-ID, auf die das
-    // HTML mit `cid:` zeigt. Rund 900 Byte, das faellt neben dem HTML nicht
-    // ins Gewicht.
+    // HTML mit `cid:` zeigt. Logo und Kreuz zusammen rund 1.8 KB, das faellt
+    // neben dem HTML nicht ins Gewicht.
     inlines: [{
       filename: LOGO_FILENAME,
       fileblob: LOGO_BASE64,
       mimetype: LOGO_MIMETYPE
+    }, {
+      filename: CROSS_FILENAME,
+      fileblob: CROSS_BASE64,
+      mimetype: CROSS_MIMETYPE
     }]
   };
 

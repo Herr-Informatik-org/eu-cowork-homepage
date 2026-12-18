@@ -33,12 +33,12 @@ import { resolveMx as dnsResolveMx } from 'node:dns/promises';
 import { isIPv4, isIPv6 } from 'node:net';
 
 import { isFreemailDomain } from './_lib/freemail.js';
-import { cleanText, normalizeEmail } from './_lib/input.js';
+import { cleanText, normalizeEmail, offerCode } from './_lib/input.js';
 import { sendConfirmationMail } from './_lib/mail.js';
 import { decryptToken, encryptToken, tokenId } from './_lib/token.js';
 
 // --- Grenzwerte -------------------------------------------------------------
-const MAX_BODY_BYTES = 8 * 1024;      // Vier Felder brauchen kein Kilobyte mehr.
+const MAX_BODY_BYTES = 8 * 1024;      // Fuenf Felder brauchen kein Kilobyte mehr.
 const MAX_COMPANY_LEN = 200;
 const MIN_FILL_MS = 2000;             // Schneller fuellt kein Mensch ein Formular.
 const MAX_CHALLENGE_AGE_MS = 6 * 60 * 60 * 1000;
@@ -415,6 +415,8 @@ export async function handleWaitlist(req, res, deps) {
   const company = cleanText(body.company, MAX_COMPANY_LEN);
   const interest = str(body.interest, 20);
   const teamSize = str(body.teamSize, 20);
+  // Auswahl aus dem Preisrechner, nur feste Werte (siehe offerCode).
+  const offer = offerCode(body.offer);
   const langRaw = str(body.lang, 5).toLowerCase();
   // Die Sprache ist eine Anzeigeentscheidung, kein Nutzereingabefeld: was wir
   // nicht kennen, wird still zu Deutsch, statt die Anmeldung scheitern zu lassen.
@@ -550,6 +552,7 @@ export async function handleWaitlist(req, res, deps) {
       company,
       interest,
       teamSize,
+      ...(offer ? { offer } : {}),
       lang,
       iat: sendAt
     }, env);

@@ -12,7 +12,7 @@ import test from 'node:test';
 
 import { handleChallenge } from '../api/challenge.js';
 import { _resetSeen, handleConfirm } from '../api/confirm.js';
-import { cleanText, normalizeEmail } from '../api/_lib/input.js';
+import { cleanText, normalizeEmail, offerCode, offerParts } from '../api/_lib/input.js';
 import { buildLeadMail, sendConfirmationMail, sendLeadMail } from '../api/_lib/mail.js';
 import { decryptToken, encryptToken, tokenId } from '../api/_lib/token.js';
 import { _resetRateLimit, handleWaitlist } from '../api/waitlist.js';
@@ -642,6 +642,47 @@ test('Bleibt die Antwort des Maildienstes aus, ist der Link nicht verloren, aber
   const later = await confirm(token, { at: T0 + 60 * 60 * 1000 + 5000 });
   assert.equal(later.res.headers.location, '/warteliste?confirm=ok');
   assert.equal(later.leads.length, 1);
+});
+
+// --- Offerte aus dem Preisrechner --------------------------------------------
+
+test('Offerte: nur Werte, die der Preisrechner erzeugen kann, kommen durch', () => {
+  assert.equal(offerCode({ people: 7, hosting: 'managed', plan: 'flex' }), '7|managed|flex');
+  assert.equal(offerCode({ people: 250, hosting: 'self', plan: 'services' }), '250|self|services');
+  // Tarif passt nicht zum Betrieb, Zahl ausserhalb, Text statt Zahl, Prototyp-Namen
+  assert.equal(offerCode({ people: 7, hosting: 'self', plan: 'plus' }), '');
+  assert.equal(offerCode({ people: 0, hosting: 'managed', plan: 'flex' }), '');
+  assert.equal(offerCode({ people: 100000, hosting: 'managed', plan: 'flex' }), '');
+  assert.equal(offerCode({ people: '7', hosting: 'managed', plan: 'flex' }), '');
+  assert.equal(offerCode({ people: 7, hosting: 'constructor', plan: 'flex' }), '');
+  assert.equal(offerCode({ people: 7, hosting: 'managed', plan: 'flex' + c(0x0A) + 'X' }), '');
+  assert.equal(offerCode('7|managed|flex'), '');
+  assert.equal(offerCode(null), '');
+  assert.deepEqual(offerParts('20|managed|standard'), { people: 20, hosting: 'managed', plan: 'standard' });
+  assert.equal(offerParts('20|managed|own'), null);
+  assert.equal(offerParts('1e3|managed|plus'), null);
+});
+
+test('Offerte: die Auswahl reist im Link mit und steht in der Lead-Mail', async () => {
+  const { res, sent } = await submit({ teamSize: '2' + c(0x2013) + '10', offer: { people: 7, hosting: 'managed', plan: 'standard' } });
+  assert.equal(res.statusCode, 200);
+  const token = tokenFrom(sent[0].confirmUrl);
+  assert.equal(decryptToken(token, env).offer, '7|managed|standard');
+
+  const { leads } = await confirm(token);
+  const { text, subject } = buildLeadMail(leads[0]);
+  assert.ok(subject.startsWith('Offertanfrage:'));
+  assert.ok(text.includes('Offerte für: 7 Personen, Kisuno hostet, Tarif Standard'));
+});
+
+test('Offerte: unbekannte Werte fallen still weg, die Anmeldung gelingt trotzdem', async () => {
+  const { res, sent } = await submit({ offer: { people: 7, hosting: 'managed', plan: '<b>gratis</b>' } });
+  assert.equal(res.statusCode, 200);
+  const payload = decryptToken(tokenFrom(sent[0].confirmUrl), env);
+  assert.equal(payload.offer, undefined);
+  const { text, subject } = buildLeadMail({ lead: payload, confirmedAt: T0 });
+  assert.ok(subject.startsWith('Warteliste:'));
+  assert.ok(!text.includes('Offerte für'));
 });
 
 // --- Mails -------------------------------------------------------------------

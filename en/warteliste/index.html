@@ -575,6 +575,26 @@
      abgelaufenen Bestätigungslink gehört keinem Feld, sondern der ganzen
      Karte. Nur der Abstand unterscheidet ihn. */
   .wl-err.is-top{ margin:0 0 18px; }
+  /* Auswahl aus dem Preisrechner ("Offerte anfragen"). Sie steht ueber dem
+     Formular und geht beim Absenden mit; mit dem Kreuz laesst sie sich
+     entfernen. Farbe wie ein gewaehltes Segment, damit sie als Auswahl
+     gelesen wird und nicht als Hinweis oder Fehler. */
+  .wl-offer{
+    display:flex; align-items:flex-start; gap:10px; margin:0 0 20px;
+    padding:11px 8px 11px 14px; border:1px solid var(--c-eu-700);
+    border-radius:var(--r-control); background:light-dark(#EAF1FA, #15304A);
+    color:var(--c-ink); font-size:13.5px; line-height:1.45;
+  }
+  .wl-offer-txt{ flex:1 1 auto; min-width:0; }
+  .wl-offer-k{ display:block; font-size:12px; color:var(--c-eu-700); margin-bottom:2px; }
+  .wl-offer-v{ display:block; font-weight:600; }
+  .wl-offer-x{
+    flex:0 0 auto; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center;
+    border:0; background:transparent; color:var(--c-body); cursor:pointer;
+    border-radius:var(--r-control); font-size:18px; line-height:1;
+  }
+  .wl-offer-x:hover{ color:var(--c-ink); background:light-dark(rgba(11,30,51,.07), rgba(255,255,255,.08)); }
+  .wl-offer-x:focus-visible{ outline:2px solid var(--c-eu-700); outline-offset:1px; }
   /* Während der Absendung ist der Knopf nicht bedienbar — das muss man sehen
      und nicht nur ertasten. Der Zeiger bleibt neutral, damit nichts eine
      Wirkung verspricht, die es gerade nicht gibt. */
@@ -691,6 +711,15 @@
                    wieder ein leeres Formular steht. -->
               <sc-if value="{{ eLink }}" hint-placeholder-val="{{ false }}">
                 <div class="wl-err is-top" role="alert">{{ eLink }}</div>
+              </sc-if>
+              <sc-if value="{{ offerNote }}" hint-placeholder-val="{{ false }}">
+                <div class="wl-offer" id="wl-offer">
+                  <div class="wl-offer-txt">
+                    <span class="wl-offer-k">{{ offerLead }}</span>
+                    <span class="wl-offer-v">{{ offerNote }}</span>
+                  </div>
+                  <button type="button" class="wl-offer-x" onClick="{{ offerClear }}" aria-label="{{ offerRemove }}" title="{{ offerRemove }}">&times;</button>
+                </div>
               </sc-if>
 
               <div class="wl-row">
@@ -894,6 +923,29 @@ const FREEMAIL = [
    ein fremder Wert aus dem Speicher fällt still auf Deutsch zurück. */
 const LANGS = ['de','en','fr','it','es'];
 
+/* Auswahl aus dem Preisrechner. "Offerte anfragen" auf /preise fuehrt mit
+   ?team=7&betrieb=managed&tarif=standard hierher. Angenommen wird nur, was
+   der Rechner selbst erzeugen kann; die API prueft dieselben Werte noch
+   einmal. Die Texte folgen den Knoepfen der Preisseite. */
+const OFFER_PLANS = { managed:['flex','standard','plus'], self:['own','services'] };
+const OFFER_TEXT = {
+  de:{ lead:'Ihre Auswahl im Preisrechner', one:'Person', many:'Personen', locale:'de-CH', remove:'Auswahl entfernen',
+       host:{ managed:'Kisuno hostet', self:'Selbst hosten' },
+       plan:{ flex:'Tarif Flex', standard:'Tarif Standard', plus:'Tarif Plus', own:'Eigene Zugänge', services:'Modelle von Kisuno' } },
+  en:{ lead:'Your selection in the price calculator', one:'person', many:'people', locale:'en-GB', remove:'Remove selection',
+       host:{ managed:'Kisuno hosts', self:'Self-hosted' },
+       plan:{ flex:'Flex plan', standard:'Standard plan', plus:'Plus plan', own:'Own API keys', services:'Kisuno models' } },
+  fr:{ lead:'Votre sélection dans le calculateur de prix', one:'personne', many:'personnes', locale:'fr-CH', remove:'Retirer la sélection',
+       host:{ managed:'Chez Kisuno', self:'En interne' },
+       plan:{ flex:'Offre Flex', standard:'Offre Standard', plus:'Offre Plus', own:'Clés API propres', services:'Modèles de Kisuno' } },
+  it:{ lead:'La Sua selezione nel calcolatore dei prezzi', one:'persona', many:'persone', locale:'it-CH', remove:'Rimuovi la selezione',
+       host:{ managed:'Con Kisuno', self:'Server proprio' },
+       plan:{ flex:'Piano Flex', standard:'Piano Standard', plus:'Piano Plus', own:'Chiavi API proprie', services:'Modelli di Kisuno' } },
+  es:{ lead:'Su selección en la calculadora de precios', one:'persona', many:'personas', locale:'es-ES', remove:'Quitar la selección',
+       host:{ managed:'Con Kisuno', self:'Servidor propio' },
+       plan:{ flex:'Plan Flex', standard:'Plan Standard', plus:'Plan Plus', own:'Claves API propias', services:'Modelos de Kisuno' } }
+};
+
 class Component extends DCLogic {
   constructor(props){
     super(props);
@@ -907,7 +959,7 @@ class Component extends DCLogic {
     // im Quelltext liest ein Bot mit und geht ihr aus dem Weg.
     this.state = { lang: initLang, cur:'eur', email:'', company:'', interest:'', hp:'',
       users:'', usecase:'', view:'form', ask:'closed', busy:false, faqOpen:[],
-      challenge:'', eEmail:'', eForm:'', eLink:'' };
+      challenge:'', eEmail:'', eForm:'', eLink:'', offer:null };
     this._onLang = (e)=>this.setState({ lang:e.detail });
 
     /* Das Startguthaben ist EIN Betrag in zwei Waehrungen, kein Wechselkurs.
@@ -1674,6 +1726,43 @@ class Component extends DCLogic {
     }
 
     if (confirm) this._stripQuery('confirm');
+
+    // Von "Offerte anfragen" auf der Preisseite: Teamgroesse und Interesse
+    // vorbelegen und das Formular zeigen, auch wenn schon ein Eintrag im
+    // Speicher liegt. Die Adresse aus dem Speicher bleibt dabei stehen.
+    const offer = confirm ? null : this._offerQuery();
+    if (offer){
+      this.setState({ view:'form', ask:'closed', eLink:'', offer:offer,
+        users:this._teamRange(offer.people),
+        interest: offer.hosting === 'self' ? 'selfhost' : 'hosted' });
+      ['team','betrieb','tarif'].forEach(k => this._stripQuery(k));
+      // Auf schmalen Bildschirmen steht die Karte unter dem Einleitungstext.
+      setTimeout(() => {
+        const el = document.getElementById('wl-offer');
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ block:'center' });
+      }, 60);
+    }
+  }
+  _offerQuery(){
+    const p = this._query('team'), hosting = this._query('betrieb'), plan = this._query('tarif');
+    if (!/^[0-9]{1,5}$/.test(p) || +p < 1) return null;
+    if (!Object.prototype.hasOwnProperty.call(OFFER_PLANS, hosting)) return null;
+    if (OFFER_PLANS[hosting].indexOf(plan) < 0) return null;
+    return { people:+p, hosting:hosting, plan:plan };
+  }
+  _teamRange(n){
+    return n <= 1 ? '1' : n <= 10 ? '2–10' : n <= 50 ? '11–50' : n <= 200 ? '51–200' : '200+';
+  }
+  _offerText(){
+    const o = this.state.offer;
+    if (!o) return null;
+    const t = OFFER_TEXT[this.state.lang] || OFFER_TEXT.de;
+    let num = String(o.people);
+    try { num = new Intl.NumberFormat(t.locale).format(o.people); } catch(e){}
+    return { lead:t.lead, remove:t.remove,
+      note: num + ' ' + (o.people === 1 ? t.one : t.many) + ' · ' + t.host[o.hosting] + ' · ' + t.plan[o.plan] };
   }
   /* Das kurzlebige Token des Servers. Es ist kein Sicherheitsmerkmal, das der
      Browser hüten müsste, sondern der Beleg dafür, dass diese Anmeldung aus
@@ -1785,7 +1874,8 @@ class Component extends DCLogic {
       teamSize: this.state.users || '',
       lang: LANGS.indexOf(this.state.lang) >= 0 ? this.state.lang : 'de',
       hp: this.state.hp || '',
-      challenge: this.state.challenge || ''
+      challenge: this.state.challenge || '',
+      offer: this.state.offer || undefined
     };
     fetch('/api/waitlist', {
       method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body)
@@ -1833,7 +1923,7 @@ class Component extends DCLogic {
     // erspart dem zweiten Anlauf die Meldung „zu lange geöffnet".
     this._loadChallenge();
     this.setState({ view:'form', ask:'closed', busy:false, email:'', company:'', interest:'',
-      users:'', usecase:'', eEmail:'', eForm:'', eLink:'' });
+      users:'', usecase:'', eEmail:'', eForm:'', eLink:'', offer:null });
   }
   renderVals(){
     const c = this._copy();
@@ -1886,9 +1976,14 @@ class Component extends DCLogic {
       })
     }));
 
+    const offerTxt = this._offerText();
     return {
       t: c,
       interestChips,
+      offerNote: offerTxt ? offerTxt.note : '',
+      offerLead: offerTxt ? offerTxt.lead : '',
+      offerRemove: offerTxt ? offerTxt.remove : '',
+      offerClear: () => this.setState({ offer:null }),
       faqGroups,
       faqAllLabel: alleAuf ? c.faq.closeAll : c.faq.openAll,
       faqAllPressed: alleAuf ? 'true' : 'false',
