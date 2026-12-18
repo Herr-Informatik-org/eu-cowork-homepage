@@ -1,7 +1,7 @@
 // The marketing site is committed as static files. Check the actual HTML that
 // Vercel will serve, including localized index files and the German rewrites.
-// Only the explicit --sync-tags command writes anything.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Only --sync-tags edits the source pages. --build prepares the public files.
+import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 
 const read = file => readFileSync(file, 'utf8');
@@ -10,6 +10,7 @@ const routes = new Map(cfg.rewrites.map(({source,destination}) => [source, desti
 const paths = new Set([...read('sitemap.xml').matchAll(/<loc>https:\/\/kisuno\.ai(\/[^<]*)<\/loc>/g)].map(m => m[1]));
 const sync = process.argv.includes('--sync-tags');
 const saved = [];
+const files = new Set(routes.values());
 const measurement = 'AW-18394206044';
 const google = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
 const insights = '/_vercel/insights/script.js';
@@ -38,6 +39,7 @@ for (const route of paths) {
   // The separate reference manual has its own build and sitemap.
   if (route === '/docs' || route.startsWith('/docs/')) continue;
   const file = routes.get(route) || route.slice(1) + '/index.html';
+  files.add(file);
   const original = read(file);
   const local = route.replace(/^\/(en|fr|it|es)(?=\/|$)/, '') || '/';
   const legacy = /^\/(warteliste|impressum|datenschutz|agb|avv|subprozessoren|sicherheit|governance|vision)$/.test(local);
@@ -64,3 +66,26 @@ for (const route of paths) {
 }
 for (const [file,html] of saved) writeFileSync(file,html);
 console.log('Kisuno release verified across five languages. Google Ads and Vercel Web Analytics on ' + count + ' pages. Updated ' + saved.length + '.');
+
+// Only public resources go into Vercel's static output. The API functions are
+// deployed separately from api/ by Vercel.
+if (process.argv.includes('--build')) {
+  for (const dir of ['assets','docs','fonts','og','vendor']) files.add(dir);
+  for (const prefix of prefixes) {
+    const base = prefix ? prefix.slice(1) + '/' : '';
+    files.add(base + 'llms.txt');
+    files.add(base + 'llms-full.txt');
+    if (prefix) files.add(base + 'wartung/index.html');
+  }
+  for (const file of ['404.html','.well-known/security.txt','robots.txt','sitemap.xml','support.js']) files.add(file);
+  for (const file of readdirSync('.')) {
+    if (/^(?:[a-f0-9]{32}\.txt|[\w.-]+\.(ico|svg|png|jpg|webp))$/.test(file)) files.add(file);
+  }
+  for (const file of files) {
+    assert(!file.startsWith('/') && !file.split('/').includes('..'));
+    cpSync(file, 'public/' + file, {
+      recursive: true,
+      filter: source => source !== 'og/src' && !source.endsWith('/.DS_Store')
+    });
+  }
+}
