@@ -74,7 +74,11 @@ export default defineConfig({
       head: [
         {
           tag: 'meta',
-          attrs: { property: 'og:image', content: 'https://kisuno.ai/og/kisuno-og.png?v=2' },
+          // Vorschaukarte der Website (scripts/build-og.mjs). Starlight setzt hier
+          // eine fuer alle Sprachen; nach einem Neubau von docs/ verteilt
+          // "node scripts/build-og.mjs --seiten" die Karte je Sprache samt Massen,
+          // Alternativtext und Twitter-Bild.
+          attrs: { property: 'og:image', content: 'https://kisuno.ai/og/kisuno-vorschau-de.jpg' },
         },
         {
           tag: 'meta',
