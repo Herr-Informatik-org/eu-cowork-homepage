@@ -1,0 +1,33 @@
+/* The photograph stays on its own fixed plane while the interface moves. */
+.portable{--mid-column:2;--pic-column:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);gap:0 clamp(32px,5.78vw,84px)}
+.portable.voice-app{--mid-column:1;--pic-column:2;grid-template-columns:1fr 1.04fr}
+.portable .voice-top{grid-column:var(--mid-column);grid-row:1;align-self:center;min-width:0}
+.portable .voice-top :is(h2,h1){font-size:clamp(40px,3.79vw,60px);line-height:1.05;margin:0 0 clamp(15px,1.4vw,21px);text-wrap:balance}
+.portable .voice-top p{font-size:clamp(16px,1.31vw,19px);line-height:1.49;letter-spacing:-.012em;max-width:32em;text-wrap:pretty}
+.portable .speaker-shot{grid-column:var(--pic-column);grid-row:1;align-self:center;position:relative}
+.portable .train-bg{transform:none!important;overflow:hidden;pointer-events:none}
+.portable .train-bg img{object-fit:cover}
+.voice-top .app-name{white-space:nowrap}
+.portable .voice-controls{position:absolute;inset:auto auto 15px 15px;margin:0;gap:5px;z-index:2}
+.portable .voice-controls button{width:40px;height:40px;background:rgb(16 25 38 / 68%);color:#fff;backdrop-filter:blur(12px);transition:background-color .16s}
+.portable .voice-controls button:is(:hover,:focus-visible){background:rgb(16 25 38 / 94%)}
+.portable:not([data-voicing=true]) .mobile-input .halo>span{animation-play-state:paused!important}
+.store-downloads{display:grid;grid-template-columns:minmax(0,120fr) minmax(0,135fr);gap:clamp(9px,1vw,14px);width:min(100%,333px);position:relative;margin-top:clamp(21px,2vw,30px);z-index:3}
+.store-downloads button{border:0;background:none;cursor:help;display:block;padding:0;border-radius:9px;min-width:0}
+.store-downloads img{display:block;width:100%;height:auto;filter:grayscale(1);opacity:.58;user-select:none;pointer-events:none}
+[data-theme=dark] .store-downloads img{filter:grayscale(1) invert(1);opacity:.67}
+.store-downloads [role=tooltip]{position:absolute;top:100%;padding:12px 17px;text-align:center;inset-inline:0;transform:translateY(10px);font-size:15px;line-height:1.38;background:var(--ink);color:var(--paper);box-shadow:0 5px 22px #091e3821;border-radius:14px;text-wrap:balance;letter-spacing:-.012em}
+.store-downloads [role=tooltip]::before{content:'';position:absolute;inset:-11px 0 100%}
+.store-downloads strong{white-space:nowrap;font-weight:625}
+@media(max-width:1120px){
+ .portable{gap:0 4vw;grid-template-columns:1.03fr 1fr}
+ .portable .voice-top :is(h2,h1){font-size:clamp(35px,3.82vw,44px)}
+}
+@media(max-width:880px){
+ .portable,.portable.voice-app{display:flex;flex-direction:column;width:calc(100% - 2*var(--inset));max-width:546px;gap:24px;align-items:stretch}
+ .portable .voice-top{align-self:stretch;margin:0}
+ .portable .voice-top :is(h2,h1){font-size:clamp(32px,8.49vw,50px);margin-bottom:13px;max-width:12em}
+ .portable .voice-controls{inset:auto auto 10px 10px;gap:4px}
+ .portable .voice-controls button{width:36px;height:36px}
+ .store-downloads{width:min(100%,301px)}
+}

@@ -1,777 +1,166 @@
-<!DOCTYPE html>
-<html lang="fr" data-euc-lang="fr">
+<!doctype html>
+<html lang="fr-FR" data-page="demo" data-section="" data-base="../">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ERZEUGTE DATEI. Quelle: scripts/demo/seite.mjs (Aufbau), scripts/demo/seite-texte.json
-     (Texte), scripts/demo/i18n/*.json und scripts/demo/engine.js (Aufgabenliste).
-     Neu bauen: node scripts/demo/seite.mjs, danach npm run build:all. -->
-
-<title data-i18n="meta.title">Démo : essayer Kisuno sans inscription | Kisuno</title>
-<meta name="description" content="Démo cliquable de Kisuno : quinze tâches avec Excel, Word, chat de projet, Tâches, droits et validations. Sans inscription, réponses simulées.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="referrer" content="no-referrer">
+<title>Démo commentée par écrit – du rendez-vous aux tâches · Kisuno</title>
+<meta name="description" content="Une dictée donne lieu à deux tâches et à une proposition de rendez-vous en équipe. Chaque chapitre contient une brève explication.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Démo commentée par écrit – du rendez-vous aux tâches · Kisuno">
+<meta property="og:description" content="Une dictée donne lieu à deux tâches et à une proposition de rendez-vous en équipe. Chaque chapitre contient une brève explication.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script src="../assets/lang/fr/k-language.js"></script>
+<script src="../assets/lang/fr/k-theme.js"></script>
+<script src="../assets/lang/fr/k-film.js" defer></script><script src="../assets/lang/fr/a-visit.js" defer></script><script src="../assets/lang/fr/scenes.js" defer></script>
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/hero.css"><link rel="stylesheet" href="../assets/sections.css"><link rel="stylesheet" href="../assets/figures.css"><link rel="stylesheet" href="../assets/screens.css"><link rel="stylesheet" href="../assets/polish.css">
+<link rel="stylesheet" href="../assets/demo.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/alpin-watch.css"><link rel="stylesheet" href="../assets/k-theme.css"><link rel="stylesheet" href="../assets/k-language.css">
 <link rel="canonical" href="https://kisuno.ai/fr/demo">
-<!-- i18n:hreflang:start -->
 <link rel="alternate" hreflang="de" href="https://kisuno.ai/demo">
 <link rel="alternate" hreflang="en" href="https://kisuno.ai/en/demo">
 <link rel="alternate" hreflang="fr" href="https://kisuno.ai/fr/demo">
 <link rel="alternate" hreflang="it" href="https://kisuno.ai/it/demo">
 <link rel="alternate" hreflang="es" href="https://kisuno.ai/es/demo">
 <link rel="alternate" hreflang="x-default" href="https://kisuno.ai/demo">
-<!-- i18n:hreflang:end -->
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Kisuno">
-<meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://kisuno.ai/fr/demo">
-<meta property="og:title" content="Démo : essayer Kisuno sans inscription | Kisuno">
-<meta property="og:description" content="Quinze tâches de la journée de travail à cliquer : conversation, Excel et Word dans l’espace de travail, Tâches avec diagramme de Gantt, Mémoire, droits et validations.">
-<meta property="og:image" content="https://kisuno.ai/og/kisuno-share-fr.png?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kisuno : la plateforme IA pour votre entreprise. Reste en Europe. Exploitée en Suisse, reliée à vos données. GPT, Claude, GLM, Kimi et DeepSeek via un seul accès.">
+<meta property="og:site_name" content="Kisuno">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Démo : essayer Kisuno sans inscription | Kisuno">
-<meta name="twitter:description" content="Démo cliquable avec quinze tâches de la journée de travail. Sans inscription, les réponses sont simulées.">
-<meta name="twitter:image" content="https://kisuno.ai/og/kisuno-share-fr.png?v=2">
-
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/i18n.js"></script>
-<link rel="stylesheet" href="/assets/content.css">
-<link rel="stylesheet" href="/assets/kisuno-demo.css">
-<style>
-/* Kopf der Seite: Titel links, Einleitung rechts, damit das Fenster schon im
-   ersten Bild steht. Schmal stehen beide untereinander. */
-.dm-hero{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px 56px; align-items:end; padding-top:clamp(20px,3vw,36px); padding-bottom:clamp(20px,2.6vw,34px); }
-.dm-hero h1{ margin:0; text-wrap:balance; }
-.dm-hero .euc-eyebrow{ margin-bottom:12px; }
-.dm-hero .euc-lead{ margin:0; max-width:58ch; font-size:clamp(16px,1.25vw,18px); }
-@media (max-width:900px){ .dm-hero{ grid-template-columns:1fr; } }
-/* Sprungmarken zu den vier Bereichen, unter Titel und Einleitung. */
-.dm-areas{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px; margin-top:clamp(10px,1.6vw,18px); }
-.dm-areas a{ display:inline-flex; align-items:center; gap:9px; height:38px; padding:0 16px 0 13px; border-radius:999px; font-size:14px; font-weight:500; text-decoration:none; color:var(--c-ink); background:var(--c-surface); box-shadow:inset 0 0 0 1px var(--c-line); transition:box-shadow 160ms, transform 200ms; }
-.dm-areas a:hover{ box-shadow:inset 0 0 0 1px var(--c-muted); }
-.dm-areas a:active{ transform:scale(.98); }
-.dm-areas b{ font-family:var(--f-mono, ui-monospace, monospace); font-size:11px; font-weight:500; color:var(--c-muted); }
-/* Je Bereich ein Fenster in voller Breite, darueber Titel und kurze Erklaerung. */
-.dm-area{ position:relative; scroll-margin-top:80px; padding-top:clamp(36px,5vw,72px); }
-.dm-area-hd{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:10px 56px; align-items:end; margin-bottom:clamp(18px,2.4vw,28px); }
-.dm-area-hd h2{ margin:0; text-wrap:balance; }
-.dm-area-hd .euc-eyebrow{ margin-bottom:10px; }
-.dm-area-hd > p{ margin:0; max-width:62ch; color:var(--c-body); text-wrap:pretty; }
-@media (max-width:900px){ .dm-area-hd{ grid-template-columns:1fr; } }
-.dm-stage{ position:relative; }
-.dm-stage > [data-kisuno-demo]{ position:relative; z-index:1; min-height:640px; }
-.dm-halo{ position:absolute; inset:-6% -4% auto -4%; height:70%; z-index:0; pointer-events:none; opacity:.5; filter:blur(60px);
-  background:radial-gradient(40% 55% at 22% 40%, light-dark(#9BD1E1,#2E6C86), transparent 70%), radial-gradient(38% 50% at 80% 30%, light-dark(#8199DA,#3F7CC9), transparent 72%); }
-.dm-how{ margin-top:clamp(56px,8vw,104px); margin-bottom:clamp(48px,7vw,88px); }
-.dm-how > h2, .dm-list > h2{ margin:0 0 20px; }
-.dm-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.dm-card{ padding:22px 22px 24px; border-radius:16px; background:var(--c-surface); box-shadow:inset 0 0 0 1px var(--c-line); }
-.dm-card h3{ margin:0 0 8px; font-size:17px; }
-.dm-card p{ margin:0; color:var(--c-body); font-size:15px; line-height:1.6; }
-.dm-list{ margin-bottom:clamp(56px,8vw,104px); }
-.dm-list > p{ margin:-8px 0 28px; color:var(--c-body); }
-.dm-list h3{ margin:28px 0 8px; font-family:var(--f-mono, ui-monospace, monospace); font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--c-muted); }
-.dm-rows{ list-style:none; margin:0; padding:0; border-top:1px solid var(--c-line); }
-.dm-rows li{ border-bottom:1px solid var(--c-line); }
-.dm-row{ display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr) auto; align-items:baseline; gap:6px 24px; padding:14px 8px; text-decoration:none; color:inherit; border-radius:8px; transition:background 160ms; }
-.dm-row:hover{ background:light-dark(rgb(11 30 51 / .04), rgb(165 216 230 / .06)); }
-.dm-row b{ font-weight:600; color:var(--c-ink); }
-.dm-row span{ color:var(--c-body); font-size:15px; line-height:1.55; }
-.dm-tag{ font-style:normal; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; background:light-dark(#e4f0f6,#15344a); color:light-dark(#2e6c86,#8fcbe0); }
-.dm-tag.w{ background:light-dark(#fbf1d9,#3a2f10); color:light-dark(#7a5300,#f0cf6e); }
-@media (max-width:820px){ .dm-cards{ grid-template-columns:1fr; } .dm-row{ grid-template-columns:minmax(0,1fr) auto; } .dm-row span{ grid-column:1 / -1; grid-row:2; } }
-</style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18394206044"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18394206044');
-</script>
-<script defer src="/assets/kisuno-demo.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+<meta property="og:image" content="https://kisuno.ai/assets/journal/standort.webp">
 </head>
-<body>
-
-<a class="euc-skip" href="#inhalt" data-i18n="chrome.skip">Aller au contenu</a>
-
-<!-- ==================== HEADER ==================== -->
-<header class="euc-header">
-  <a class="euc-brand" href="/fr">
-    <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
-    <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
-  </a>
-
-  <nav class="euc-nav" aria-label="Hauptnavigation">
-    <a href="/fr/funktionen" data-i18n="chrome.nav.features">Fonctionnalités</a>
-    <a href="/fr/preise" data-i18n="chrome.nav.pricing">Tarifs</a>
-    <a href="/docs/fr" data-i18n="chrome.nav.docs">Docs</a>
-    <a href="/fr/blog" data-i18n="chrome.nav.blog">Blog</a>
-  </nav>
-
-  <button class="euc-theme" type="button" data-euc-theme aria-pressed="false"><svg class="euc-theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7Z"></path></svg><svg class="euc-theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><span class="euc-vh" data-i18n="chrome.theme">Mode sombre</span></button>
-
-  <div class="euc-header-cta">
-    <select class="euc-lang" data-euc-lang aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
-    <a class="euc-btn-secondary" href="/fr/self-hosting" data-i18n="chrome.cta.selfhost">Héberger vous-même</a>
-    <a class="euc-btn-primary" href="/fr/warteliste" data-i18n="chrome.cta.waitlist">Commencer maintenant</a>
-  </div>
-
-  <details class="euc-mob">
-    <summary aria-label="Menü"><span></span><span></span><span></span></summary>
-    <div class="euc-mob-panel">
-      <a href="/fr/funktionen" data-i18n="chrome.nav.features">Fonctionnalités</a>
-      <a href="/fr/preise" data-i18n="chrome.nav.pricing">Tarifs</a>
-      <a href="/docs/fr" data-i18n="chrome.nav.docs">Docs</a>
-      <a href="/fr/blog" data-i18n="chrome.nav.blog">Blog</a>
-      <a class="euc-btn-primary" href="/fr/warteliste" data-i18n="chrome.cta.waitlist">Commencer maintenant</a>
-      <a class="euc-btn-secondary" href="/fr/self-hosting" data-i18n="chrome.cta.selfhost">Héberger vous-même</a>
-      <select class="euc-lang" data-euc-lang aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
-    </div>
-  </details>
+<body id="anfang" class="new-round site-detail watch-page">
+<a class="skip" href="#inhalt">Aller au contenu</a>
+<header class="topbar">
+  <div class="nav-frost"></div><div class="top-row"><a class="brand" href="/fr" aria-label="Accueil de Kisuno"><img src="../assets/icon.svg" alt="" width="34" height="34">Kisuno</a>
+  <nav aria-label="Navigation principale" id="nav"><a href="/fr" class="nav-extra nav-home">Accueil</a><details class="menu" name="menu" data-tab="0" data-active><summary>Produit<svg aria-hidden="true" width="14" height="14" class="ico ico-chevron-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+ <div class="flyout"><div class="menu-grid"><div class="menu-entries"><a href="/fr/funktionen" class="menu-row" data-preview="0"><svg aria-hidden="true" width="20" height="20" class="ico ico-layers " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg><span>Fonctionnalités<small>Onze exemples à essayer</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/funktionen?beispiel=excel#demo" class="menu-row" data-preview="1"><svg aria-hidden="true" width="20" height="20" class="ico ico-file-text " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Word, Excel et PDF<small>Modifier les fichiers dans le chat</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr#mobile" class="menu-row" data-preview="2"><svg aria-hidden="true" width="20" height="20" class="ico ico-smartphone " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg><span>Kisuno Mobile<small>Discussions, fichiers et dictée dans l’app</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="#tour" data-open="tour" class="menu-row" data-preview="3"><svg aria-hidden="true" width="20" height="20" class="ico ico-waypoints " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10.586 5.414-5.172 5.172" /><path d="m18.586 13.414-5.172 5.172" /><path d="M6 12h12" /><circle cx="12" cy="20" r="2" /><circle cx="12" cy="4" r="2" /><circle cx="20" cy="12" r="2" /><circle cx="4" cy="12" r="2" /></svg><span>Visite guidée<small>Découvrir le chat partagé</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><button type="button" data-open="film" class="menu-row" data-preview="4"><svg aria-hidden="true" width="20" height="20" class="ico ico-play " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><span>Vidéo du produit<small>Un projet dans le chat d’équipe · 40 s</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button></div>
+ <div class="preview-box" aria-hidden="true"><div class="menu-shot on"><picture class="paired-art"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-aufgaben-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-aufgaben.webp" alt="" loading="lazy" draggable="false"></picture><span>Fonctionnalités <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><picture class="paired-art"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-excel-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-excel.webp" alt="" loading="lazy" draggable="false"></picture><span>Word, Excel et PDF <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><img src="../assets/pics/zug.webp" class="" alt="" loading="lazy" draggable="false"><span>Kisuno Mobile <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><picture class="paired-art menu-local"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-termin-compact-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-termin-compact.webp" alt="" loading="lazy" draggable="false"></picture><span>Visite guidée <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot"><picture class="paired-art"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/Plan-hoch-dunkel.webp"><img class="nav-film" src="../assets/film/fr/Plan-hoch.webp" alt="" loading="lazy" draggable="false"></picture><span>Vidéo du produit <svg aria-hidden="true" width="14" height="14" class="ico ico-play " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span></div></div></div></div></details><details class="menu" name="menu" data-tab="1"><summary>Solutions<svg aria-hidden="true" width="14" height="14" class="ico ico-chevron-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+ <div class="flyout"><div class="menu-grid"><div class="menu-entries"><a href="/fr/gemeinde" class="menu-row" data-preview="0"><svg aria-hidden="true" width="20" height="20" class="ico ico-building-2 " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><span>Commune<small>Retrouver une décision dans un procès-verbal</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/spital" class="menu-row" data-preview="1"><svg aria-hidden="true" width="20" height="20" class="ico ico-hospital " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M14 9h-4" /><path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" /><path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16" /></svg><span>Administration hospitalière<small>Accueillir de nouveaux collègues</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/recycling" class="menu-row" data-preview="2"><svg aria-hidden="true" width="20" height="20" class="ico ico-recycle " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5" /><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12" /><path d="m14 16-3 3 3 3" /><path d="M8.293 13.596 7.196 9.5 3.1 10.598" /><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843" /><path d="m13.378 9.633 4.096 1.098 1.097-4.096" /></svg><span>Recyclage<small>Comparer les pesées mensuelles</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/app" class="menu-row" data-preview="3"><svg aria-hidden="true" width="20" height="20" class="ico ico-briefcase-business " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01" /><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M22 13a18.15 18.15 0 0 1-20 0" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg><span>Équipe de terrain<small>De l’entretien au rendez-vous</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a></div>
+ <div class="preview-box" aria-hidden="true"><div class="menu-shot on"><img src="../assets/pics/gemeinde.webp" srcset="../assets/pics/klein/gemeinde.webp 680w, ../assets/pics/gemeinde.webp 1536w" sizes="220px" width="1536" height="1024" class="" alt="" loading="lazy" draggable="false"><span>Commune <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><img src="../assets/pics/spital.webp" srcset="../assets/pics/klein/spital.webp 680w, ../assets/pics/spital.webp 1536w" sizes="220px" width="1536" height="1024" class="" alt="" loading="lazy" draggable="false"><span>Administration hospitalière <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><img src="../assets/pics/recycling.webp" srcset="../assets/pics/klein/recycling.webp 680w, ../assets/pics/recycling.webp 1250w" sizes="220px" width="1250" height="1666" class="" alt="" loading="lazy" draggable="false"><span>Recyclage <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><img src="../assets/pics/zug.webp" class="" alt="" loading="lazy" draggable="false"><span>Équipe de terrain <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div></div></div></div></details><details class="menu" name="menu" data-tab="2"><summary>Informatique<svg aria-hidden="true" width="14" height="14" class="ico ico-chevron-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+ <div class="flyout"><div class="menu-grid"><div class="menu-entries"><a href="/fr/betrieb" class="menu-row" data-preview="0"><svg aria-hidden="true" width="20" height="20" class="ico ico-server " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg><span>Hébergement et modèles<small>Où fonctionnent Kisuno et le modèle d’IA</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/wissen" class="menu-row" data-preview="1"><svg aria-hidden="true" width="20" height="20" class="ico ico-book-open-text " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></svg><span>Connaissances et accès<small>Entra ID, SharePoint et fichiers locaux</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/konnektoren" class="menu-row" data-preview="2"><svg aria-hidden="true" width="20" height="20" class="ico ico-cable " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" /><path d="M17 21v-2" /><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" /><path d="M21 21v-2" /><path d="M3 5V3" /><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" /><path d="M7 5V3" /></svg><span>Connecteurs<small>Microsoft 365, IMAP et autres services</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a><a href="/fr/handbuch" class="menu-row" data-preview="3"><svg aria-hidden="true" width="20" height="20" class="ico ico-book-open " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span>Documentation<small>De l’installation à la première routine</small></span><svg aria-hidden="true" width="15" height="15" class="ico ico-chevron-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></a></div>
+ <div class="preview-box" aria-hidden="true"><div class="menu-shot on"><picture class="paired-art menu-local"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-modell-compact-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-modell-compact.webp" alt="" loading="lazy" draggable="false"></picture><span>Hébergement et modèles <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><picture class="paired-art menu-local"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-projekte-compact-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-projekte-compact.webp" alt="" loading="lazy" draggable="false"></picture><span>Connaissances et accès <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><picture class="paired-art menu-local"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-team-compact-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-team-compact.webp" alt="" loading="lazy" draggable="false"></picture><span>Connecteurs <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div><div class="menu-shot "><picture class="paired-art menu-local"><source data-night media="(prefers-color-scheme: dark)" srcset="../assets/film/fr/menu-start-compact-dunkel.webp"><img class="nav-sample" src="../assets/film/fr/menu-start-compact.webp" alt="" loading="lazy" draggable="false"></picture><span>Documentation <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span></div></div></div></div></details><a class="direct-link" href="/fr/preise">Tarifs</a><a class="direct-link" href="/fr/blog">Blog</a><a href="/fr/handbuch" class="nav-extra">Documentation</a><button class="nav-extra small-access" data-open="kontakt">Demander l’accès</button><button class="nav-extra" data-open="github"><svg aria-hidden="true" width="18" height="18" class="ico ico-github " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.087-.744.084-.73.084-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.836 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.47-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.175 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 3-.405c1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.872.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.62-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor" stroke="none"/></svg>GitHub et licence</button></nav>
+  <div class="nav-end"><details class="locale-picker"><summary aria-label="FR · Langue · Français" title="Langue"><svg aria-hidden="true" width="16" height="16" class="ico ico-globe " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><span>FR</span></summary><div class="lang-list"><a lang="de" hreflang="de" data-language="de" href="/demo">Deutsch</a><a lang="en" hreflang="en" data-language="en" href="/en/demo">English</a><a lang="fr" hreflang="fr" data-language="fr" href="/fr/demo" aria-current="true">Français<svg aria-hidden="true" width="17" height="17" class="ico ico-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></a><a lang="it" hreflang="it" data-language="it" href="/it/demo">Italiano</a><a lang="es" hreflang="es" data-language="es" href="/es/demo">Español</a><a data-language="auto" href="/demo?lang=auto">Langue du navigateur<svg aria-hidden="true" width="16" height="16" class="ico ico-monitor " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg></a></div></details><button class="appearance" data-colour-toggle type="button" aria-label="Changer de thème"><svg aria-hidden="true" width="19" height="19" class="ico ico-sun " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg aria-hidden="true" width="18" height="18" class="ico ico-moon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button><button class="git-link" data-open="github" aria-label="GitHub et licence"><svg aria-hidden="true" width="20" height="20" class="ico ico-github " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.087-.744.084-.73.084-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.836 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.47-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.175 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 3-.405c1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.872.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.62-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor" stroke="none"/></svg><span>GitHub</span></button><button type="button" class="btn solid" data-open="kontakt" aria-label="Demander l’accès"><span>Demander l’accès</span><span class="ask-short">Accès</span><svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></button><button class="hamb" aria-controls="nav" aria-label="Ouvrir le menu" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" class="ico ico-menu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" width="23" height="23" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div></div>
 </header>
-
-<main class="euc-main" id="inhalt">
-
-  <!-- ==================== BREADCRUMB ==================== -->
-  <div class="euc-wrap-wide">
-    <nav class="euc-breadcrumb" aria-label="Brotkrumen">
-      <ol>
-        <li><a href="/fr" data-i18n="chrome.crumb.home">Accueil</a></li>
-        <li><span aria-current="page" data-i18n="crumb.current">Démo</span></li>
-      </ol>
-    </nav>
+<main id="inhalt" class="wrap">
+ <nav class="watch-stories" aria-label="Choisir la vidéo"><a href="/fr/projektfilm"><svg aria-hidden="true" width="16" height="16" class="ico ico-users " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Équipe projet</a>
+ <a href="/fr/demo" aria-current="page"><svg aria-hidden="true" width="16" height="16" class="ico ico-mic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg> <span>Dictée<span class="full-tab"> et rendez-vous</span></span></a>
+ <a href="/fr/bericht" ><svg aria-hidden="true" width="16" height="16" class="ico ico-sheet " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></svg> <span><span class="full-tab">Chiffres et </span>rapport</span></a>
+ </nav>
+ <section class="watch-intro">
+ <div><span class="eyebrow"><svg aria-hidden="true" width="16" height="16" class="ico ico-clapperboard " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956" /><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m6.18 5.276 3.1 3.899" /></svg>Kisuno · Vidéo · 32 secondes sans son</span><h1>Un rendez-vous pour toute l’équipe.</h1>
+ <p>Une dictée donne lieu à deux tâches et à une proposition de rendez-vous en équipe. Chaque chapitre contient une brève explication.</p></div>
+ <div class="edit-cut" role="group" aria-label="Format vidéo">
+ <button type="button" data-take="film" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" class="ico ico-monitor " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg>Ordinateur</button><button type="button" data-take="mobil" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" class="ico ico-smartphone " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Téléphone</button>
+ </div>
+ </section>
+ <section class="cinema" aria-label="Présentation vidéo de Kisuno">
+ <div class="watch-stage">
+  <div class="watch-matte">
+   <video data-story-film controls playsinline preload="none" aria-label="Un rendez-vous pour l’équipe. Vidéo sans son avec texte à l’écran" aria-describedby="explanation" poster="../assets/home/fr/titel.webp" src="../assets/home/fr/Kisuno.mp4"></video>
+   <button class="start-cut" type="button" aria-label="Lire la vidéo"><svg aria-hidden="true" width="23" height="23" class="ico ico-play fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></button>
   </div>
-
-  <!-- ==================== HERO ==================== -->
-  <section class="euc-wrap-wide euc-hero dm-hero">
-    <div>
-      <p class="euc-eyebrow" data-i18n="hero.eyebrow">Démo</p>
-
-      <h1 data-i18n="hero.h1">Essayer Kisuno, sans inscription</h1>
-    </div>
-
-    <p class="euc-lead" data-i18n="hero.lead">Quinze tâches de la journée de travail, en quatre domaines, chacun avec sa propre fenêtre. Vous voyez l’application : conversation, espace de travail pour Excel et Word, Tâches avec diagramme de Gantt et Mémoire en galaxie. Les réponses sont simulées.</p>
-
-    <nav class="dm-areas" aria-labelledby="dm-bereiche">
-      <h2 id="dm-bereiche" class="euc-vh" data-i18n="areas.label">Domaines de la démo</h2>
-      <a href="#dokumente"><b>01</b><span data-i18n="list.area1">Documents et fichiers</span></a>
-      <a href="#zusammenarbeit"><b>02</b><span data-i18n="list.area2">Collaboration et planification</span></a>
-      <a href="#wissen"><b>03</b><span data-i18n="list.area3">Savoir et modèles</span></a>
-      <a href="#kontrolle"><b>04</b><span data-i18n="list.area4">Contrôle et protection</span></a>
-    </nav>
-    <noscript><p data-i18n="stage.noscript">La démo a besoin de JavaScript. La liste ci-dessous montre ce qu’elle contient.</p></noscript>
-  </section>
-
-  <!-- ==================== BEREICH 1: DOKUMENTE ==================== -->
-  <section class="euc-wrap-wide dm-area" id="dokumente" aria-labelledby="dokumente-h">
-    <div class="dm-area-hd">
-      <div>
-        <p class="euc-eyebrow">01 / 04</p>
-        <h2 id="dokumente-h" data-i18n="list.area1">Documents et fichiers</h2>
-      </div>
-      <p data-i18n="area1.p">Kisuno lit les PDF, Excel et Word, crée de nouveaux fichiers et modifie les fichiers existants exactement à l’endroit indiqué. Les réponses citent leurs sources.</p>
-    </div>
-    <div class="dm-stage">
-      <div class="dm-halo" aria-hidden="true"></div>
-      <div data-kisuno-demo data-kd-set="doc,xls,word,chart,mail"></div>
-    </div>
-  </section>
-
-  <!-- ==================== BEREICH 2: ZUSAMMENARBEIT ==================== -->
-  <section class="euc-wrap-wide dm-area" id="zusammenarbeit" aria-labelledby="zusammenarbeit-h">
-    <div class="dm-area-hd">
-      <div>
-        <p class="euc-eyebrow">02 / 04</p>
-        <h2 id="zusammenarbeit-h" data-i18n="list.area2">Collaboration et planification</h2>
-      </div>
-      <p data-i18n="area2.p">Dans un projet, les collègues travaillent avec Kisuno dans le même chat. Les tâches arrivent dans Tâches, les travaux récurrents tournent en routine, et Kisuno retient les consignes à votre demande.</p>
-    </div>
-    <div class="dm-stage">
-      <div class="dm-halo" aria-hidden="true"></div>
-      <div data-kisuno-demo data-kd-set="team,plan,routine,mem"></div>
-    </div>
-  </section>
-
-  <!-- ==================== BEREICH 3: WISSEN ==================== -->
-  <section class="euc-wrap-wide dm-area" id="wissen" aria-labelledby="wissen-h">
-    <div class="dm-area-hd">
-      <div>
-        <p class="euc-eyebrow">03 / 04</p>
-        <h2 id="wissen-h" data-i18n="list.area3">Savoir et modèles</h2>
-      </div>
-      <p data-i18n="area3.p">Pour les questions d’actualité, Kisuno cherche sur le web et numérote les sources. S’il manque une information, il la demande. Vous choisissez le modèle à chaque question, avec l’indication de l’endroit où il calcule.</p>
-    </div>
-    <div class="dm-stage">
-      <div class="dm-halo" aria-hidden="true"></div>
-      <div data-kisuno-demo data-kd-set="web,ask,models"></div>
-    </div>
-  </section>
-
-  <!-- ==================== BEREICH 4: KONTROLLE ==================== -->
-  <section class="euc-wrap-wide dm-area" id="kontrolle" aria-labelledby="kontrolle-h">
-    <div class="dm-area-hd">
-      <div>
-        <p class="euc-eyebrow">04 / 04</p>
-        <h2 id="kontrolle-h" data-i18n="list.area4">Contrôle et protection</h2>
-      </div>
-      <p data-i18n="area4.p">Les rôles déterminent ce que Kisuno peut lire, et les tentatives bloquées figurent dans le journal d’audit. Avant une modification, vous voyez l’avant et l’après, et les identifiants comme un IBAN n’atteignent le modèle que sous forme d’espaces réservés.</p>
-    </div>
-    <div class="dm-stage">
-      <div class="dm-halo" aria-hidden="true"></div>
-      <div data-kisuno-demo data-kd-set="rights,approve,mask"></div>
-    </div>
-  </section>
-
-  <!-- ==================== SO LESEN SIE DIE DEMO ==================== -->
-  <section class="euc-wrap-wide dm-how" aria-labelledby="dm-how">
-    <h2 id="dm-how" data-i18n="how.h2">Comment lire la démo</h2>
-    <div class="dm-cards">
-      <article class="dm-card">
-        <h3 data-i18n="how.c1.h3">Cliquer plutôt que regarder</h3>
-        <p data-i18n="how.c1.p">Chaque tâche se déroule d’elle-même. Lors d’une validation ou d’une question en retour, c’est vous qui décidez : cliquez une fois sur « Refuser » et voyez ce qui se passe alors.</p>
-      </article>
-      <article class="dm-card">
-        <h3 data-i18n="how.c2.h3">Ce que signifient les marques</h3>
-        <p data-i18n="how.c2.p">Sans marque : en service depuis longtemps. « Nouveau » : ajouté avec la plateforme refondue.</p>
-      </article>
-      <article class="dm-card">
-        <h3 data-i18n="how.c3.h3">Ce qui est simulé</h3>
-        <p data-i18n="how.c3.p">Entreprises, chiffres et documents sont inventés. Les déroulements suivent l’application : appels d’outils, sources, validations et droits.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ==================== ALLE AUFGABEN ==================== -->
-  <section class="euc-wrap-wide dm-list" aria-labelledby="dm-alle">
-    <h2 id="dm-alle" data-i18n="list.h2">Les quinze tâches en un coup d’œil</h2>
-    <p data-i18n="list.p">Un clic sur une ligne lance la tâche dans son domaine.</p>
-    <h3 data-i18n="list.area1">Documents et fichiers</h3>
-    <ul class="dm-rows">
-      <li><a class="dm-row" href="#dokumente" data-dm-go="doc"><b data-i18n="task.doc.name">Document avec références</b><span data-i18n="task.doc.d">Kisuno lit un PDF, le résume et appuie chaque affirmation sur la page concernée.</span></a></li>
-      <li><a class="dm-row" href="#dokumente" data-dm-go="xls"><b data-i18n="task.xls.name">Excel à partir de l’ERP</b><span data-i18n="task.xls.d">Les écritures de l’ERP deviennent un fichier Excel avec formules, qui s’ouvre à côté de la conversation.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-      <li><a class="dm-row" href="#dokumente" data-dm-go="word"><b data-i18n="task.word.name">Modifier uniquement le passage indiqué</b><span data-i18n="task.word.d">Kisuno modifie exactement un point dans un document Word, avec suivi des modifications. Le reste n’est pas touché.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-      <li><a class="dm-row" href="#dokumente" data-dm-go="chart"><b data-i18n="task.chart.name">Graphique dans la réponse</b><span data-i18n="task.chart.d">Les chiffres de l’ERP apparaissent sous forme de graphique dans la conversation. Un clic sur une barre pose la question suivante.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-      <li><a class="dm-row" href="#dokumente" data-dm-go="mail"><b data-i18n="task.mail.name">Brouillon d’e-mail à reprendre</b><span data-i18n="task.mail.d">Un brouillon d’e-mail apparaît sous forme de carte avec objet et texte. C’est vous qui l’envoyez.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-    </ul>
-    <h3 data-i18n="list.area2">Collaboration et planification</h3>
-    <ul class="dm-rows">
-      <li><a class="dm-row" href="#zusammenarbeit" data-dm-go="team"><b data-i18n="task.team.name">Ensemble dans le projet</b><span data-i18n="task.team.d">Deux personnes travaillent dans le même chat de projet. Le fichier Excel est à côté, et Kisuno modifie exactement la ligne indiquée.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-      <li><a class="dm-row" href="#zusammenarbeit" data-dm-go="plan"><b data-i18n="task.plan.name">Planifier des tâches</b><span data-i18n="task.plan.d">Une phrase dans le chat devient des tâches avec échéance. Elles apparaissent dans Tâches en Kanban, en liste et en diagramme de Gantt.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-      <li><a class="dm-row" href="#zusammenarbeit" data-dm-go="routine"><b data-i18n="task.routine.name">Routines à heures fixes</b><span data-i18n="task.routine.d">Une tâche qui s’exécute selon un horaire : Kisuno fait un essai, vous confirmez le déroulement.</span><em class="dm-tag n" data-i18n="tag.n">Nouveau</em></a></li>
-      <li><a class="dm-row" href="#zusammenarbeit" data-dm-go="mem"><b data-i18n="task.mem.name">Mémoriser sur demande</b><span data-i18n="task.mem.d">Kisuno retient une consigne et l’affiche dans la Mémoire, en liste à modifier et à supprimer et en galaxie.</span></a></li>
-    </ul>
-    <h3 data-i18n="list.area3">Savoir et modèles</h3>
-    <ul class="dm-rows">
-      <li><a class="dm-row" href="#wissen" data-dm-go="web"><b data-i18n="task.web.name">Recherche web avec sources</b><span data-i18n="task.web.d">Une question qui demande des connaissances actuelles : Kisuno cherche sur le web et numérote les sources.</span></a></li>
-      <li><a class="dm-row" href="#wissen" data-dm-go="ask"><b data-i18n="task.ask.name">Demander plutôt que deviner</b><span data-i18n="task.ask.d">S’il manque une information, Kisuno pose la question et propose des réponses à cliquer.</span></a></li>
-      <li><a class="dm-row" href="#wissen" data-dm-go="models"><b data-i18n="task.models.name">Choisir le modèle pour chaque question</b><span data-i18n="task.models.d">Chaque carte de modèle indique où le modèle calcule : dans le monde entier, en Europe ou en Suisse.</span></a></li>
-    </ul>
-    <h3 data-i18n="list.area4">Contrôle et protection</h3>
-    <ul class="dm-rows">
-      <li><a class="dm-row" href="#kontrolle" data-dm-go="rights"><b data-i18n="task.rights.name">Les droits s’appliquent</b><span data-i18n="task.rights.d">Une demande de données salariales est bloquée, car le rôle ne l’autorise pas. La tentative figure dans le journal d’audit.</span></a></li>
-      <li><a class="dm-row" href="#kontrolle" data-dm-go="approve"><b data-i18n="task.approve.name">Confirmation avant l’intervention</b><span data-i18n="task.approve.d">Avant que Kisuno ne modifie quoi que ce soit, vous voyez l’avant et l’après et décidez vous-même. Essayez aussi « Refuser ».</span></a></li>
-      <li><a class="dm-row" href="#kontrolle" data-dm-go="mask"><b data-i18n="task.mask.name">Le modèle ne voit jamais les identifiants</b><span data-i18n="task.mask.d">Un IBAN figurant dans la question est remplacé par un espace réservé avant d’atteindre le modèle.</span></a></li>
-    </ul>
-    <nav class="euc-weiter" aria-label="Weiterführende Seiten">
-      <ul>
-        <li><a href="/fr/funktionen" data-i18n="list.more">La vue d’ensemble complète des fonctionnalités</a></li>
-      </ul>
-    </nav>
-  </section>
-
-  <div class="euc-wrap">
-
-    <!-- ==================== CTA-BOX ==================== -->
-    <section class="cta-box">
-      <h2 data-i18n="cta.h2">Voyez Kisuno avec vos propres données</h2>
-      <p data-i18n="cta.p">Demandez un accès dès maintenant. En raison de la forte demande, les accès sont attribués par vagues.</p>
-      <div class="cta-actions">
-        <a class="euc-btn-primary" href="/fr/warteliste" data-i18n="cta.btn1">Commencer maintenant</a>
-        <a class="euc-btn-secondary" href="https://bookings.cloud.microsoft/book/EUCoworkAI@herr-informatik.ch/s/iV6m40hkW0inG5cSVxP46Q2?ismsaljsauthenabled" target="_blank" rel="noopener" data-i18n="cta.btn2">Réserver une démo</a>
-      </div>
-    </section>
-
-    <p class="geprueft" data-i18n="meta.checked">Dernière vérification : <time datetime="2026-12">décembre 2026</time></p>
-
+  <div class="watch-options">
+   <button class="watch-go" title="Relancer la vidéo depuis le début" data-again><svg aria-hidden="true" width="16" height="16" class="ico ico-rotate-ccw " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>Recommencer</button>
+   <button class="watch-go" aria-pressed="false" data-slow><svg aria-hidden="true" width="17" height="17" class="ico ico-gauge " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg>Ralentir</button>
+   <a class="watch-go" href="../assets/home/fr/Kisuno.mp4" download data-save-cut><svg aria-hidden="true" width="16" height="16" class="ico ico-download " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><span>Télécharger le MP4</span></a>
   </div>
+ </div>
+ <div class="watch-index">
+ <div class="watch-subtitle"><h2>Chapitres</h2><button type="button" data-read aria-pressed="false"><svg aria-hidden="true" width="15" height="15" class="ico ico-book-open " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span>Tout lire</span></button></div>
+ <div class="chapter-group" data-cut="film" ><ol><li data-unit="notiz" data-from="0" data-still="4.93">
+ <button type="button" aria-current="step" data-chapter="0"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-mic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><b>Une note en déplacement</b><span class="time">0:00</span></button>
+ <p>Après une visite sur place, Livia dicte la suite du projet Seeblick. Le devis est attendu vendredi et Nina a besoin du plan. Il reste à fixer une réunion avec Nina et Luca.</p></li><li data-unit="aufgaben" data-from="5.4" data-still="12.28">
+ <button type="button"  data-chapter="1"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-list-checks " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg></span><b>Vérifier deux tâches</b><span class="time">0:05</span></button>
+ <p>Le texte dicté apparaît dans le champ de saisie. Kisuno propose deux tâches. Livia vérifie le délai du devis et le destinataire du plan avant de les accepter.</p></li><li data-unit="kalender" data-from="12.85" data-still="16.93">
+ <button type="button"  data-chapter="2"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-calendar-days " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></span><b>Comparer les agendas</b><span class="time">0:12</span></button>
+ <p>Jeudi à 10 h, Nina est en réunion. Les trois agendas partagés sont libres de 14 h à 14 h 30. Kisuno propose ce créneau. Les autres doivent encore confirmer.</p></li><li data-unit="team" data-from="17.55" data-still="20.91">
+ <button type="button"  data-chapter="3"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-messages-square " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span><b>Nina intervient</b><span class="time">0:17</span></button>
+ <p>Nina répond dans le chat du projet. « 14 h me convient. J’apporte le plan. » Livia et Nina poursuivent l’échange sur des appareils différents.</p></li><li data-unit="termin" data-from="21.95" data-still="24.93">
+ <button type="button"  data-chapter="4"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-bell " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></span><b>Préparer le rendez-vous</b><span class="time">0:21</span></button>
+ <p>Livia vérifie l’heure et le rappel 15 minutes avant la réunion. Elle ajoute le rendez-vous au calendrier et invite elle-même Nina et Luca.</p></li><li data-unit="plan" data-from="25.46" data-still="29.03">
+ <button type="button"  data-chapter="5"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-square-check-big " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" /><path d="m9 11 3 3L22 4" /></svg></span><b>Terminer la tâche</b><span class="time">0:25</span></button>
+ <p>Le créneau est trouvé. La tâche « Trouver un créneau pour l’équipe » passe de « En cours » à « Terminé » sur le tableau. La vidéo se termine sur le logo Kisuno.</p></li></ol></div><div class="chapter-group" data-cut="mobil" hidden><ol><li data-unit="notiz" data-from="0" data-still="5.46">
+ <button type="button" aria-current="step" data-chapter="0"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-mic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><b>Une note en déplacement</b><span class="time">0:00</span></button>
+ <p>Après une visite sur place, Livia dicte la suite du projet Seeblick. Le devis est attendu vendredi et Nina a besoin du plan. Il reste à fixer une réunion avec Nina et Luca.</p></li><li data-unit="aufgaben" data-from="5.9" data-still="10.64">
+ <button type="button"  data-chapter="1"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-list-checks " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg></span><b>Vérifier deux tâches</b><span class="time">0:05</span></button>
+ <p>L’app affiche la dictée et deux tâches dans le chat. Livia vérifie le délai du devis et le destinataire du plan avant de les accepter.</p></li><li data-unit="kalender" data-from="11.15" data-still="16.3">
+ <button type="button"  data-chapter="2"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-calendar-days " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></span><b>Comparer les agendas</b><span class="time">0:11</span></button>
+ <p>Jeudi à 10 h, Nina est en réunion. Les trois agendas partagés sont libres de 14 h à 14 h 30. Kisuno propose ce créneau. Les autres doivent encore confirmer.</p></li><li data-unit="termin" data-from="16.8" data-still="21.5">
+ <button type="button"  data-chapter="3"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-bell " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></span><b>Préparer le rendez-vous</b><span class="time">0:16</span></button>
+ <p>Livia vérifie l’heure et le rappel 15 minutes avant le début sur la fiche du rendez-vous. Elle ajoute celui-ci au calendrier et invite elle-même Nina et Luca.</p></li><li data-unit="team" data-from="22" data-still="27.93">
+ <button type="button"  data-chapter="4"><span class="chapter-icon"><svg aria-hidden="true" width="18" height="18" class="ico ico-messages-square " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span><b>Poursuivre au bureau</b><span class="time">0:22</span></button>
+ <p>Nina répond dans le même chat. « 14 h me convient. J’apporte le plan. » L’échange se poursuit sur des appareils différents. Le logo Kisuno clôt la vidéo.</p></li></ol></div>
+ </div>
+ <div class="watch-review" id="explanation">
+ <div class="watch-step"><span data-count>01 / 06</span><h2 data-role>Une note en déplacement</h2></div>
+ <p data-description>Après une visite sur place, Livia dicte la suite du projet Seeblick. Le devis est attendu vendredi et Nina a besoin du plan. Il reste à fixer une réunion avec Nina et Luca.</p>
+ <div class="watch-buttons"><button class="round" data-before aria-label="Scène précédente" disabled><svg aria-hidden="true" width="18" height="18" class="ico ico-arrow-left " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button><button class="round" data-after aria-label="Scène suivante"><svg aria-hidden="true" width="18" height="18" class="ico ico-arrow-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button><button data-play-one class="textlink"><svg aria-hidden="true" width="13" height="13" class="ico ico-play fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><span>Lire la scène</span></button></div>
+ </div>
+ </section>
+ <p class="watch-note">Cette vidéo montre la version web et la version de test pour iPhone avec des données fictives. Comparer les agendas exige l’accord des participants.</p>
+ <section class="watch-more"><h2>Autres exemples</h2><div>
+ <a href="/fr#diktat"><svg aria-hidden="true" width="22" height="22" class="ico ico-mic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg><h3>À vous de choisir <svg aria-hidden="true" width="17" height="17" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></h3><p>Nina a déjà un rendez-vous à 10 h. Quand les trois personnes sont-elles libres ?</p></a><a href="/fr/handbuch#kalender"><svg aria-hidden="true" width="22" height="22" class="ico ico-calendar-days " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg><h3>Configurer les agendas <svg aria-hidden="true" width="17" height="17" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></h3><p>Qui voit quoi, quelles autorisations faut-il et qui envoie l’invitation ?</p></a><a href="/fr/app"><svg aria-hidden="true" width="22" height="22" class="ico ico-smartphone " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg><h3>Dans l’app iPhone <svg aria-hidden="true" width="17" height="17" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></h3><p>Ouvrir et agrandir les quatre écrans de l’app un à un.</p></a>
+ </div></section>
 </main>
-
-<!-- ==================== FOOTER ==================== -->
-<footer class="euc-footer">
-  <div class="euc-footer-inner">
-    <div class="euc-footer-top">
-
-      <div class="euc-footer-brandcol">
-        <div class="euc-footer-brand">
-          <span class="euc-mark" aria-hidden="true"><svg viewBox="5.9 3.23 193.55 193.55" focusable="false"><path d="M50 45A5 5 0 0 1 55 40L79 40A5 5 0 0 1 84 45L84 155A5 5 0 0 1 79 160L55 160A5 5 0 0 1 50 155ZM114.51 41.72A5 5 0 0 1 118.28 40L147.04 40A5 5 0 0 1 150.81 48.28L100.78 105.9A5 5 0 0 1 92 102.62L92 69.47A5 5 0 0 1 93.23 66.19ZM94.7 132.31A5 5 0 0 1 94.7 125.88L108.44 109.49A5 5 0 0 1 116.04 109.42L152.8 151.72A5 5 0 0 1 149.03 160L120.33 160A5 5 0 0 1 116.5 158.22Z"></path></svg></span>
-          <span>Kisuno<sup class="euc-brand-ai">AI</sup></span>
-        </div>
-        <p class="euc-footer-tagline" data-i18n="chrome.footer.tagline">Votre collègue IA. Il reste en Europe.</p>
-
-        <div class="euc-badges">
-          <div class="euc-badge">
-            <span class="euc-badge-ico">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3.5" y="4.5" width="17" height="6" rx="2" stroke="#A5D8E6" stroke-width="1.6"></rect>
-                <rect x="3.5" y="13.5" width="17" height="6" rx="2" stroke="#A5D8E6" stroke-width="1.6"></rect>
-                <circle cx="7" cy="7.5" r="1" fill="#A5D8E6"></circle>
-                <circle cx="7" cy="16.5" r="1" fill="#A5D8E6"></circle>
-              </svg>
-            </span>
-            <div>
-              <div class="euc-badge-t" data-i18n="chrome.footer.badge1t">Déployable partout</div>
-              <div class="euc-badge-s" data-i18n="chrome.footer.badge1s">Managé aujourd’hui. Votre cloud ou on-premise dès que le dépôt sera publié</div>
-            </div>
-          </div>
-          <div class="euc-badge">
-            <img src="/eu-badge.png" width="40" height="40" alt="" loading="lazy">
-            <div>
-              <div class="euc-badge-t" data-i18n="chrome.footer.badge2t">Conforme au RGPD</div>
-              <div class="euc-badge-s" data-i18n="chrome.footer.badge2s">Traitement dans l’UE</div>
-            </div>
-          </div>
-          <a class="euc-footer-more" href="/fr/sicherheit"><span data-i18n="chrome.footer.more">En savoir plus sur la sécurité</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
-        </div>
-
-        <div class="euc-status">
-          <span class="euc-status-dot" aria-hidden="true"><i></i><b></b></span>
-          <span data-i18n="chrome.footer.statusSwiss">Instance suisse</span>
-          <span class="euc-status-sep">·</span>
-          <span class="euc-status-loc" data-euc-clock>Lupfig</span>
-        </div>
-      </div>
-
-      <div class="euc-footer-cols">
-        <div class="euc-footer-col">
-          <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.product">Produit</p>
-          <nav aria-label="Produkt">
-            <a href="/fr/funktionen" data-i18n="chrome.footer.link.features">Fonctionnalités</a>
-            <a href="/fr/demo" data-i18n="chrome.footer.link.demo">Démo</a>
-            <a href="/fr/preise" data-i18n="chrome.footer.link.pricing">Tarifs</a>
-            <a href="/fr#souveraenitaet" data-i18n="chrome.footer.link.sovereignty">Souveraineté</a>
-            <a href="/fr/integrationen" data-i18n="chrome.footer.link.integrations">Intégrations</a>
-            <a href="/fr/vergleich" data-i18n="chrome.footer.link.comparison">Comparatif</a>
-            <a href="/fr/self-hosting" data-i18n="chrome.footer.link.selfhost">Self-Host</a>
-            <a href="/fr/faq" data-i18n="chrome.footer.link.faq">FAQ</a>
-            <a href="/docs/fr" data-i18n="chrome.footer.link.docs">Documentation</a>
-            <a href="/fr/blog" data-i18n="chrome.footer.link.blog">Blog</a>
-            <a href="/fr/vision" data-i18n="chrome.footer.link.vision">Notre vision</a>
-            <a href="/fr/wartung" data-i18n="chrome.footer.link.teaBreak">Pause thé</a>
-            <a href="https://bookings.cloud.microsoft/book/EUCoworkAI@herr-informatik.ch/s/iV6m40hkW0inG5cSVxP46Q2?ismsaljsauthenabled" target="_blank" rel="noopener" data-i18n="chrome.footer.link.booking">Réserver une démo</a>
-          </nav>
-        </div>
-        <div class="euc-footer-col">
-          <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.trust">Trust</p>
-          <nav aria-label="Trust">
-            <a href="/fr/sicherheit" data-i18n="chrome.footer.link.security">Security & Trust</a>
-            <a href="/fr/governance" data-i18n="chrome.footer.link.governance">Governance</a>
-            <a href="/fr/avv" data-i18n="chrome.footer.link.avv">DPA (sous-traitance)</a>
-            <a href="/fr/sicherheit#toms" data-i18n="chrome.footer.link.toms">Aperçu des MTO</a>
-            <a href="/fr/subprozessoren" data-i18n="chrome.footer.link.subs">Sous-traitants ultérieurs</a>
-          </nav>
-        </div>
-        <div class="euc-footer-col">
-          <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.legal">Juridique</p>
-          <nav aria-label="Rechtliches">
-            <a href="/fr/impressum" data-i18n="chrome.footer.link.imprint">Mentions légales</a>
-            <a href="/fr/datenschutz" data-i18n="chrome.footer.link.privacy">Confidentialité</a>
-            <a href="/fr/agb" data-i18n="chrome.footer.link.terms">CGV</a>
-          </nav>
-        </div>
-        <div class="euc-footer-col">
-          <p class="euc-footer-coltitle" data-i18n="chrome.footer.col.lang">Langue</p>
-          <nav aria-label="Sprache">
-            <a href="/demo" hreflang="de" lang="de" data-euc-lang-to="de">Deutsch</a>
-            <a href="/en/demo" hreflang="en" lang="en" data-euc-lang-to="en">English</a>
-            <a href="/fr/demo" hreflang="fr" lang="fr" data-euc-lang-to="fr">Français</a>
-            <a href="/it/demo" hreflang="it" lang="it" data-euc-lang-to="it">Italiano</a>
-            <a href="/es/demo" hreflang="es" lang="es" data-euc-lang-to="es">Español</a>
-          </nav>
-        </div>
-      </div>
-    </div>
-
-    <div class="euc-footer-rule"></div>
-
-    <div class="euc-footer-bottom">
-      <span class="euc-rights" data-i18n="chrome.footer.rights">© 2026 Kisuno by Herr-Informatik GmbH</span>
-    </div>
+<footer class="wrap footer"><div><a class="brand" href="/fr" aria-label="Accueil de Kisuno"><img src="../assets/icon.svg" alt="" width="34" height="34">Kisuno</a><span>Un produit de <a href="https://www.herr-informatik.ch" target="_blank" rel="noopener noreferrer">Herr Informatik GmbH</a></span></div><nav aria-label="Pied de page"><a href="/fr/funktionen">Fonctionnalités</a><a href="/fr/daten">Données et IA</a><a href="/fr/projektfilm">Vidéo du produit</a><a href="/fr/app">Application mobile</a><a href="/fr/konnektoren">Connecteurs</a><a href="/fr/handbuch">Documentation</a><a href="/fr/preise">Tarifs</a><a href="/fr/blog">Blog</a><a href="https://kisuno.ai/fr/impressum" target="_blank" rel="noopener noreferrer">Mentions légales</a><a href="https://kisuno.ai/fr/datenschutz" target="_blank" rel="noopener noreferrer">Confidentialité</a><button data-open="hinweise">À propos de cet aperçu</button></nav></footer><dialog id="kontakt" class="pop " aria-labelledby="title-kontakt"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-kontakt" class="sr">Demander l’accès</h2><h3>Par où commencer ?</h3><p>Pour essayer Kisuno, demandez un accès sur kisuno.ai. Pour une démonstration personnalisée, décrivez brièvement votre besoin par e-mail.</p><div class="actions"><a class="btn solid" href="https://kisuno.ai/fr/warteliste" target="_blank" rel="noopener noreferrer">Demander un accès<svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a><a class="btn soft" href="mailto:info@herr-informatik.ch?subject=D%C3%A9monstration%20de%20Kisuno"><svg aria-hidden="true" width="17" height="17" class="ico ico-mail " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>Ouvrir la messagerie</a></div><small>Cet aperçu ne transmet aucune donnée. Le formulaire d’accès s’ouvre dans un nouvel onglet.</small></div></dialog><dialog id="github" class="pop " aria-labelledby="title-github"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-github" class="sr">GitHub et licence</h2><span class="eyebrow"><svg aria-hidden="true" width="16" height="16" class="ico ico-github " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.087-.744.084-.73.084-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.836 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.332-5.466-5.93 0-1.31.47-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.175 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 3-.405c1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.872.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.62-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor" stroke="none"/></svg>GitHub · Licence MIT</span><h3>Le code est encore privé.</h3><p>Une publication en open source est prévue. Le dépôt Kisuno n’est accessible que sur invitation pour le moment.</p><p>Avec un accès au dépôt, lancez l’environnement de développement avec <code>just dev</code> . Le guide précise aussi les prérequis pour votre serveur.</p><div class="actions"><a class="btn solid" href="/fr/handbuch#start">Démarrage rapide <svg aria-hidden="true" width="17" height="17" class="ico ico-arrow-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><a class="btn soft" href="https://github.com/Herr-Informatik-org/kisuno" target="_blank" rel="noopener noreferrer">GitHub sur invitation<svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div></div></dialog><dialog id="hinweise" class="pop " aria-labelledby="title-hinweise"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-hinweise" class="sr">Informations</h2><span class="eyebrow"><svg aria-hidden="true" width="16" height="16" class="ico ico-eye " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>Aperçu local</span><h3>Comment la démo a été réalisée</h3><p>Les appareils et les vidéos montrent une version simplifiée de Kisuno. La dictée utilise des enregistrements de test sur iPhone. Les écritures de l’export Abacus sont fictives. Aucun ERP ni modèle d’IA n’est connecté. Les projets, chiffres et personnes des démos sont fictifs. Les photos et illustrations du blog sont générées par IA. Aucun son n’est enregistré et aucun rendez-vous ni e-mail n’est envoyé.</p><p>Les fonctions disponibles dépendent de la version, de la plateforme et de la configuration.</p></div></dialog><dialog id="apps" class="pop " aria-labelledby="title-apps"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-apps" class="sr">Application mobile</h2><span class="eyebrow"><svg aria-hidden="true" width="16" height="16" class="ico ico-smartphone " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Kisuno Mobile</span><h3>Kisuno sur smartphone</h3><p>Le service informatique fournit les versions de test pour iOS et Android. Les fonctions et les écrans peuvent varier selon la plateforme.</p><p>Associez le téléphone dans les paramètres de sécurité du compte ou utilisez Kisuno dans le navigateur mobile.</p><div class="actions"><button type="button" class="btn solid" data-open="kontakt">Demander l’accès à l’app <svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-up-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></button><a class="textlink" href="/fr/handbuch#mobil">Voir le guide <svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div></div></dialog><dialog id="film" class="pop movie" aria-labelledby="title-film"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-film" class="sr">Présentation vidéo de Kisuno</h2><video controls playsinline preload="none" data-film="auto" aria-label="Vidéo sans son avec texte à l’écran" aria-describedby="film-summary" src="../assets/film/fr/Plan-quer.mp4"></video><div class="film-foot"><div><b>Un projet dans le chat d’équipe</b><p id="film-summary">Nina vérifie la marge et reporte la réception dans le chat d’équipe. La vidéo est sans son.</p><a href="/fr/projektfilm" class="chapter-link">Voir les chapitres avec le texte <svg aria-hidden="true" width="14" height="14" class="ico ico-arrow-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div><a href="../assets/film/fr/Plan-quer.mp4" data-get-film download class="round" aria-label="Télécharger la vidéo"><svg aria-hidden="true" width="19" height="19" class="ico ico-download " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></a></div></div></dialog><dialog id="tour" class="pop explore-dialog" aria-labelledby="title-tour"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-tour" class="sr">Visite interactive</h2><div class="touch-tour" data-tour-active="0">
+ <div class="tour-label"><span class="eyebrow"><svg aria-hidden="true" width="16" height="16" class="ico ico-scan-line " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></svg>Découverte interactive de Kisuno</span><h3>Un projet dans le chat d’équipe.</h3><p><span class="mouse-guide">Survolez un repère pour découvrir la fonction.</span><span class="tap-guide">Touchez un numéro sur l’image.</span></p></div>
+ <div class="tour-layout">
+ <div class="tilt-room"><div class="tour-surface">
+ <div class="copy-desk" aria-hidden="true"><div class="desk-app">
+ <div class="mock-side"><b>Kisuno <svg aria-hidden="true" width="18" height="18" class="ico ico-panel-left " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></b>
+ <div class="mock-short"><svg aria-hidden="true" width="18" height="18" class="ico ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg>Nouveau chat</div>
+ <span><svg aria-hidden="true" width="18" height="18" class="ico ico-search " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>Rechercher</span><span><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Projets</span><span><svg aria-hidden="true" width="18" height="18" class="ico ico-square-check " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="m16 9-5.5 5.5L8 12" /></svg>À faire</span><span><svg aria-hidden="true" width="18" height="18" class="ico ico-clock-3 " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6h4" /></svg>Routines</span>
+ <small>Projets</small>
+ <span><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Projet Seeblick</span><span class="mock-choice">Avancement</span>
+ <span><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Équipe</span><span><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>Ventes</span>
+ <small>Historique</small><span>Préparer la réunion</span><span>Devis des travaux</span>
+ <span class="mock-profile"><span class="face lilac" aria-hidden="true">NK</span>Nina Keller <svg aria-hidden="true" width="18" height="18" class="ico ico-chevrons-up-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5" /><path d="m7 9 5-5 5 5" /></svg></span></div>
+ <div class="mock-room">
+ <div class="room-title"><span><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg> Projet Seeblick</span><b>Avancement</b><strong><span class="face lilac" aria-hidden="true">NK</span><span class="face aqua" aria-hidden="true">LF</span></strong> <svg aria-hidden="true" width="18" height="18" class="ico ico-ellipsis " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></div>
+ <div class="mock-chat">
+ <div class="ask-chip">Montre les ventes et la marge jusqu’en juin.</div>
+ <div class="graph-answer">En juin, la marge passe de 26 % à <b>32 %.</b></div>
+ <div class="mock-widget"><div class="k-graph graph-desk" aria-hidden="true" data-active="5">
+  <div class="graph-head"><span><b></b>Ventes <small>milliers de CHF</small></span><span><b></b>Marge <small>en %</small></span></div>
+  <div class="plot">
+   <div class="ordinate"><span><i>120</i><i>40</i></span><span><i>90</i><i>30</i></span><span><i>60</i><i>20</i></span><span><i>30</i><i>10</i></span><span><i>0</i><i>0</i></span></div>
+   <div class="bars"><div class="bar-lane" style="--j:0;--h:40%"><b></b><span>janv.</span></div><div class="bar-lane" style="--j:1;--h:53.333333333333336%"><b></b><span>févr.</span></div><div class="bar-lane" style="--j:2;--h:48.333333333333336%"><b></b><span>mars</span></div><div class="bar-lane" style="--j:3;--h:60%"><b></b><span>avr.</span></div><div class="bar-lane" style="--j:4;--h:66.66666666666667%"><b></b><span>mai</span></div><div class="bar-lane" style="--j:5;--h:80%"><b></b><span>juin</span></div></div>
+   <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" class="plot-line"><path d="M50 110 L150 85 L250 115 L350 80 L450 70 L550 40" pathLength="1" vector-effect="non-scaling-stroke" fill="none"/></svg>
+   <i class="plot-dot" style="left:8.333333333333334%;top:55%;--j:0"></i><i class="plot-dot" style="left:25%;top:42.5%;--j:1"></i><i class="plot-dot" style="left:41.666666666666664%;top:57.5%;--j:2"></i><i class="plot-dot" style="left:58.333333333333336%;top:40%;--j:3"></i><i class="plot-dot" style="left:75%;top:35%;--j:4"></i><i class="plot-dot" style="left:91.66666666666667%;top:20%;--j:5"></i>
+   <div class="month-controls"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+   <div class="probe-tip" aria-hidden="true"><strong>juin</strong><span>96 000 CHF</span><em>32 % de marge</em></div><span class="pointer-hand probe-pointer" aria-hidden="true"><svg aria-hidden="true" width="22" height="22" class="ico ico-mouse-pointer-2 fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z" /></svg></span>
   </div>
-</footer>
-
-<!-- ==================== JSON-LD: WebPage + BreadcrumbList ==================== -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://kisuno.ai/fr/demo#webpage",
-      "url": "https://kisuno.ai/fr/demo",
-      "name": "Essayer Kisuno, sans inscription",
-      "inLanguage": "fr",
-      "isPartOf": {
-        "@id": "https://kisuno.ai/#website"
-      },
-      "about": {
-        "@id": "https://kisuno.ai/#software"
-      },
-      "description": "Démo cliquable de Kisuno : quinze tâches avec Excel, Word, chat de projet, Tâches, droits et validations. Sans inscription, réponses simulées.",
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Accueil",
-            "item": "https://kisuno.ai/fr"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Démo",
-            "item": "https://kisuno.ai/fr/demo"
-          }
-        ]
-      },
-      "abstract": "Cette page présente une démo cliquable de Kisuno avec quinze tâches de la journée de travail, regroupées en documents et fichiers, collaboration et planification, savoir et modèles, contrôle et protection. On y voit la fenêtre de l’application avec la conversation, un espace de travail pour Excel et Word, les Tâches avec diagramme de Gantt et la Mémoire, ainsi que les appels d’outils, les sources, les validations et les droits. Entreprises, chiffres et documents sont inventés, les réponses sont simulées, et la démo montre la plateforme refondue. Les tâches nouvelles dans la plateforme refondue portent la marque Nouveau.",
-      "publisher": {
-        "@id": "https://kisuno.ai/#organization"
-      },
-      "dateModified": "2026-12-15"
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://kisuno.ai/#organization",
-      "name": "Kisuno",
-      "url": "https://kisuno.ai/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://kisuno.ai/apple-touch-icon.png",
-        "width": 180,
-        "height": 180
-      },
-      "parentOrganization": {
-        "@type": "Organization",
-        "name": "Herr Informatik GmbH",
-        "url": "https://herr-informatik.ch"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://kisuno.ai/#website",
-      "url": "https://kisuno.ai/",
-      "name": "Kisuno",
-      "publisher": {
-        "@id": "https://kisuno.ai/#organization"
-      }
-    }
-  ]
-}
-</script>
-
-<script>
-(function(){
-  function ruhig(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  function spiele(host, id){
-    var t0 = Date.now();
-    (function versuch(){
-      if (window.KisunoDemo && window.KisunoDemo.play){ window.KisunoDemo.play(host, id); return; }
-      if (Date.now() - t0 < 5000) setTimeout(versuch, 100);
-    })();
-  }
-  function nachDemRollen(fertig){
-    var letzte = -1, gleich = 0, t0 = Date.now();
-    (function pruefe(){
-      var y = window.pageYOffset;
-      gleich = Math.abs(y - letzte) < 1 ? gleich + 1 : 0;
-      letzte = y;
-      if (gleich >= 3 || Date.now() - t0 > 1500){ fertig(); return; }
-      setTimeout(pruefe, 50);
-    })();
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a[data-dm-go]') : null;
-    if (!a) return;
-    var id = a.getAttribute('data-dm-go'), hs = document.querySelectorAll('[data-kisuno-demo]'), host = null;
-    for (var i = 0; i < hs.length && !host; i++) if ((',' + (hs[i].getAttribute('data-kd-set') || '') + ',').indexOf(',' + id + ',') >= 0) host = hs[i];
-    if (!host) return;
-    e.preventDefault();
-    /* Titel, Auswahl und Fenster ganz ins Bild; passt das nicht, ab der Auswahl. */
-    var y = window.pageYOffset, kopf = 76, frei = window.innerHeight - kopf;
-    var hd = (host.closest('.dm-area') || host).querySelector('.dm-area-hd') || host;
-    var oben = hd.getBoundingClientRect().top + y, unten = host.getBoundingClientRect().bottom + y;
-    var ziel = unten - oben <= frei ? oben - kopf - Math.min(24, (frei - (unten - oben)) / 2) : host.getBoundingClientRect().top + y - kopf - 8;
-    var weich = !ruhig();
-    window.scrollTo({ top: Math.max(0, ziel), behavior: weich ? 'smooth' : 'auto' });
-    if (weich) nachDemRollen(function(){ spiele(host, id); }); else spiele(host, id);
-  });
-})();
-</script>
-
-<script>window.EUC_I18N = {
-  "en": {
-    "area1.p": "Kisuno reads PDF, Excel and Word, creates new files and changes existing ones exactly where you say. Answers name their sources.",
-    "area2.p": "In a project, colleagues work with Kisuno in the same chat. Tasks land in To-do, recurring jobs run as routines, and Kisuno remembers instructions when you ask.",
-    "area3.p": "For current questions Kisuno searches the web and numbers the sources. If something is missing, it asks. You choose the model per question, with a note on where it runs.",
-    "area4.p": "Roles decide what Kisuno may read, and blocked attempts are recorded in the audit log. Before a change you see before and after, and identifiers such as an IBAN reach the model only as placeholders.",
-    "areas.label": "Areas of the demo",
-    "crumb.current": "Demo",
-    "cta.btn1": "Get started",
-    "cta.btn2": "Book a live demo",
-    "cta.h2": "See Kisuno with your own data",
-    "cta.p": "Request access now. Because demand is high, we allocate access in stages.",
-    "hero.eyebrow": "Demo",
-    "hero.h1": "Try Kisuno, without signing up",
-    "hero.lead": "Fifteen tasks from the working day, in four areas, each with its own window. You see the application: conversation, workspace for Excel and Word, To-do with a Gantt chart, and Memory as a galaxy. The answers are staged.",
-    "how.c1.h3": "Click instead of watching",
-    "how.c1.p": "Each task runs by itself. When an approval or a follow-up question comes up, you decide: click “Reject” once and see what happens next.",
-    "how.c2.h3": "What the labels mean",
-    "how.c2.p": "No label: in use for some time. “New”: added with the rebuilt platform.",
-    "how.c3.h3": "What is staged",
-    "how.c3.p": "Companies, figures and documents are made up. The workflows follow the application: tool calls, sources, approvals and permissions.",
-    "how.h2": "How to read the demo",
-    "list.area1": "Documents and files",
-    "list.area2": "Collaboration and planning",
-    "list.area3": "Knowledge and models",
-    "list.area4": "Control and protection",
-    "list.h2": "All fifteen tasks at a glance",
-    "list.more": "The complete feature overview",
-    "list.p": "Clicking a row plays the task in its area.",
-    "meta.checked": "Last reviewed: <time datetime=\"2026-12\">December 2026</time>",
-    "meta.title": "Demo: try Kisuno without signing up | Kisuno",
-    "stage.noscript": "The demo needs JavaScript. The list below shows what it contains.",
-    "tag.n": "New",
-    "task.approve.d": "Before Kisuno changes anything, you see before and after and decide for yourself. Try “Reject” as well.",
-    "task.approve.name": "Confirmation before any change",
-    "task.ask.d": "If a detail is missing, Kisuno asks and offers answers to click.",
-    "task.ask.name": "Asking instead of guessing",
-    "task.chart.d": "Figures from the ERP appear as a chart in the conversation. Clicking a bar asks the next question.",
-    "task.chart.name": "Chart in the answer",
-    "task.doc.d": "Kisuno reads a PDF, summarises it and backs every statement with the page.",
-    "task.doc.name": "Document with citations",
-    "task.mail.d": "An email draft appears as a card with subject and text. You send it yourself.",
-    "task.mail.name": "Email draft ready to use",
-    "task.mask.d": "An IBAN in the question is replaced by a placeholder before it reaches the model.",
-    "task.mask.name": "The model never sees identifiers",
-    "task.mem.d": "Kisuno remembers an instruction and shows it in Memory, as a list to edit and delete and as a galaxy.",
-    "task.mem.name": "Remember on request",
-    "task.models.d": "Each model card shows where the model runs: worldwide, in Europe or in Switzerland.",
-    "task.models.name": "Choose a model per question",
-    "task.plan.d": "One sentence in the chat becomes tasks with due dates. They appear in To-do as Kanban, list and Gantt chart.",
-    "task.plan.name": "Plan tasks",
-    "task.rights.d": "A request for salary data is blocked because the role does not allow it. The attempt is recorded in the audit log.",
-    "task.rights.name": "Permissions apply",
-    "task.routine.d": "A job that runs on a schedule: Kisuno does a test run, you confirm the workflow.",
-    "task.routine.name": "Routines at fixed times",
-    "task.team.d": "Two people work in the same project chat. The Excel file sits alongside, and Kisuno changes exactly the row that is named.",
-    "task.team.name": "Together in the project",
-    "task.web.d": "A question that needs current knowledge: Kisuno searches the web and numbers the sources.",
-    "task.web.name": "Web search with sources",
-    "task.word.d": "Kisuno changes exactly one clause in a Word document, with tracked changes. The rest stays untouched.",
-    "task.word.name": "Change only the named passage",
-    "task.xls.d": "The bookings in the ERP become an Excel file with formulas that opens next to the conversation.",
-    "task.xls.name": "Excel from ERP data"
-  },
-  "fr": {
-    "area1.p": "Kisuno lit les PDF, Excel et Word, crée de nouveaux fichiers et modifie les fichiers existants exactement à l’endroit indiqué. Les réponses citent leurs sources.",
-    "area2.p": "Dans un projet, les collègues travaillent avec Kisuno dans le même chat. Les tâches arrivent dans Tâches, les travaux récurrents tournent en routine, et Kisuno retient les consignes à votre demande.",
-    "area3.p": "Pour les questions d’actualité, Kisuno cherche sur le web et numérote les sources. S’il manque une information, il la demande. Vous choisissez le modèle à chaque question, avec l’indication de l’endroit où il calcule.",
-    "area4.p": "Les rôles déterminent ce que Kisuno peut lire, et les tentatives bloquées figurent dans le journal d’audit. Avant une modification, vous voyez l’avant et l’après, et les identifiants comme un IBAN n’atteignent le modèle que sous forme d’espaces réservés.",
-    "areas.label": "Domaines de la démo",
-    "crumb.current": "Démo",
-    "cta.btn1": "Commencer maintenant",
-    "cta.btn2": "Réserver une démo",
-    "cta.h2": "Voyez Kisuno avec vos propres données",
-    "cta.p": "Demandez un accès dès maintenant. En raison de la forte demande, les accès sont attribués par vagues.",
-    "hero.eyebrow": "Démo",
-    "hero.h1": "Essayer Kisuno, sans inscription",
-    "hero.lead": "Quinze tâches de la journée de travail, en quatre domaines, chacun avec sa propre fenêtre. Vous voyez l’application : conversation, espace de travail pour Excel et Word, Tâches avec diagramme de Gantt et Mémoire en galaxie. Les réponses sont simulées.",
-    "how.c1.h3": "Cliquer plutôt que regarder",
-    "how.c1.p": "Chaque tâche se déroule d’elle-même. Lors d’une validation ou d’une question en retour, c’est vous qui décidez : cliquez une fois sur « Refuser » et voyez ce qui se passe alors.",
-    "how.c2.h3": "Ce que signifient les marques",
-    "how.c2.p": "Sans marque : en service depuis longtemps. « Nouveau » : ajouté avec la plateforme refondue.",
-    "how.c3.h3": "Ce qui est simulé",
-    "how.c3.p": "Entreprises, chiffres et documents sont inventés. Les déroulements suivent l’application : appels d’outils, sources, validations et droits.",
-    "how.h2": "Comment lire la démo",
-    "list.area1": "Documents et fichiers",
-    "list.area2": "Collaboration et planification",
-    "list.area3": "Savoir et modèles",
-    "list.area4": "Contrôle et protection",
-    "list.h2": "Les quinze tâches en un coup d’œil",
-    "list.more": "La vue d’ensemble complète des fonctionnalités",
-    "list.p": "Un clic sur une ligne lance la tâche dans son domaine.",
-    "meta.checked": "Dernière vérification : <time datetime=\"2026-12\">décembre 2026</time>",
-    "meta.title": "Démo : essayer Kisuno sans inscription | Kisuno",
-    "stage.noscript": "La démo a besoin de JavaScript. La liste ci-dessous montre ce qu’elle contient.",
-    "tag.n": "Nouveau",
-    "task.approve.d": "Avant que Kisuno ne modifie quoi que ce soit, vous voyez l’avant et l’après et décidez vous-même. Essayez aussi « Refuser ».",
-    "task.approve.name": "Confirmation avant l’intervention",
-    "task.ask.d": "S’il manque une information, Kisuno pose la question et propose des réponses à cliquer.",
-    "task.ask.name": "Demander plutôt que deviner",
-    "task.chart.d": "Les chiffres de l’ERP apparaissent sous forme de graphique dans la conversation. Un clic sur une barre pose la question suivante.",
-    "task.chart.name": "Graphique dans la réponse",
-    "task.doc.d": "Kisuno lit un PDF, le résume et appuie chaque affirmation sur la page concernée.",
-    "task.doc.name": "Document avec références",
-    "task.mail.d": "Un brouillon d’e-mail apparaît sous forme de carte avec objet et texte. C’est vous qui l’envoyez.",
-    "task.mail.name": "Brouillon d’e-mail à reprendre",
-    "task.mask.d": "Un IBAN figurant dans la question est remplacé par un espace réservé avant d’atteindre le modèle.",
-    "task.mask.name": "Le modèle ne voit jamais les identifiants",
-    "task.mem.d": "Kisuno retient une consigne et l’affiche dans la Mémoire, en liste à modifier et à supprimer et en galaxie.",
-    "task.mem.name": "Mémoriser sur demande",
-    "task.models.d": "Chaque carte de modèle indique où le modèle calcule : dans le monde entier, en Europe ou en Suisse.",
-    "task.models.name": "Choisir le modèle pour chaque question",
-    "task.plan.d": "Une phrase dans le chat devient des tâches avec échéance. Elles apparaissent dans Tâches en Kanban, en liste et en diagramme de Gantt.",
-    "task.plan.name": "Planifier des tâches",
-    "task.rights.d": "Une demande de données salariales est bloquée, car le rôle ne l’autorise pas. La tentative figure dans le journal d’audit.",
-    "task.rights.name": "Les droits s’appliquent",
-    "task.routine.d": "Une tâche qui s’exécute selon un horaire : Kisuno fait un essai, vous confirmez le déroulement.",
-    "task.routine.name": "Routines à heures fixes",
-    "task.team.d": "Deux personnes travaillent dans le même chat de projet. Le fichier Excel est à côté, et Kisuno modifie exactement la ligne indiquée.",
-    "task.team.name": "Ensemble dans le projet",
-    "task.web.d": "Une question qui demande des connaissances actuelles : Kisuno cherche sur le web et numérote les sources.",
-    "task.web.name": "Recherche web avec sources",
-    "task.word.d": "Kisuno modifie exactement un point dans un document Word, avec suivi des modifications. Le reste n’est pas touché.",
-    "task.word.name": "Modifier uniquement le passage indiqué",
-    "task.xls.d": "Les écritures de l’ERP deviennent un fichier Excel avec formules, qui s’ouvre à côté de la conversation.",
-    "task.xls.name": "Excel à partir de l’ERP"
-  },
-  "it": {
-    "area1.p": "Kisuno legge PDF, Excel e Word, crea nuovi file e modifica quelli esistenti esattamente nel punto indicato. Le risposte citano le loro fonti.",
-    "area2.p": "In un progetto, colleghe e colleghi lavorano con Kisuno nella stessa chat. I compiti finiscono in Attività, i lavori ricorrenti girano come routine e Kisuno ricorda le indicazioni su richiesta.",
-    "area3.p": "Per le domande attuali Kisuno cerca nel web e numera le fonti. Se manca un dato, chiede. Il modello lo sceglie Lei per ogni domanda, con l’indicazione di dove calcola.",
-    "area4.p": "I ruoli stabiliscono che cosa Kisuno può leggere, e i tentativi bloccati restano nel registro di audit. Prima di una modifica vede il prima e il dopo, e identificativi come un IBAN raggiungono il modello solo come segnaposto.",
-    "areas.label": "Ambiti della demo",
-    "crumb.current": "Demo",
-    "cta.btn1": "Iniziare ora",
-    "cta.btn2": "Prenotare una demo",
-    "cta.h2": "Vedete Kisuno con i vostri dati",
-    "cta.p": "Richiedete ora un accesso. Data l’elevata domanda, gli accessi vengono assegnati in modo graduale.",
-    "hero.eyebrow": "Demo",
-    "hero.h1": "Provare Kisuno, senza registrazione",
-    "hero.lead": "Quindici compiti della giornata di lavoro, in quattro ambiti, ciascuno con la propria finestra. Vede l’applicazione: conversazione, area di lavoro per Excel e Word, Attività con diagramma di Gantt e Memoria come galassia. Le risposte sono simulate.",
-    "how.c1.h3": "Cliccare invece di guardare",
-    "how.c1.p": "Ogni compito si svolge da sé. Quando arriva una conferma o una domanda di chiarimento, decidete voi: cliccate una volta su «Rifiuta» e guardate che cosa succede.",
-    "how.c2.h3": "Che cosa significano i contrassegni",
-    "how.c2.p": "Senza contrassegno: in uso da tempo. «Nuovo»: aggiunto con la piattaforma rinnovata.",
-    "how.c3.h3": "Che cosa è simulato",
-    "how.c3.p": "Aziende, cifre e documenti sono inventati. I processi seguono l’applicazione: chiamate agli strumenti, fonti, conferme e diritti.",
-    "how.h2": "Come leggere la demo",
-    "list.area1": "Documenti e file",
-    "list.area2": "Collaborazione e pianificazione",
-    "list.area3": "Conoscenza e modelli",
-    "list.area4": "Controllo e protezione",
-    "list.h2": "Tutti e quindici i compiti in sintesi",
-    "list.more": "La panoramica completa delle funzioni",
-    "list.p": "Un clic su una riga avvia il compito nel suo ambito.",
-    "meta.checked": "Ultima verifica: <time datetime=\"2026-12\">dicembre 2026</time>",
-    "meta.title": "Demo: provare Kisuno senza registrazione | Kisuno",
-    "stage.noscript": "La demo richiede JavaScript. L’elenco qui sotto mostra che cosa contiene.",
-    "tag.n": "Nuovo",
-    "task.approve.d": "Prima che Kisuno modifichi qualcosa, vedete il prima e il dopo e decidete voi. Provate anche «Rifiuta».",
-    "task.approve.name": "Conferma prima dell’intervento",
-    "task.ask.d": "Se manca un dato, Kisuno chiede e propone risposte da cliccare.",
-    "task.ask.name": "Chiedere invece di indovinare",
-    "task.chart.d": "I dati dell’ERP compaiono come grafico nella conversazione. Un clic su una barra pone la domanda successiva.",
-    "task.chart.name": "Grafico nella risposta",
-    "task.doc.d": "Kisuno legge un PDF, lo riassume e documenta ogni affermazione con la pagina.",
-    "task.doc.name": "Documento con riferimenti",
-    "task.mail.d": "Una bozza di e-mail compare come scheda con oggetto e testo. L’invio lo fate voi.",
-    "task.mail.name": "Bozza di e-mail da riprendere",
-    "task.mask.d": "Un IBAN nella domanda viene sostituito da un segnaposto prima di raggiungere il modello.",
-    "task.mask.name": "Il modello non vede mai gli identificativi",
-    "task.mem.d": "Kisuno ricorda un’indicazione e la mostra nella Memoria, come elenco da modificare ed eliminare e come galassia.",
-    "task.mem.name": "Memorizzare su richiesta",
-    "task.models.d": "Su ogni scheda del modello è indicato dove calcola il modello: nel mondo, in Europa o in Svizzera.",
-    "task.models.name": "Scegliere il modello per ogni domanda",
-    "task.plan.d": "Da una frase in chat nascono attività con scadenza. Compaiono in Attività come Kanban, elenco e diagramma di Gantt.",
-    "task.plan.name": "Pianificare attività",
-    "task.rights.d": "Una richiesta di dati salariali viene bloccata perché il ruolo non la consente. Il tentativo è annotato nel registro di audit.",
-    "task.rights.name": "I permessi valgono",
-    "task.routine.d": "Un incarico che segue un orario: Kisuno fa una prova, voi confermate la procedura.",
-    "task.routine.name": "Routine a orari fissi",
-    "task.team.d": "Due persone lavorano nella stessa chat di progetto. Il file Excel è lì accanto, e Kisuno modifica esattamente la riga indicata.",
-    "task.team.name": "Insieme nel progetto",
-    "task.web.d": "Una domanda che richiede conoscenze aggiornate: Kisuno cerca nel web e numera le fonti.",
-    "task.web.name": "Ricerca web con fonti",
-    "task.word.d": "Kisuno modifica esattamente un punto in un documento Word, con le revisioni. Il resto resta invariato.",
-    "task.word.name": "Modificare solo il punto indicato",
-    "task.xls.d": "Dalle registrazioni nell’ERP nasce un file Excel con formule, che si apre accanto alla conversazione.",
-    "task.xls.name": "Excel dai dati ERP"
-  },
-  "es": {
-    "area1.p": "Kisuno lee PDF, Excel y Word, crea archivos nuevos y modifica los existentes exactamente donde usted indica. Las respuestas citan sus fuentes.",
-    "area2.p": "En un proyecto, los compañeros trabajan con Kisuno en el mismo chat. Las tareas llegan a Tareas, los trabajos recurrentes se ejecutan como rutinas y Kisuno recuerda las indicaciones cuando usted lo pide.",
-    "area3.p": "Para preguntas actuales, Kisuno busca en la web y numera las fuentes. Si falta un dato, pregunta. El modelo lo elige usted en cada pregunta, con la indicación de dónde calcula.",
-    "area4.p": "Los roles deciden qué puede leer Kisuno, y los intentos bloqueados quedan en el registro de auditoría. Antes de un cambio ve el antes y el después, y los identificadores como un IBAN llegan al modelo solo como marcadores de posición.",
-    "areas.label": "Ámbitos de la demo",
-    "crumb.current": "Demo",
-    "cta.btn1": "Empezar ahora",
-    "cta.btn2": "Reservar una demo",
-    "cta.h2": "Vea Kisuno con sus propios datos",
-    "cta.p": "Solicite ahora un acceso. Debido a la alta demanda, los accesos se asignan por fases.",
-    "hero.eyebrow": "Demo",
-    "hero.h1": "Pruebe Kisuno, sin registrarse",
-    "hero.lead": "Quince tareas de la jornada laboral, en cuatro ámbitos, cada uno con su propia ventana. Usted ve la aplicación: conversación, área de trabajo para Excel y Word, Tareas con diagrama de Gantt y Memoria como galaxia. Las respuestas son simuladas.",
-    "how.c1.h3": "Hacer clic en lugar de mirar",
-    "how.c1.p": "Cada tarea avanza sola. Cuando llega una aprobación o una pregunta, decide usted: haga clic una vez en «Rechazar» y vea qué pasa entonces.",
-    "how.c2.h3": "Qué significan las marcas",
-    "how.c2.p": "Sin marca: en uso desde hace tiempo. «Nuevo»: incorporado con la plataforma renovada.",
-    "how.c3.h3": "Qué está simulado",
-    "how.c3.p": "Empresas, cifras y documentos son inventados. Los procesos siguen la aplicación: llamadas a herramientas, fuentes, aprobaciones y permisos.",
-    "how.h2": "Cómo leer la demo",
-    "list.area1": "Documentos y archivos",
-    "list.area2": "Colaboración y planificación",
-    "list.area3": "Conocimiento y modelos",
-    "list.area4": "Control y protección",
-    "list.h2": "Las quince tareas de un vistazo",
-    "list.more": "El resumen completo de funciones",
-    "list.p": "Un clic en una fila reproduce la tarea en su ámbito.",
-    "meta.checked": "Última revisión: <time datetime=\"2026-12\">diciembre de 2026</time>",
-    "meta.title": "Demo: pruebe Kisuno sin registrarse | Kisuno",
-    "stage.noscript": "La demo necesita JavaScript. La lista de abajo muestra lo que contiene.",
-    "tag.n": "Nuevo",
-    "task.approve.d": "Antes de que Kisuno cambie algo, usted ve el antes y el después y decide. Pruebe también «Rechazar».",
-    "task.approve.name": "Confirmación antes de intervenir",
-    "task.ask.d": "Si falta un dato, Kisuno pregunta y ofrece respuestas para hacer clic.",
-    "task.ask.name": "Preguntar en lugar de adivinar",
-    "task.chart.d": "Las cifras del ERP aparecen como gráfico en la conversación. Un clic en una barra plantea la siguiente pregunta.",
-    "task.chart.name": "Gráfico en la respuesta",
-    "task.doc.d": "Kisuno lee un PDF, lo resume y respalda cada afirmación con la página.",
-    "task.doc.name": "Documento con referencias",
-    "task.mail.d": "Un borrador de correo aparece como tarjeta con asunto y texto. El envío lo hace usted.",
-    "task.mail.name": "Borrador de correo listo para usar",
-    "task.mask.d": "Un IBAN en la pregunta se sustituye por un marcador antes de llegar al modelo.",
-    "task.mask.name": "El modelo nunca ve identificadores",
-    "task.mem.d": "Kisuno recuerda una indicación y la muestra en la Memoria, como lista para modificar y eliminar y como galaxia.",
-    "task.mem.name": "Recordar cuando se pide",
-    "task.models.d": "Cada tarjeta de modelo indica dónde calcula el modelo: en todo el mundo, en Europa o en Suiza.",
-    "task.models.name": "Elegir el modelo para cada pregunta",
-    "task.plan.d": "Una frase en el chat se convierte en tareas con vencimiento. Aparecen en Tareas como Kanban, lista y diagrama de Gantt.",
-    "task.plan.name": "Planificar tareas",
-    "task.rights.d": "Una solicitud de datos salariales se bloquea porque el rol no la permite. El intento queda en el registro de auditoría.",
-    "task.rights.name": "Los permisos se aplican",
-    "task.routine.d": "Un encargo que se ejecuta según un horario: Kisuno hace una prueba y usted confirma el proceso.",
-    "task.routine.name": "Rutinas a horas fijas",
-    "task.team.d": "Dos personas trabajan en el mismo chat del proyecto. El archivo Excel está al lado, y Kisuno cambia exactamente la fila que se indica.",
-    "task.team.name": "Juntos en el proyecto",
-    "task.web.d": "Una pregunta que requiere conocimientos actuales: Kisuno busca en la web y numera las fuentes.",
-    "task.web.name": "Búsqueda web con fuentes",
-    "task.word.d": "Kisuno cambia exactamente un punto en un documento Word, con control de cambios. El resto queda intacto.",
-    "task.word.name": "Cambiar solo el punto indicado",
-    "task.xls.d": "A partir de los asientos del ERP se crea un archivo Excel con fórmulas, que se abre junto a la conversación.",
-    "task.xls.name": "Excel con datos del ERP"
-  }
-};</script>
-
-</body>
-</html>
+ </div></div>
+ <div class="mock-base"><span><svg aria-hidden="true" width="18" height="18" class="ico ico-database " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg> Abacus · Écritures</span><span><svg aria-hidden="true" width="18" height="18" class="ico ico-copy " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg> <svg aria-hidden="true" width="18" height="18" class="ico ico-thumbs-up " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88" /><path d="M7 10v12" /></svg> <svg aria-hidden="true" width="18" height="18" class="ico ico-thumbs-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88" /><path d="M17 14V2" /></svg></span></div>
+ <div class="k-input"><span>Écrire à Kisuno…</span>
+ <div><svg aria-hidden="true" width="18" height="18" class="ico ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg><svg aria-hidden="true" width="18" height="18" class="ico ico-sliders-horizontal " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg><span>Kisuno Auto <svg aria-hidden="true" width="18" height="18" class="ico ico-chevron-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></span><svg aria-hidden="true" width="18" height="18" class="ico ico-mic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg><svg aria-hidden="true" width="18" height="18" class="ico ico-arrow-up " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></div></div>
+ <small><svg aria-hidden="true" width="18" height="18" class="ico ico-users " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg>Partagé avec Luca</small>
+ </div></div></div></div>
+ <button type="button" class="hot-location" style="left:10%;top:34%" aria-pressed="true" aria-label="1 · Projet" data-stop="0">1</button><button type="button" class="hot-location" style="left:77%;top:15%" aria-pressed="false" aria-label="2 · Question" data-stop="1">2</button><button type="button" class="hot-location" style="left:57%;top:47%" aria-pressed="false" aria-label="3 · Réponse" data-stop="2">3</button><button type="button" class="hot-location" style="left:36%;top:73%" aria-pressed="false" aria-label="4 · Source" data-stop="3">4</button><button type="button" class="hot-location" style="left:89%;top:6%" aria-pressed="false" aria-label="5 · Équipe" data-stop="4">5</button>
+ </div></div>
+ <div class="stop-info"><div class="magnified" aria-hidden="true"><div ><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg><span>Projet Seeblick</span></div><div hidden><svg aria-hidden="true" width="18" height="18" class="ico ico-message-circle " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><span>Montre les ventes et la marge jusqu’en juin.</span></div><div hidden><svg aria-hidden="true" width="18" height="18" class="ico ico-chart-no-axes-combined " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5" /><path d="M16 14.639V21" /><path d="M20 10.656V21" /><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /><path d="M4 18.463V21" /><path d="M8 14.656V21" /></svg><span>Mai 26 % →   <b>Juin 32 %</b></span></div><div hidden><svg aria-hidden="true" width="18" height="18" class="ico ico-database " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg><span>Abacus · Écritures</span></div><div hidden><span class="face lilac" aria-hidden="true">NK</span><span class="face aqua" aria-hidden="true">LF</span><span>Nina et Luca</span></div></div>
+ <div class="tour-select" role="group" aria-label="Thème"><button aria-label="Projet" title="Projet" data-stop="0" aria-pressed="true"><svg aria-hidden="true" width="18" height="18" class="ico ico-folder " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg></button><button aria-label="Question" title="Question" data-stop="1" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" class="ico ico-message-circle " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></button><button aria-label="Réponse" title="Réponse" data-stop="2" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" class="ico ico-chart-column " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg></button><button aria-label="Source" title="Source" data-stop="3" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" class="ico ico-database " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg></button><button aria-label="Équipe" title="Équipe" data-stop="4" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" class="ico ico-users " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></button></div>
+ <div class="stop-copy" aria-live="polite"><article ><small>01 / 05 Projet</small><h4>Sur quoi travaillons-nous ?</h4><p>Le projet Seeblick réunit les discussions, les tâches et les fichiers de la rénovation. Nina et Luca voient les contenus auxquels ils ont accès.</p></article><article hidden><small>02 / 05 Question</small><h4>Une question suffit.</h4><p>Nina demande le chiffre d’affaires et la marge. Kisuno lit les factures et les coûts dans un export Abacus auquel elle a accès.</p></article><article hidden><small>03 / 05 Réponse</small><h4>La marge en un coup d’œil.</h4><p>Les barres indiquent le chiffre d’affaires et la courbe la marge. Après déduction des coûts directs, il restait 26 % en mai et 32 % en juin.</p></article><article hidden><small>04 / 05 Source</small><h4>D’où vient le chiffre ?</h4><p>Pour juin, l’export Abacus indique 96 000 CHF de chiffre d’affaires et 65 280 CHF de coûts directs. La différence de 30 720 CHF représente 32 % du chiffre d’affaires.</p></article><article hidden><small>05 / 05 Équipe</small><h4>La suite en équipe.</h4><p>Nina reporte la réception de deux jours dans le chat. Le planning indique aussitôt la nouvelle date. Luca la confirme sur son téléphone.</p></article></div>
+ <div class="walk-tour"><button class="round" data-tour-back aria-label="Retour"><svg aria-hidden="true" width="18" height="18" class="ico ico-arrow-left " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button><button class="btn solid" data-tour-next><span>Suivant</span> <svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button><button data-close class="textlink">Terminer</button></div>
+ </div></div></div></div></dialog><dialog id="diktat" class="pop dict-dialog" aria-labelledby="title-diktat"><div class="pop-in"><button class="close" aria-label="Fermer" data-close><svg aria-hidden="true" width="19" height="19" class="ico ico-x " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><h2 id="title-diktat" class="sr">Dictée et agenda</h2><div class="dict-body" data-state="0"><div class="dict-side" aria-hidden="true"><img src="../assets/pics/zug.webp" class="" alt="La cheffe de projet dans le train" loading="lazy" draggable="false"><div class="phone-walk"><img src="../assets/home/fr/plan.webp" loading="lazy" width="804" height="1748" alt="" class="screen-state ss-0"><img src="../assets/home/fr/termin.webp" loading="lazy" width="804" height="1748" alt="" class="screen-state ss-1"><img src="../assets/home/fr/karte.webp" loading="lazy" width="804" height="1748" alt="" class="screen-state ss-2"></div></div>
+ <div class="dict-results"><span class="eyebrow"><svg aria-hidden="true" width="16" height="16" class="ico ico-mic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg>Dictée · Exemple</span><h3>Après la visite</h3>
+ <blockquote>« Devis pour vendredi, plan à Nina. Trouve un créneau jeudi avec Nina et Luca. »</blockquote>
+ <div class="dict-scene" data-part="0"><h4>Deux tâches proposées</h4>
+ <label><input type="checkbox" checked>Envoyer le devis pour vendredi</label><label><input type="checkbox" checked>Envoyer le plan à Nina</label>
+ <button class="btn solid" data-choose>Vérifier les agendas <svg aria-hidden="true" width="16" height="16" class="ico ico-arrow-right " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button></div>
+ <div class="dict-scene" data-part="1" hidden><h4>Jeudi · 30 minutes</h4><p>Nina et Luca ont partagé leurs disponibilités pour cette recherche.</p>
+ <div class="slots"><button data-time="10" aria-pressed="false">10 h <span>Nina occupée</span></button><button data-time="14" aria-pressed="true">14 h <span>Tous libres</span></button></div>
+ <p role="status" class="slot-feedback">Tout le monde est libre à 14 h.</p>
+ <button class="btn solid" data-plan>Préparer le rendez-vous <svg aria-hidden="true" width="16" height="16" class="ico ico-calendar-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18h6" /><path d="M16 2v3" /><path d="M19 15v6" /><path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /><path d="M3 9h18" /><path d="M8 2v3" /></svg></button></div>
+ <div class="dict-scene" data-part="2" hidden><h4>Suivi · Seeblick</h4><p>Jeudi, de 14 h à 14 h 30<br>Pour Nina, Luca et Livia<br>Rappel 15 min avant</p>
+ <p data-outcome></p><p>Le rendez-vous est proposé. Après vérification, Livia peut envoyer l’invitation à Nina et Luca.</p><button data-repeat class="textlink"><svg aria-hidden="true" width="16" height="16" class="ico ico-rotate-ccw " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>Recommencer</button></div>
+ <small>Simulation sans micro. Rien n’est ajouté ni envoyé.</small></div></div></div></dialog><aside class="review-ctl solo-motion" aria-label="Animations"><button class="motion-toggle" aria-label="Suspendre les animations" title="Suspendre les animations" aria-pressed="false"><svg aria-hidden="true" width="14" height="14" class="ico ico-pause fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg><svg aria-hidden="true" width="14" height="14" class="ico ico-play fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></button></aside>
+<script src="../assets/lang/fr/demo.js" defer></script></body></html>

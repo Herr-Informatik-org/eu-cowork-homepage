@@ -1,0 +1,28 @@
+/* Use the same card layout, colours, heading and topic bar as the horizontal rail. */
+.workday h2 br{display:inline}
+.workday .day-panel{container:film-panel / inline-size;position:relative;isolation:isolate}
+.workday .slide .day-panel{margin-top:auto}
+.workday .day-film{--scene-ratio:1.72;border-radius:0;pointer-events:none}
+@container film-panel (max-width:610px){.workday .day-film{--scene-ratio:1.065}}
+.workday .slide .day-film{background:transparent}
+.workday .day-film:after{display:none}
+.workday .day-film .theatre{transition:opacity .18s ease}
+.workday .slide:not(.current) .theatre *,.workday .travel:not([data-playing=true]) .theatre *{animation-play-state:paused!important}
+.workday .slide-action{min-height:36px;justify-content:center}
+.workday .slide>:is(h3,p){text-wrap:pretty}
+.workday .slide>h3{text-wrap:balance}
+.workday .pick-clip{flex-flow:row nowrap;overflow:auto;scrollbar-width:none;padding:5px;margin:-5px}
+.workday .pick-clip button{flex:none;min-height:41px}
+.workday .slide-count{white-space:nowrap}
+.workday .rail-foot button{flex-shrink:0}
+.workday .rail-foot .day-play{margin-right:5px}
+.workday .day-play .ico-play,.workday .day-play[data-paused=true] .ico-pause{display:none}
+.workday .day-play[data-paused=true] .ico-play{display:block}
+@media(max-width:710px){.workday h2{font-size:clamp(27px,8.8vw,47px)}}
+@media(max-width:375px){
+ .workday .slide-meter{width:20%}
+ .workday .rail-foot{gap:6px}
+ .workday .rail-foot .day-play{margin-right:0}
+ .workday .slide-top{gap:5px}
+ .workday .slide-top>span{font-size:13px;gap:5px}
+}

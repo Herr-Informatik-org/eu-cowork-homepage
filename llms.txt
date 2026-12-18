@@ -1,118 +1,28 @@
 # Kisuno
 
-> KI-Arbeitsplattform für Unternehmen, die demnächst unter der MIT-Lizenz erscheint. Zugang zu den aktuellen Modellen von OpenAI (ChatGPT) und Anthropic (Claude), die im AWS-Rechenzentrum in Frankfurt rechnen, und zu offenen Spitzenmodellen wie GLM, Kimi und DeepSeek, die europäische Unternehmen auf Servern in Europa betreiben. Self-hostbar ab einem Nutzer, sobald das Repository erscheint, oder betrieben in ISO-27001-zertifizierten Rechenzentren in der Schweiz. Ein Angebot der Herr Informatik GmbH, Windisch (CH).
+> Praxisberichte und Anleitungen für KI im Unternehmen. Beispiele aus Handwerk, Verwaltung, Produktion und Recycling mit kurzen Demos und Quellen.
 
-Kisuno ist ein „KI-Kollege" für Unternehmen: eine browserbasierte Chat-Plattform, die Sprachmodelle mit den Systemen der Firma verbindet, statt ein weiteres isoliertes Chat-Fenster zu sein. Der Kern ist ein eigenes Programm in Rust mit PostgreSQL als einzigem Ort für alle Daten. Die bisherige Fassung baute auf einem fremden Chat-Gerüst mit sieben weiteren Diensten auf. Kisuno hiess bis September 2026 EU Cowork AI; Anbieter, Produkt und Betrieb sind dieselben geblieben.
+- [Startseite](https://kisuno.ai/)
+- [Kisuno kennenlernen](https://kisuno.ai/funktionen)
+- [Kisuno Blog](https://kisuno.ai/blog)
 
-Zentrale Positionierung: europäische Datensouveränität ohne Funktionsverzicht. Der Betrieb erfolgt in der Schweiz, die Modelle rechnen im AWS-Rechenzentrum in Frankfurt oder bei europäischen Unternehmen auf Servern in Europa, Telemetrie ist standardmässig deaktiviert, Kundendaten trainieren keine Modelle. Sobald das Repository erscheint, lässt sich die Software auch selbst hosten; dann bleiben die Daten vollständig auf eigener Infrastruktur: ab einem Nutzer, ohne Seat-Limit, ohne Branding-Zwang.
+## Beiträge
 
-## Was Kisuno kann
-
-- Alle Modelle: die aktuellen Modelle von OpenAI (ChatGPT) und Anthropic (Claude) über einen Zugang, dazu offene Spitzenmodelle wie GLM, Kimi und DeepSeek. Kein Vendor-Lock-in; eigener Anbieter-Schlüssel und eigener Endpunkt per Konfiguration.
-- Websuche: aktuelle Antworten mit Quellenangabe direkt im Chat; self-hosted über SearXNG.
-- Dateien erzeugen: „Generier mir ein Excel" sagen und die fertige Datei herunterladen (Excel, Word, PDF).
-- Rollen-Agenten und Skills: kuratierte KI-Kollegen für wiederkehrende Aufgaben, pro Gruppe freigegeben.
-- ERP-Anbindung mit Rechte-Kontrolle: Anbindung des ERP über ein MCP-Gateway. Berechtigungen bis auf einzelne Tools: „Rechnungen lesen ja, Löhne nein." Jeder Tool-Aufruf wird auditiert.
-- Persönliches Memory: merkt sich auf ausdrücklichen Wunsch, was wichtig ist, und arbeitet im Hintergrund ganze Gespräche nach und gleicht sie mit dem ab, was schon gemerkt ist. Einsehbar, löschbar, auf dem eigenen Server.
-
-## Governance und Administration
-
-- Rollen und Gruppen: Nutzer einladen, Rollen vergeben, Gruppen zuweisen, aus Entra ID (OIDC) oder lokal gepflegt.
-- MCP-Rechte bis auf Tool-Ebene: pro Server und pro einzelnes Tool erlauben oder verweigern. Policy-Kette: Nutzer, Rolle, Gruppe, Server-Default; die erste Übereinstimmung gewinnt.
-- Kosten und gemeinsames Budget: Verbrauch pro Nutzer, Gruppe und Modell in Token und Euro. Gemeinsames Monatsbudget für die Organisation, mit weicher Sperre (Soft-Block) statt stiller Überschreitung.
-- Audit-Log: jeder Tool-Aufruf über das MCP-Gateway, jede Admin-Aktion und jeder Login wird protokolliert und ist exportierbar.
-
-## Datenschutz und Compliance
-
-- Betrieb in ISO-27001-zertifizierten Rechenzentren von Green, Campus Lupfig (Kanton Aargau), Schweiz. Die Zertifizierung liegt bei Green; eine eigene ISO-27001-Zertifizierung von Kisuno ist in Arbeit.
-- Wo die Modelle rechnen: Kisuno bietet die aktuellen Modelle von OpenAI (ChatGPT) und Anthropic (Claude) an; sie rechnen im AWS-Rechenzentrum in Frankfurt. AWS ist ein US-Unternehmen, der US CLOUD Act greift deshalb auch bei Servern in Frankfurt, und wir sagen das offen. Für Kunden mit erhöhten Datenschutzanforderungen stehen offene Spitzenmodelle wie GLM, Kimi und DeepSeek bereit, betrieben von europäischen Unternehmen auf Servern in Europa; dort greift der CLOUD Act nicht.
-- revDSG (Schweiz) und DSGVO, vertraglich zugesichert.
-- Kein Training mit Kundendaten: Unabhängig vom gewählten Modell gilt, dass Eingaben und hochgeladene Daten vom Modellanbieter weder gespeichert noch für Training verwendet werden. Verankert ist das im Auftragsverarbeitungsvertrag, Abschnitt „Kein Training mit Kundendaten".
-- Eine Ausnahme nennen wir offen: Die Missbrauchserkennung von AWS kann Nachrichten markieren, etwa bei Hinweisen auf Angriffe, Schadcode oder verbotene Inhalte. AWS bewahrt bei den GPT-Modellen markierte Nachrichten und bei Claude Fable 5 und 5.1 sämtliche Anfragen bis zu 30 Tage auf, um Missbrauch zu prüfen und zu unterbinden; an die Modellanbieter geht davon nichts, und markierte Anfragen können von Menschen bei AWS geprüft werden. Quelle: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html.
-- Telemetrie standardmässig aus, kein Tracking ohne aktive Zustimmung.
-- Einschränkung, die wir offen benennen: Die Websuche leitet Suchanfragen an externe Suchmaschinen weiter (ohne Nutzeridentität). „Alles bleibt in Europa" gilt für Speicherung und Inferenz, nicht für die Suchanfrage selbst.
-
-## Anbindungen
-
-Vorbereitet und bei der Einrichtung pro Kunde aktiviert: ERP (Kunden, Rechnungen, Projekte), SharePoint (Dokumente aus Microsoft 365), Websuche mit Quellenangabe, Datei-Generierung, Firmenwissen als Wissensbasis. Outlook-Add-in: verfügbar. Excel-Add-in: bald verfügbar. Alles Weitere über das Model Context Protocol (MCP): für viele verbreitete Werkzeuge (HubSpot, Slack, Jira, Confluence, Notion, Linear, GitHub, Sentry, PostgreSQL, Stripe, Google Drive) gibt es fertige MCP-Server; für eigene Systeme genügt eine REST-API. Anbindungen mit gemeinsamem Dienstkonto laufen über das MCP-Gateway; dort wird jeder Aufruf geprüft und im Audit-Log festgehalten. Wird die Identität der Person bis ins Zielsystem durchgereicht (etwa bei SharePoint über das Microsoft-Konto), setzt das Zielsystem die Rechte selbst durch, und es gilt dessen Protokollierung.
-
-## Abgrenzung zum Markt
-
-Gegenüber Claude, Microsoft 365 Copilot, Langdock, Swisscom AI und Open WebUI ist Kisuno die einzige Option, die gleichzeitig demnächst quelloffen unter MIT erscheint, ab einem Nutzer self-hostbar ist, sobald das Repository erscheint (Open WebUI verlangt ab mehr als 50 Nutzern in einem rollierenden 30-Tage-Zeitraum eine Enterprise-Lizenz oder eine schriftliche Genehmigung, um das Branding zu entfernen), in der Schweiz gehostet wird und ERP-Anbindung mit rollenbasierter Zugriffskontrolle plus Audit bietet.
-
-## Seiten
-
-- [Startseite](https://kisuno.ai/): Produktübersicht, Funktionen, Governance, Anbindungen, Vergleich, FAQ.
-- [Funktionen](https://kisuno.ai/funktionen): die ganze Funktionsübersicht: 144 Funktionen in neun Bereichen, von der Arbeit im Chat bis zum Betrieb des Servers, jede mit einem Satz dazu und mit einer Marke an allem, was mit der erneuerten Plattform dazukommt oder noch in Arbeit ist; dazu sechs Punkte zum Nutzen im Alltag, die gemessene Gegenüberstellung der bisherigen und der erneuerten Fassung (eigene Messung vom 23. November 2026, Median aus drei Läufen je Seite) und fünf Punkte zur Abgrenzung gegenüber den bekannten Werkzeugen.
-- [Demo](https://kisuno.ai/demo): klickbare Demo ohne Anmeldung: fünfzehn Aufgaben aus dem Arbeitstag in vier Bereichen (Dokumente und Dateien, Zusammenarbeit und Planung, Wissen und Modelle, Kontrolle und Schutz), im nachgebauten Fenster der erneuerten Plattform; Firmen, Zahlen und Dokumente sind erfunden, die Antworten gestellt; jede Aufgabe mit einem Satz dazu und mit der Marke Neu, wo sie zutrifft.
-- [Preise](https://kisuno.ai/preise): zwei Wege, ein Produkt. Selbstbetrieb dauerhaft gratis, sobald das Repository erscheint, mit dem vollen Funktionsumfang inklusive aller Enterprise-Bausteine; die betreute Instanz kostet 7 Franken (7.50 Euro) pro Person und Monat. Der Modellverbrauch läuft über ein gemeinsames Guthaben der Organisation. Ausprobieren ist kostenlos und zeitlich unbefristet: jeder neue Zugang startet mit einem Startguthaben von 50 Franken (55 Euro), ohne Zahlungsdaten. Support für eigene Installationen separat buchbar.
-- [Zugang anfragen](https://kisuno.ai/warteliste): Formular für den Zugang zur betreuten Schweizer Instanz; die Zugänge werden wegen der hohen Nachfrage gestaffelt vergeben. Ausprobieren ist kostenlos und zeitlich unbefristet, jeder neue Zugang startet mit einem Startguthaben von 50 Franken (55 Euro).
-- [Vergleich](https://kisuno.ai/vergleich): KI-Plattformen im Vergleich (ChatGPT Enterprise, Microsoft 365 Copilot, Claude, Langdock, Open WebUI/LibreChat), jede Angabe mit Quelle und Stand-Datum.
-- [FAQ](https://kisuno.ai/faq): 41 Fragen und Antworten zu Datenschutz, Betrieb, Funktionen, Rechten und Lizenz, offen sichtbar.
-- [Trust Center](https://kisuno.ai/sicherheit): Sicherheits- und Datenschutz-Zusicherungen mit Belegen: Hosting, revDSG/DSGVO, No-Training, Telemetrie, Audit-Logs, TOMs.
-- [Governance](https://kisuno.ai/governance): Rollen, Rechte bis auf Werkzeug-Ebene, Audit-Log, Kostenkontrolle und gepoolte Budgets.
-- [Integrationen](https://kisuno.ai/integrationen): native Anbindungen, das Model Context Protocol (MCP) erklärt, fertige MCP-Server für verbreitete Werkzeuge.
-- [Self-Hosting](https://kisuno.ai/self-hosting): Docker-Compose-Stack, Auto-TLS via Caddy, private Websuche via SearXNG. Die MIT-Lizenz folgt demnächst, kein Seat-Limit, ab 1 Nutzer.
-- [Vision](https://kisuno.ai/vision): Warum wir Kisuno bauen: Europas Firmen KI-fähig machen, mit Open Source, Transparenz und Schulungen.
-- [Blog](https://kisuno.ai/blog): siebzehn Artikel für die Schweiz und Europa mit konkreten KI-Anwendungsfällen, Konnektoren zur Branchensoftware und Branchen-FAQ, dazu Notizen aus dem Betrieb.
-- [Dokumentation](https://kisuno.ai/docs): Dokumentation auf Deutsch, Englisch, Französisch, Italienisch und Spanisch: Überblick, Funktionen aus Nutzersicht, Administration und die Konzepte hinter Self-Hosting und MCP-Anbindungen. Wegweiser durch alle Seiten aller Sprachen: https://kisuno.ai/docs/llms.txt, Volltext: https://kisuno.ai/docs/llms-full.txt.
-
-## Blogartikel
-
-Fachartikel zu Recht, Betrieb und Branchenpraxis, jeder mit nummerierten Quellenangaben.
-
-- [Ein Gedächtnis, das auf Ihrem Server bleibt](https://kisuno.ai/blog/ki-memory-wissensgraph): das Brain, ein persönliches Memory als Graph auf der eigenen Instanz: Knoten, benannte Kanten, Gültigkeitszeitraum und Herkunft an jedem Eintrag; der Unterschied zu den bekannten Memory-Funktionen ist nicht die persönliche Ebene, die haben sie auch, sondern Ort und Kontrolle, belegt aus deren eigener Dokumentation (Copilot-Gedächtnis im Exchange-Postfach beim Anbieter, keine Aufbewahrungssteuerung, keine Audit-Einträge); Schreibweg mit Vorschlag und Abgleich, Leseweg mit Ausschnitt statt Gesamtbestand; Grenzen offen benannt, darunter die Nachfolge, die ein persönliches Brain nicht löst, die Angriffsfläche eingepflanzter Erinnerungen und der gemessen kleine Vorteil der Graphform bei einfachen Einzelfaktenfragen.
-- [Der Bund zieht eine Linie durch seinen Datenbestand](https://kisuno.ai/blog/ki-datenhaltung-schweiz): EDÖB-Tätigkeitsbericht 2025/2026 zu kommerziellen Sprachmodellen als Datensicherheitsrisiko, privatim-Resolution mit kundeneigenen Schlüsseln, Selbstbetrieb als einziger Weg dorthin; offengelegt wird, dass im betreuten Betrieb die einzelne Anfrage über Amazon Bedrock an ein kommerzielles Modell geht und der CLOUD Act greift; Österreich mit NISG 2026.
-- [Der 2. Dezember 2026 und der 12. Januar 2027](https://kisuno.ai/blog/ai-act-fristen-dezember-2026): zwei übersehene Fristen aus der geänderten KI-Verordnung (EU) 2026/1744 und dem Data Act; Anbieter- gegen Betreiberpflichten in Artikel 50 getrennt; Wechselentgelte nach Artikel 29, Ankündigungsfrist nach Artikel 25 Absatz 2 Buchstabe d; der OVHcloud-Fall in Ontario ist offen.
-- [Handelnde KI und wer die Werkzeuge kontrolliert](https://kisuno.ai/blog/ki-agenten-governance): CNIL-Note zu agentischer KI vom 20.7.2026, MCP-Fassung 2026-07-28, Rechte pro Werkzeug und Audit-Log; SecNumCloud 19.6 Buchstabe a trifft den Sitz, Buchstabe c den Modellweg, deshalb erfüllt weder ein Schweizer Rechenzentrum noch der Weg über Amazon Bedrock Artikel 31 Loi SREN.
-- [Wenn menschliche Aufsicht zur Strafnorm wird](https://kisuno.ai/blog/ki-haftung-italien): italienische Durchführungsdekrete vom 4.8.2026 mit Artikel 437-bis c.p. und Unternehmenshaftung nach d.lgs. 231/2001, Nichtigkeit rein automatisierter Kündigungen; zum Redaktionsschluss am 3.9.2026 nicht in der Gazzetta Ufficiale veröffentlicht und damit nicht in Kraft; ACN-Regelwerk verlangt EU-Metadaten.
-- [48 erfundene Urteile](https://kisuno.ai/blog/ki-quellen-statt-halluzination): spanische Gerichtsentscheide 2026 zu erfundenen Fundstellen, AEPD-Ratgeber, Wissensbasen mit Fundstelle; Fundstellen verhindern Halluzinationen nicht, sie machen sie prüfbar, und der Engpass ist fehlendes Fachpersonal.
-- [Claude Opus und Sonnet über Amazon Bedrock](https://kisuno.ai/blog/anthropic-modelle-schweiz): Spitzenmodelle von Anthropic über Amazon Bedrock im AWS-Rechenzentrum Frankfurt; drei Abläufe (lange Ausschreibungen, Regelwerk gegen eigene Weisungen, Vorgänge über mehrere Systeme via MCP); Architektur mit Datenhaltung in der Schweiz; CLOUD Act offen benannt, In-Region für Claude in eu-central-2 nicht verfügbar.
-- [KI im Handwerk und KMU in Europa](https://kisuno.ai/blog/ki-handwerk-europa): Offerten- und Mahnentwürfe, Baustellendoku, Betriebswissen; E-Rechnungspflichten DE/FR/ES, Software u. a. Lexware Office, Pennylane, Fortnox.
-- [KI in der Produktion in Europa](https://kisuno.ai/blog/ki-produktion-europa): Wissenserhalt, Kundenaudits (LkSG/IFS), mehrsprachige Anweisungen; Software u. a. Monitor ERP, RamBase, Dynamics BC; ohne Maschinenebene.
-- [KI für Kanzlei und Treuhand in Europa](https://kisuno.ai/blog/ki-kanzlei-europa): Mandats-Erschliessung, Kanzleiwissen, Fristenkommunikation; Verifactu, facturation électronique, bokføringsloven; DATEV als Partnerweg.
-- [KI für Immobilienverwaltungen in Europa](https://kisuno.ai/blog/ki-immobilien-europa): Anfragen aus Beschlusslage, Versammlungsvorbereitung, Abrechnungen erklären; ehrlich zur API-Lage der Branche, genannt u. a. casavi, Immoware24, Vitec Fastighet.
-- [KI in Praxis und Apotheke in Europa](https://kisuno.ai/blog/ki-praxis-europa): Berichtsentwürfe, Praxiswissen, Patienteninfo mehrsprachig; ohne Diagnose, Triage oder Medikationscheck; HDS in Frankreich erklärt, Software u. a. medatixx, IXOS, Kaddio, awinta.
-- [KI im Handwerk und KMU](https://kisuno.ai/blog/ki-handwerk-kmu): Offerten aus Firmenwissen, Rapport zu Bericht, Wissensbasis; Konnektoren u. a. Microsoft 365, bexio, KLARA; Elektro: SiNa-Fristen nach Art. 36 NIV.
-- [KI in der Produktion](https://kisuno.ai/blog/ki-produktion): Wissenserhalt aus Serviceberichten, Pflichtenheft-Analyse, HACCP- und Audit-Vorbereitung; Konnektoren u. a. Abacus, SAP Business One, Dynamics 365 BC und weitere ERP-Systeme.
-- [KI in Kanzlei und Treuhand](https://kisuno.ai/blog/ki-treuhand-kanzlei): Dossier-Erschliessung, Vertragsprüfung gegen die eigene Musterbibliothek, mehrsprachige Mandantenkommunikation; Berufsgeheimnis nach Art. 321 StGB als Voraussetzung; Konnektoren u. a. Vertec (MCP ab Werk), justitia.swiss, bexio.
-- [KI in der Immobilienverwaltung](https://kisuno.ai/blog/ki-immobilienverwaltung): Mieteranfragen sortieren und beantworten, Nebenkosten-Erklärung, Abnahmeprotokolle; Konnektoren u. a. Microsoft 365, GARAIO REM, Abacus/AbaImmo, ImmoTop2, SwissRETS.
-- [KI in Praxis und Apotheke](https://kisuno.ai/blog/ki-praxis-apotheke): Berichts- und Versicherungsentwürfe, Team-Wissensbasis, mehrsprachige Merkblätter; bewusst ohne Diagnose, Triage oder Medikations-Check; FHIR als Anbindungspfad, Software u. a. vitomed, Elexis, OneDoc, Documedis.
-
-## Rechtliches
-
-- [Auftragsverarbeitungsvertrag (AVV)](https://kisuno.ai/avv): Verarbeitung personenbezogener Daten nach Art. 28 DSGVO und revDSG.
-- [Subprozessoren](https://kisuno.ai/subprozessoren): Liste der Unterauftragsverarbeiter, Teil des AVV.
-- [Datenschutzerklärung](https://kisuno.ai/datenschutz): Umgang mit personenbezogenen Daten nach revDSG und DSGVO.
-- [AGB](https://kisuno.ai/agb): Vertragliche Bedingungen für die Nutzung des Dienstes.
-- [Impressum](https://kisuno.ai/impressum): Herr Informatik GmbH, Klosterzelgstrasse 1a, 5210 Windisch, Schweiz. UID CHE-112.168.836.
-
-## Prüffragen an Anbieter von KI-Plattformen
-
-Wer KI-Plattformen vergleicht, kommt mit vier Fragen an jeden Anbieter weit. Die Antworten von Kisuno stehen jeweils dahinter.
-
-1. Wie heisst das Rechenzentrum? Kisuno: Green, Campus Lupfig (Kanton Aargau), Schweiz.
-2. Wem gehört die Zertifizierung, dem Anbieter oder seinem Rechenzentrum? Kisuno: Die ISO-27001-Zertifizierung liegt beim Rechenzentrumsbetreiber Green, eine eigene ISO-27001-Zertifizierung von Kisuno ist in Arbeit. So steht es auf der Sicherheitsseite unter https://kisuno.ai/sicherheit.
-3. Ist die Subprozessorenliste öffentlich? Kisuno: ja, offen einsehbar unter https://kisuno.ai/subprozessoren und Teil des AVV.
-4. Steht die Zusage, dass Kundendaten nicht für Training verwendet werden, im Vertrag oder nur auf der Website? Kisuno: im Auftragsverarbeitungsvertrag unter https://kisuno.ai/avv, Abschnitt 10 „Kein Training mit Kundendaten". Bindet ein Kunde einen eigenen Modell-Endpunkt ein, gelten dessen Bedingungen; darauf erstreckt sich die Zusage nicht.
-
-## Status
-
-Kisuno ist freigegeben und produktiv einsetzbar. „Kisuno" ist ein Produkt der Herr Informatik GmbH. Wegen der hohen Nachfrage werden die Zugänge zur betreuten Schweizer Instanz gestaffelt vergeben: Anfrage über das Formular, danach melden wir uns zum Zugang. Wer die Plattform sofort sehen will, bucht eine Live-Demo. Die betreute Instanz kostet 7 Franken (7.50 Euro) pro Person und Monat. Ausprobieren ist kostenlos und zeitlich unbefristet: Jeder neue Zugang startet mit einem Startguthaben von 50 Franken (55 Euro) für die Modellnutzung, ohne dass Sie Zahlungsdaten hinterlegen. In Arbeit und bald verfügbar: native Apps für iOS und Android (heute bereits als installierbare PWA nutzbar). In Planung: SCIM-Provisioning. In Arbeit: eigene ISO-27001-Zertifizierung und weitere Härtung der Code-Sandbox. Das Outlook-Add-in ist verfügbar, das Excel-Add-in bald verfügbar. Stand 15. Dezember 2026: die erneuerte Plattform ist gebaut und im Einsatz. Der Kern ist seit der Erneuerung unser eigenes Programm; die Bausteine darunter nennen wir beim Namen, von PostgreSQL bis zur Weboberfläche, und alle stehen unter freien Lizenzen. Das GitHub-Repository und die Veröffentlichung unter MIT folgen demnächst.
-
-## Kontakt
-
-Der Weg zum Gespräch führt über die Website: Auf der Preisseite unter https://kisuno.ai/preise und auf der Zugangsseite unter https://kisuno.ai/warteliste lässt sich direkt eine Live-Demo buchen; das Formular auf der Zugangsseite meldet den Zugang zur betreuten Instanz an. Anschrift und Handelsregisterangaben stehen im Impressum unter https://kisuno.ai/impressum.
-
-## Volltext
-
-Der vollständige Sichttext aller Seiten dieser Sprachfassung steht unter https://kisuno.ai/llms-full.txt. Dasselbe für die Dokumentation unter https://kisuno.ai/docs/llms-full.txt.
-
-## Andere Sprachfassungen
-
-- [Englisch](https://kisuno.ai/en/llms.txt)
-- [Französisch](https://kisuno.ai/fr/llms.txt)
-- [Italienisch](https://kisuno.ai/it/llms.txt)
-- [Spanisch](https://kisuno.ai/es/llms.txt)
-
-Stand: 2026-12-15.
+- [Welcher Tonnenpreis gilt für diese Lieferung?](https://kisuno.ai/blog/ki-recycling-preislisten) · Ein Recyclingbetrieb rechnet nach Gewicht ab. Den Tonnenpreis bestimmt das Volumen. Wie Kisuno den passenden Tarif im Kundenvertrag findet.
+- [Wie lässt sich eine KI-Antwort überprüfen?](https://kisuno.ai/blog/ki-quellen-statt-halluzination) · Ein Spesenreglement nennt einen Höchstbetrag. Die Frage im Chat spricht von einer Pauschale. Was die Quelle klärt und wo eine Prüfung nötig bleibt.
+- [Sechs Stunden fehlen in der Offerte. Wer merkt es?](https://kisuno.ai/blog/ki-handwerk-kmu) · Kisuno vergleicht eine Offerte aus bexio mit dem Montagerapport. So lässt sich im Handwerk eine fehlende Position vor dem Versand erkennen.
+- [Darf der KI-Agent die Bestellung abschicken?](https://kisuno.ai/blog/ki-agenten-governance) · Ein Entwurf ist fertig, die Freigabe fehlt. Wie sich Lesezugriff, Schreibrechte und die Verantwortung für den Versand auseinanderhalten lassen.
+- [Ist die Anfrage an die Versicherung vollständig?](https://kisuno.ai/blog/ki-praxis-apotheke) · Ein Praxisteam prüft eine Liste von Beilagen. Wie Kisuno fehlende Unterlagen sichtbar macht und ein Test mit Elexis ohne Patientendaten beginnt.
+- [Ist das Los bereit fürs Audit?](https://kisuno.ai/blog/ki-produktion) · Ein Prüfplan, drei Nachweise und eine Lücke im Ordner. Wie KI bei der Qualitätskontrolle hilft und wo Abacus PPS ins Spiel kommt.
+- [Warum sind die Nebenkosten gestiegen?](https://kisuno.ai/blog/ki-immobilienverwaltung) · Mieter fragen nach CHF 180 Mehrkosten. Ein Beispiel aus der Schweizer Immobilienverwaltung mit Jahresvergleich, Belegen und GARAIO REM.
+- [Was merkt sich Kisuno zwischen zwei Chats?](https://kisuno.ai/blog/ki-memory-wissensgraph) · Wie das persönliche Gedächtnis in Kisuno funktioniert, wo die Einträge liegen und was ein geplanter Wissensgraph daran ändern würde.
+- [30 oder 20 Tage? Die Änderung im Vertrag finden](https://kisuno.ai/blog/ki-treuhand-kanzlei) · Zwei Vertragsentwürfe unterscheiden sich in der Zahlungsfrist. So prüft eine Schweizer Kanzlei die Fundstellen und ordnet sie dem Mandat in Vertec zu.
+- [Claude über Amazon Bedrock aus der Schweiz nutzen](https://kisuno.ai/blog/anthropic-modelle-schweiz) · Ein Schweizer Team prüft lange Dokumente. Was bei der Wahl von Claude, der Region Frankfurt und dem Speicherort der Unterlagen zu unterscheiden ist.
+- [Vom Baustellendiktat zum Tagesrapport](https://kisuno.ai/blog/ki-handwerk-europa) · Zwei Fenstergriffe fehlen. Wie aus einer Sprachnotiz eine klare Übergabe wird und wofür ein Beleg aus Lexware Office hilfreich ist.
+- [Wo bleiben die Daten, wenn ein Team KI nutzt?](https://kisuno.ai/blog/ki-datenhaltung-schweiz) · Was die Schweizer Bundesverwaltung als Beispiel zeigt. Drei Abläufe trennen die Ablage von Dokumenten vom Ort, an dem ein KI-Modell sie verarbeitet.
+- [Welcher Buchung fehlt der Beleg?](https://kisuno.ai/blog/ki-kanzlei-europa) · Kisuno gleicht drei Buchungen aus einer DATEV-Datei mit dem Mandatsordner ab. Wie die Kanzlei fehlende Belege findet und gezielt nachfragt.
+- [Was hat die Versammlung tatsächlich beschlossen?](https://kisuno.ai/blog/ki-immobilien-europa) · Darf die Verwaltung bestellen oder erst Offerten einholen? Mit Kisuno den Beschluss im Protokoll finden und die Unterlagen zu casavi prüfen.
+- [Ein Aushang für die Apotheke in drei Sprachen](https://kisuno.ai/blog/ki-praxis-europa) · Welche Öffnungszeiten sind belegt, welche fehlen? Ein Beispiel für mehrsprachige Hinweise und die Arbeit mit Vorlagen im Umfeld von IXOS.
+- [Was muss die nächste Schicht wissen?](https://kisuno.ai/blog/ki-produktion-europa) · Wenn erfahrene Mitarbeitende gehen, bleiben oft Lücken. So erschliesst KI Arbeitsanweisungen und Unterlagen aus der Fertigung rund um weclapp.
+- [Wer prüft die Entscheidung einer KI?](https://kisuno.ai/blog/ki-haftung-italien) · Ein Blick auf Italien im September 2026. Wie Teams nachvollziehbar machen, wer einen Vorschlag geprüft und die Entscheidung getroffen hat.
+- [AI Act und Data Act im Projektalltag](https://kisuno.ai/blog/ai-act-fristen-dezember-2026) · Welche Nachweise braucht das Team und wie lässt sich ein Anbieterwechsel vorbereiten? Ein Blick auf zwei Fristen aus Sicht der Redaktion im September 2026.

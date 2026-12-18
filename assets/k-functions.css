@@ -1,0 +1,30 @@
+/* The app has its own navigation. Keep the surrounding page quiet. */
+.try-wrap{width:min(1240px,100% - 2 * var(--inset));margin-inline:auto;padding-top:calc(var(--nav) + clamp(22px,3.4vh,46px));margin-bottom:clamp(64px,8vw,120px)}
+.try-intro{text-align:center;margin-bottom:clamp(19px,2.45vh,34px)}
+.try-intro h1{font-size:clamp(32px,3.45vw,56px);font-weight:575;line-height:1.09;letter-spacing:-.055em;text-wrap:balance}
+.try-footer p{color:var(--sub);font-size:clamp(15px,1.16vw,18px);margin-top:10px;line-height:1.5;letter-spacing:-.015em;text-wrap:pretty}
+.try-footer{display:flex;gap:20px;justify-content:space-between;align-items:baseline;max-width:1080px;margin:clamp(22px,3vw,42px) auto 0}
+.try-hints{max-width:70ch}
+.try-footer h2{font-size:clamp(21px,2vw,31px);letter-spacing:-.04em;line-height:1.2;font-weight:570;text-wrap:balance}
+.try-footer .textlink{flex:none;color:var(--accent);display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.try-footer .textlink:hover svg{transform:translateX(-3px)}
+@media(max-width:960px){.try-wrap{width:calc(100% - 36px)}}
+@media(max-width:720px){
+ .try-wrap{width:calc(100% - 24px);padding-top:calc(var(--nav) + 24px)}
+ .try-intro{padding-inline:10px}
+ .try-footer{display:grid;gap:15px;margin-inline:8px}
+ .try-footer .textlink{width:max-content;min-height:40px}
+}
+/* The original header sets its height on .new-round, whereas scroll padding
+   inherits the root's default. Match the two when jumping directly to a scene. */
+html:has(body.try-kisuno){--nav:clamp(64px,8.3svh,84px)}
+.try-kisuno .topbar:not(.is-fixed){background-color:var(--paper)}
+
+.try-kisuno .topbar.is-fixed~main .try-intro{opacity:0}
+@media(min-width:961px){
+ .try-wrap{padding-top:calc(var(--nav) + 29px)}
+ .try-intro{text-align:left;margin-bottom:17px}
+ .try-intro h1{font-size:clamp(32px,2.8vw,42px);white-space:nowrap}
+ .try-wrap #demo .lb:not(.lb-expanded) .lb-box{height:clamp(590px,calc(100svh - 236px),780px)}
+ .try-wrap #demo:target .lb:not(.lb-expanded) .lb-box{height:clamp(590px,calc(100svh - 168px),780px)}
+}
