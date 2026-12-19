@@ -45,18 +45,21 @@
    }
    return url;
  };
- if(valid(explicit))set(explicit);
- if(explicit==='auto')set(null);
+ // Language-specific links stay readable in every browser. Only a deliberate
+ // selection can change a deep link. Remember that selection on the homepage.
+ if(valid(explicit)||explicit==='auto')set(explicit);
  const pref=get();
- const pick=()=>valid(explicit)?explicit:lang!=='de'&&explicit!=='auto'?lang:valid(pref)?pref:fromBrowser();
- const initial=pick();
+ const pick=valid(explicit)?explicit:explicit==='auto'?fromBrowser():null;
+ const remembered=location.pathname==='/' && !location.hash && !location.search
+    ? (pref==='auto'?fromBrowser():valid(pref)?pref:null) : null;
+ const initial=pick||remembered||lang;
  if(initial!==lang&&window.self===window.top){
    location.replace(route(initial).href);
    return
  }
  addEventListener('languagechange',()=>{
     const target=fromBrowser();
-    if(!get()&&target!==lang&&window.self===window.top)location.replace(route(target,true).href)
+    if(get()==='auto'&&target!==lang&&window.self===window.top)location.replace(route(target,true).href)
  });
  document.addEventListener('DOMContentLoaded',()=>{
    const chooser=document.querySelector('.locale-picker');
@@ -67,7 +70,7 @@
       for(const link of choices){
        const l=link.dataset.language,code=l==='auto'?fromBrowser():l,url=route(code,true);
        if(l==='auto')url.searchParams.set('lang','auto');
-       else if(code==='de'&&fromBrowser()!=='de')url.searchParams.set('lang','de');
+       else if(code==='de'&&(fromBrowser()!=='de'||lang!=='de'))url.searchParams.set('lang','de');
        link.href=url.href;
       }
    };
@@ -91,7 +94,7 @@
      const a=e.target.closest('[data-language]');if(!a)return;
      links();
      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-     const l=a.dataset.language;set(l==='auto'?null:l);chooser.open=false;
+     const l=a.dataset.language;set(l);chooser.open=false;
      if((l===lang&&get()===l)||(l==='auto'&&fromBrowser()===lang)){
        e.preventDefault();summary.focus();
        const here=new URL(location.href);here.searchParams.delete('lang');

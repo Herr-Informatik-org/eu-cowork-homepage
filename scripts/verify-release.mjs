@@ -34,6 +34,33 @@ for (const prefix of prefixes) {
   }
 }
 
+// Check the raw response, including links that must work without JavaScript.
+const titles = new Set(), descriptions = new Set();
+function verifySearch(head, html, route, local) {
+  const title = head.match(/<title[^>]*>([^<]+)<\/title>/)?.[1].trim();
+  const description = head.match(/<meta name="description" content="([^"]+)"/)?.[1].trim();
+  assert(title && !titles.has(title), 'Missing or repeated title: ' + route);
+  assert(description && !descriptions.has(description), 'Missing or repeated description: ' + route);
+  titles.add(title);
+  descriptions.add(description);
+  assert(head.includes('rel="canonical" href="https://kisuno.ai' + route + '"'), 'Wrong canonical: ' + route);
+  assert(!head.includes('content="noindex'), 'Private preview: ' + route);
+  const alternates = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="https:\/\/kisuno\.ai([^"]+)"/g)];
+  assert.equal(alternates.length, prefixes.length + 1, 'Missing or duplicate translation: ' + route);
+  for (const prefix of [...prefixes, 'x-default']) {
+    const lang = prefix === 'x-default' ? prefix : prefix.slice(1) || 'de';
+    const alternate = (lang === 'x-default' ? '' : prefix) + (local === '/' ? '' : local) || '/';
+    assert(paths.has(alternate) && alternates.some(m => m[1] === lang && m[2] === alternate),
+      'Wrong ' + lang + ' translation: ' + route);
+  }
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]+?)<\/script>/g)];
+  assert(blocks.length, 'Missing structured data: ' + route);
+  for (const block of blocks) {
+    const data = JSON.parse(block[1]);
+    assert(data['@context'] && (data['@type'] || data['@graph']?.length), 'Invalid structured data: ' + route);
+  }
+}
+
 let count = 0;
 for (const route of paths) {
   // The separate reference manual has its own build and sitemap.
@@ -46,12 +73,6 @@ for (const route of paths) {
   if (!legacy) {
     const page = local.slice(1) || 'index';
     assert(original.includes('data-page="' + page + '"') && original.includes('k-language.js'), 'Outdated page: ' + file);
-    assert(original.includes('rel="canonical" href="https://kisuno.ai' + route + '"'), 'Wrong canonical: ' + file);
-    assert(!original.includes('content="noindex'), 'Private preview: ' + file);
-    for (const prefix of prefixes) {
-      const alternate = prefix + (local === '/' ? '' : local) || '/';
-      assert(paths.has(alternate), 'Missing language version: ' + alternate);
-    }
   }
   let html = original;
   if (sync && !legacy && !html.includes('googletagmanager.com/gtag/js') && !html.includes(insights)) {
@@ -59,13 +80,14 @@ for (const route of paths) {
     saved.push([file,html]);
   }
   const head = html.split('</head>')[0];
+  verifySearch(head, html, route, local);
   for (const part of [google, "gtag('config', '" + measurement + "')", insights]) {
     assert(head.includes(part) && html.split(part).length === 2, 'Missing or duplicate tag on ' + route + ' (' + part + ')');
   }
   count++;
 }
 for (const [file,html] of saved) writeFileSync(file,html);
-console.log('Kisuno release verified across five languages. Google Ads and Vercel Web Analytics on ' + count + ' pages. Updated ' + saved.length + '.');
+console.log('Metadata, translations and structured data verified across five languages. Google Ads and Vercel Web Analytics on ' + count + ' pages. Updated ' + saved.length + '.');
 
 // Only public resources go into Vercel's static output. The API functions are
 // deployed separately from api/ by Vercel.

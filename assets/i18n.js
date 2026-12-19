@@ -2,10 +2,8 @@
    kisuno.ai Sprach-Laufzeit.
 
    Aufgaben:
-   1. Sprachwahl beim ersten Besuch: gespeicherte Wahl -> Browsersprache ->
-      IP-Land (/api/locale, ohne Geolocation-Freigabe) -> Englisch.
-      Das Ergebnis landet in localStorage('kisuno_lang'), wo die
-      React-Komponenten der .dc-Seiten es beim Mounten lesen.
+   1. Jede Sprachfassung hat eine feste URL. Der Pfad und eine explizite
+      Sprachwahl bestimmen, welche Fassung geladen wird.
    2. Statische Seiten: Elemente mit [data-i18n] werden beim Sprachwechsel
       aus dem Woerterbuch ersetzt. Deutsch ist die Inline-Fassung im Markup
       und wird beim ersten Durchlauf als Original gesichert. Seiteninhalte
@@ -300,33 +298,6 @@
     try { localStorage.setItem(KEY, l); } catch (e) {}
   }
 
-  /* Sprachwunsch fuer die deutschen Wurzelpfade, in dieser Reihenfolge: ein
-     ausdrueckliches ?lang=xx in der Adresse (so verlinkt die neue Website,
-     etwa "Offerte anfragen" auf /preise), dann die Wahl, die die neue Website
-     unter 'kisuno.language.v1' speichert, zuletzt der eigene Speicher. Ohne
-     die ersten beiden landete, wer auf der neuen Seite Deutsch gewaehlt hat,
-     hier wegen eines alten Eintrags oder der Browsersprache auf Englisch. */
-  function preferred() {
-    try {
-      var q = String(new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase();
-      if (SUPPORTED.indexOf(q) >= 0) return q;
-      var v = localStorage.getItem('kisuno.language.v1');
-      if (SUPPORTED.indexOf(v) >= 0) return v;
-    } catch (e) {}
-    return stored();
-  }
-
-  function fromBrowser() {
-    var list = (navigator.languages && navigator.languages.length)
-      ? navigator.languages
-      : [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) {
-      var primary = String(list[i] || '').slice(0, 2).toLowerCase();
-      if (SUPPORTED.indexOf(primary) >= 0) return primary;
-    }
-    return null;
-  }
-
   function setLang(l) {
     if (SUPPORTED.indexOf(l) < 0) l = 'en';
     persist(l);
@@ -362,57 +333,21 @@
     return base === '/' ? '/' + l : '/' + l + base;
   }
 
-  /* Suchmaschinen duerfen nie umgeleitet werden: sie sollen genau die Sprache
-     sehen, die sie angefragt haben. Sonst landet die franzoesische Fassung
-     unter der deutschen Adresse im Index, oder die deutsche Startseite
-     verschwindet daraus. Seit 15.12.2026 auch die Pruefwerkzeuge von Google
-     (Google-InspectionTool, GoogleOther: ohne "bot" im Namen) und die Abrufer
-     der KI-Dienste (ChatGPT-User, Claude-User, Perplexity-User und andere).
-     Bewusst die genauen Kennungen und nicht "claude" oder "google" allein:
-     Browser wie der in der Claude-App tragen "Claude/" in der Kennung, und
-     dort sitzen Menschen, die ihre Sprachwahl behalten sollen. */
-  function isCrawler() {
-    return /bot|crawl|spider|slurp|bingpreview|google-inspectiontool|googleother|google-extended|chatgpt-user|claude-user|claude-web|perplexity-user|mistralai-user|cohere-ai|meta-external|facebookexternalhit|embedly|quora link preview|showyoubot|outbrain|pinterest|vkshare|w3c_validator|whatsapp|telegram|lighthouse|headlesschrome/i
-      .test(navigator.userAgent || '');
-  }
-
+  // Keep the locale in sync with the old navigation and waitlist form.
   var urlLang = langFromPath(location.pathname);
-  var current;
-
-  if (urlLang !== 'de') {
-    // Die Adresse ist eindeutig; sie gilt und wird auch fuer den naechsten
-    // Besuch gemerkt.
-    current = urlLang;
-    persist(current);
-  } else {
-    var choice = preferred();
-    current = 'de';
-    // Deutsch ist gewaehlt: auch so merken, damit die Seite selbst (sie liest
-    // denselben Speicher) nicht mit einer alten Wahl in Englisch aufbaut.
-    if (choice === 'de' && stored() !== 'de') persist('de');
-    if (!isCrawler()) {
-      if (choice && choice !== 'de') {
-        location.replace(urlForLang(choice, location.pathname) + location.search + location.hash);
-      } else if (!choice) {
-        var guess = fromBrowser();
-        if (guess && guess !== 'de') {
-          persist(guess);
-          location.replace(urlForLang(guess, location.pathname) + location.search + location.hash);
-        } else if (!guess && typeof fetch === 'function') {
-          // Browsersprache passt zu keiner unserer Fassungen: das Land aus der
-          // Anfrage entscheidet. Ohne Freigabe, nur aus der IP-Adresse.
-          fetch('/api/locale').then(function (r) {
-            return r.ok ? r.json() : null;
-          }).then(function (d) {
-            if (d && SUPPORTED.indexOf(d.lang) >= 0 && d.lang !== 'de') {
-              persist(d.lang);
-              location.replace(urlForLang(d.lang, location.pathname) + location.search + location.hash);
-            }
-          }).catch(function () {});
-        }
-      }
-    }
+  var current = urlLang;
+  var explicit = new URLSearchParams(location.search).get('lang');
+  if (explicit && SUPPORTED.indexOf(explicit) >= 0 && explicit !== current) {
+    var destination = new URL(location.href);
+    destination.pathname = urlForLang(explicit, location.pathname);
+    destination.searchParams.delete('lang');
+    location.replace(destination.href);
+  } else if (explicit) {
+    var here = new URL(location.href);
+    here.searchParams.delete('lang');
+    history.replaceState(history.state, '', here.href);
   }
+  persist(current);
   document.documentElement.lang = current;
 
   /* ------------------------- Verweise nachziehen -------------------------
