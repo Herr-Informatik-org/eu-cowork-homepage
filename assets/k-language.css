@@ -144,44 +144,39 @@ html:not(:lang(de)) .portable .hi-tasks{height:11.1%}
 .locale-picker[open]>summary{background:color-mix(in srgb,currentColor 7%,transparent)}
 .locale-picker summary:active{transform:scale(.96)}
 .lang-list{display:grid;position:absolute;right:-8px;top:calc(100% + 9px);width:max-content;min-width:198px;max-width:min(290px,calc(100vw - 20px));padding:7px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 22px #081c3a10,0 18px 54px #081c3a18;z-index:80}
+.topbar.is-fixed .lang-list{top:calc(100% + 19px)}
 .locale-picker[open]>.lang-list{animation:lang-show .19s var(--ease-out) both;transform-origin:90% 0}
 @keyframes lang-show{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .lang-list>a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 13px;min-height:42px;font:480 14px/1.35 var(--sans);border-radius:12px}
 .lang-list>[aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
-.lang-list>[data-language=auto]{border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:5px;padding-top:12px;color:var(--sub);font-size:13px}
 :root[data-theme=dark] .lang-list{background:#102139;color:#f7faff;border-color:#31475e;box-shadow:0 9px 34px #0004}
 :root[data-theme=dark] .lang-list>[aria-current]{color:#90bdff;background:#20416b73}
-:root[data-theme=dark] .lang-list>[data-language=auto]{border-color:#31475e;color:#c0d1e8}
 @media (hover:hover) and (pointer:fine){.locale-picker summary:hover,.lang-list a:hover{background:color-mix(in srgb,currentColor 6%,transparent)}}
 @media(prefers-reduced-motion:reduce){.locale-picker *{transition:none!important;animation:none!important}}
-html[data-page] .new-round .nav-end{gap:clamp(7px,1vw,17px)}
-html[data-page] .topbar .locale-picker{margin-right:-7px}
-html[data-page] .topbar .appearance{margin-right:-2px}
+html[data-page] .new-round .nav-end{gap:clamp(7px,.6vw,10px)}
+html[data-page] .topbar .appearance{margin-right:0}
 html[data-page] .topbar .direct-link[aria-current]{color:var(--accent)}
 html[data-page] .topbar .top-row:has(.locale-picker[open])>.nav-end{z-index:12;position:relative}
 html[data-page] .review-ctl.solo-motion{display:none}
 html[data-page] .try-kisuno .review-ctl.solo-motion{display:flex;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;margin:0;padding:0;z-index:20}
 @media(min-width:961px){
- html[data-page] .new-round .top-row{grid-template-columns:minmax(136px,.85fr) auto minmax(max-content,1.15fr);column-gap:16px}
- html[data-page] .new-round .topbar nav{gap:clamp(15px,1.68vw,28px)}
+ html[data-page] .new-round .top-row{grid-template-columns:minmax(136px,.8fr) auto minmax(max-content,1.2fr);column-gap:16px}
+ html[data-page] .new-round .topbar nav{gap:clamp(18px,2vw,32px)}
  html[data-page] .new-round .nav-end .btn{white-space:nowrap}
  html[data-page] .new-round .menu .menu-grid{grid-template-columns:minmax(0,1fr) 253px}
  html[data-page] .new-round .menu-row small{line-height:1.33;white-space:normal}
 }
 @media(min-width:961px) and (max-width:1260px){
- html[data-page] .new-round .nav-end .git-link span{display:none}
  html[data-page] .new-round .top-row{grid-template-columns:auto 1fr auto;gap:14px}
  html[data-page] .new-round .top-row>nav{justify-self:center}
  html[data-page] .new-round .top-row .nav-end{gap:7px}
  html[data-page] .new-round .top-row .nav-end .btn{padding-inline:14px}
 }
 @media(min-width:961px) and (max-width:1100px){
- html[data-page] .new-round .nav-end .git-link{display:none}
  html[data-page] .new-round .topbar nav{gap:14px;font-size:13.5px}
 }
 @media(max-width:960px){
  html[data-page] .topbar .nav-end{gap:5px}
- html[data-page] .topbar .locale-picker{margin-right:0}
  html[data-page] .topbar .locale-picker summary{min-width:36px;min-height:40px}
  html[data-page] .topbar .git-link{display:none}
  .lang-list{right:-110px}

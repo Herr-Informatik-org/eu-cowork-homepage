@@ -68,9 +68,8 @@
    const choices=[...chooser.querySelectorAll('[data-language]')];
    const links=()=>{
       for(const link of choices){
-       const l=link.dataset.language,code=l==='auto'?fromBrowser():l,url=route(code,true);
-       if(l==='auto')url.searchParams.set('lang','auto');
-       else if(code==='de'&&(fromBrowser()!=='de'||lang!=='de'))url.searchParams.set('lang','de');
+       const code=link.dataset.language,url=route(code,true);
+       if(code==='de'&&(fromBrowser()!=='de'||lang!=='de'))url.searchParams.set('lang','de');
        link.href=url.href;
       }
    };
@@ -95,7 +94,7 @@
      links();
      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
      const l=a.dataset.language;set(l);chooser.open=false;
-     if((l===lang&&get()===l)||(l==='auto'&&fromBrowser()===lang)){
+     if(l===lang&&get()===l){
        e.preventDefault();summary.focus();
        const here=new URL(location.href);here.searchParams.delete('lang');
        try{history.replaceState(history.state,'',here.href)}catch{}
