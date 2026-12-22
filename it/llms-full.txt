@@ -69,13 +69,13 @@ Kisuno è sviluppato in Rust e usa PostgreSQL come database. È prevista la pubb
 Guida rapida
 Kisuno nella pratica
 Amministrazione comunale · Verificare le decisioni e le scadenze
-La cancelleria confronta una decisione sul passaggio pedonale con due piani. Kisuno individua l’incarico aperto e il visto mancante.
+Kisuno aiuta la cancelleria a ritrovare l’incarico per il passaggio pedonale e a verificare a quale piano manca il visto.
 https://kisuno.ai/it/gemeinde
 Amministrazione ospedaliera · Organizzare l’ingresso del personale
-Kisuno verifica i diritti di accesso alle due sedi e propone un orario per la visita compatibile con la formazione obbligatoria.
+Kisuno segnala alle risorse umane un permesso mancante e una sovrapposizione tra la visita della seconda sede e la formazione obbligatoria.
 https://kisuno.ai/it/spital
 Riciclaggio · Confrontare pesature e contratti
-Kisuno trova il prezzo concordato per ciascuna dimensione della benna. La contabilità controlla le differenze prima di inviare la fattura.
+Un’impresa svizzera di riciclaggio usa Kisuno per confrontare la tariffa in Abacus con il bollettino di pesata e il contratto del cliente.
 https://kisuno.ai/it/recycling
 Leggi l’esempio
 Altri settori nel blog
@@ -148,15 +148,10 @@ Prima dell’utilizzo Per avere un quadro completo occorre verificare anche le a
 https://kisuno.ai/it/gemeinde
 
 Seguire le decisioni del Municipio con Kisuno
-Dopo la seduta, la cancelleria riporta le decisioni del verbale nell’elenco degli incarichi aperti. Kisuno confronta le scadenze con le attività esistenti e segnala i permessi mancanti.
+In un comune svizzero la squadra comunale deve rifare le strisce pedonali davanti alla scuola. Esaminando la decisione del Municipio con Kisuno, la cancelleria trova un incarico già aperto per lo stesso lavoro. Può aggiornarlo e chiedere conferma della posizione all’ufficio tecnico.
 Vai alla procedura
-Configurazione prevista
-Persone 20–40 persone
-Hosting Server del comune
-Modelli IA DeepSeek Flash in Svizzera
-Fonti Verbali, registro dei piani, incarichi aperti
 Verifica del piano per il passaggio pedonale davanti alla scuola
-Il Municipio decide di rifare le strisce pedonali davanti alla scuola entro fine maggio. Nel frattempo è arrivato un nuovo piano. Prima di trasmettere l’incarico, la cancelleria verifica la posizione approvata.
+Il Municipio ha fissato la scadenza al 31 maggio. Il registro contiene due piani e il più recente sposta il passaggio. Prima dell’inizio dei lavori la cancelleria verifica quale piano ha ottenuto il visto dell’ufficio tecnico.
 Verbale · Punto 4 Separare scadenza e condizione
 La segnaletica va rinnovata entro il 31 maggio. Prima occorre il visto dell’ufficio tecnico. La cancelleria chiede di indicare separatamente data, condizione e fonte.
 Registro dei piani · Revisione B Individuare il visto mancante
@@ -170,12 +165,16 @@ Domanda nella chat del team
 Confronta il punto 4 con il registro dei piani e gli incarichi aperti. Quale revisione è approvata? Cita le fonti e segnala eventuali doppioni.
 Risposta con fonti
 W-18 è già aperto. Il punto 4 fissa il termine al 31 maggio. Nel registro risulta approvata solo la revisione A. L’ufficio tecnico deve confermare la nuova posizione indicata nella B.
-Collaborazione con accessi distinti
-Alla cancelleria occorre tutto il verbale per controllare condizioni e scadenze. Alla squadra comunale bastano il piano approvato e l’incarico. Inoltrare il verbale completo renderebbe visibili anche gli altri temi della seduta.
-Con Kisuno la cancelleria conserva nello stesso progetto le verifiche e le risposte dell’ufficio tecnico. Il comune usa il proprio server. Il servizio informatico sceglie le cartelle consultabili, il modello per le richieste e il momento in cui installare gli aggiornamenti.
+Collaborazione tra cancelleria e squadra comunale
+Alla squadra comunale servono la posizione del passaggio e la scadenza. Il verbale contiene anche temi riservati al Municipio e alla cancelleria. Inviare tutto il documento renderebbe visibili anche questi temi.
+In Kisuno la cancelleria può conservare le risposte dell’ufficio tecnico insieme alla decisione. Una volta approvato il piano, la squadra riceve il documento con l’incarico aggiornato. La cancelleria può risalire in seguito ai motivi delle istruzioni date.
+Configurazione prevista
+Persone 20–40 persone
+Hosting Server del comune
+Modelli IA DeepSeek Flash in Svizzera
+Fonti Verbali, registro dei piani, incarichi aperti
 Accesso della cancelleria, dell’ufficio tecnico e della squadra comunale
-Hosting e modelli
-L’ufficio tecnico condivide con la cancelleria un estratto del registro dei piani. Solo i servizi competenti possono consultare le bozze e il verbale completo.
+Il comune usa Kisuno sul proprio server. Il servizio informatico stabilisce le cartelle consultabili da ogni ufficio. Per questa verifica l’ufficio tecnico fornisce alla cancelleria un estratto del registro dei piani.
 Ruolo Sede del modello Dati autorizzati
 Ruolo Cancelleria
 Sede del modello Svizzera
@@ -186,6 +185,7 @@ Dati autorizzati Registro dei piani e incarico W-18
 Ruolo Squadra comunale
 Sede del modello Svizzera
 Dati autorizzati Estratto approvato dell’incarico
+Hosting e modelli
 Controllo prima della consegna
 La cancelleria deposita l’estratto approvato in un progetto separato. Prima della consegna verifica con un account della squadra che la ricerca escluda l’archivio del Municipio e le bozze dei piani.
 Proiezione per il primo mese Verifica di 36 decisioni comunali
@@ -204,33 +204,13 @@ Contesto del settore · BFU ↗
 https://kisuno.ai/it/spital
 
 Preparare l’ingresso di nuovi dipendenti in ospedale con Kisuno
-Prima del primo giorno di lavoro, risorse umane, informatica e reception devono coordinare gli accessi e gli incontri introduttivi. Kisuno verifica i requisiti di ogni sede e segnala le autorizzazioni mancanti.
+In un ospedale svizzero una nuova collaboratrice lavora in due sedi già nella prima settimana. Il badge è stato ordinato, ma manca il permesso per il secondo edificio. Confrontando i dati in Kisuno, le risorse umane vedono a quale direzione il servizio informatico deve chiedere il permesso prima del primo turno.
 Vai alla procedura
-Configurazione prevista
-Persone 50–80 persone
-Hosting Kisuno nel Canton Argovia
-Modelli IA Solo DeepSeek Flash in Svizzera
-Fonti Lista d’ingresso, matrice dei ruoli, calendario di formazione
-Coordinamento tra i tre servizi
-Per chi lavora in due sedi, la voce «badge ordinato» conferma solo che la reception ha chiesto la tessera. La direzione della seconda sede deve ancora approvare l’accesso. In caso di cambiamento all’ultimo momento, l’informatica rischia di scoprirlo il giorno dell’arrivo.
-L’ospedale vuole assegnare a ogni attività un responsabile e una scadenza. Con Kisuno i tre servizi seguono la stessa pratica tramite un numero comune. La reception può spostare la visita senza aprire il fascicolo personale.
-Modelli di IA in Svizzera per la gestione del personale
-Hosting e modelli
-In un piccolo gruppo la funzione, la sede e la data di inizio possono identificare una persona. L’ospedale ammette quindi solo modelli in Svizzera. Usa DeepSeek Flash ed esclude il passaggio a un servizio estero anche in caso di guasto.
-Ruolo Sede del modello Dati autorizzati
-Ruolo Personale
-Sede del modello Svizzera
-Dati autorizzati Lista degli ingressi per numero
-Ruolo Informatica
-Sede del modello Svizzera
-Dati autorizzati Matrice dei ruoli e richieste approvate
-Ruolo Reception
-Sede del modello Svizzera
-Dati autorizzati Stato dei badge e orari
-Informazioni disponibili per ciascun servizio
-Nomi e contratti restano nel sistema del personale. L’informatica vede le funzioni e le autorizzazioni. La reception consulta lo stato dei badge e gli appuntamenti. La procedura non prevede collegamenti con le cartelle dei pazienti.
+Verifica degli accessi alle due sedi
+La reception ha già spuntato l’ordine del badge. Nell’elenco del servizio informatico figura solo il primo edificio. Controllando separatamente i due elenchi si rischia di scoprire il problema solo all’arrivo nella seconda sede.
+Le risorse umane raggruppano le attività delle due sedi in Kisuno sotto un unico numero di pratica. L’informatica sa a quale direzione rivolgersi. La reception può organizzare la visita tenendo conto della formazione. Entrambi i servizi lavorano senza aprire il fascicolo personale.
 Controllo degli accessi e degli orari prima dell’inizio del lavoro
-Una nuova collaboratrice inizia lunedì alla reception dell’edificio A. Mercoledì è prevista la prima giornata nell’edificio B. Le risorse umane preparano i due turni con la pratica E-24.
+La collaboratrice inizia lunedì alla reception dell’edificio A e lavora mercoledì nell’edificio B. Con il numero E-24 le risorse umane verificano insieme all’informatica e alla reception gli accessi e gli appuntamenti della prima settimana.
 Personale · Pratica E-24 Verificare i turni nelle due sedi
 Il personale indica data di ingresso, mansione e sedi. Kisuno le confronta con la lista. Il nome resta nel gestionale del personale. Nel progetto basta E-24.
 Informatica · Matrice, riga 12 Richiedere l’accesso all’edificio B
@@ -250,6 +230,26 @@ Permessi per la reception · Riga 12
 Sede Profilo Consenso
 Sede A Reception Ruolo standard
 Sede B Reception Direzione locale
+Configurazione prevista
+Persone 50–80 persone
+Hosting Kisuno nel Canton Argovia
+Modelli IA Solo DeepSeek Flash in Svizzera
+Fonti Lista d’ingresso, matrice dei ruoli, calendario di formazione
+Modelli di IA in Svizzera per la gestione del personale
+In un piccolo gruppo la funzione, la sede e la data di inizio possono identificare una persona. L’ospedale ammette quindi solo modelli in Svizzera. Usa DeepSeek Flash ed esclude il passaggio a un servizio estero anche in caso di guasto.
+Ruolo Sede del modello Dati autorizzati
+Ruolo Personale
+Sede del modello Svizzera
+Dati autorizzati Lista degli ingressi per numero
+Ruolo Informatica
+Sede del modello Svizzera
+Dati autorizzati Matrice dei ruoli e richieste approvate
+Ruolo Reception
+Sede del modello Svizzera
+Dati autorizzati Stato dei badge e orari
+Hosting e modelli
+Informazioni disponibili per ciascun servizio
+Nomi e contratti restano nel sistema del personale. L’informatica vede le funzioni e le autorizzazioni. La reception consulta lo stato dei badge e gli appuntamenti. La procedura non prevede collegamenti con le cartelle dei pazienti.
 Proiezione per il primo mese Preparazione di 24 ingressi
 Il numero di pratiche, la loro distribuzione e i tempi sono stime. Il tempo con Kisuno include la verifica del personale.
 Ingressi con accesso confermato a tutte le sedi 19
@@ -266,18 +266,14 @@ Contesto del settore · Kantonsspital Baden ↗
 https://kisuno.ai/it/recycling
 
 Verificare le fatture di un’impresa di riciclaggio con Kisuno
-Il prezzo di una tonnellata di legno usato varia secondo il cliente e il volume della benna. Kisuno associa ogni bollettino di pesata al contratto in vigore e segnala le differenze nella bozza di fattura di Abacus.
+Un’impresa svizzera di riciclaggio usa Kisuno per verificare le tariffe alla pesa. Prima il personale doveva consultare diversi listini per ogni consegna. Oggi trova nella chat il prezzo concordato per tonnellata e la relativa riga del contratto. La contabilità può correggere un errore prima di inviare la fattura.
 Vai alla procedura
-Configurazione prevista
-Persone 15–30 persone
-Hosting Kisuno nel Canton Argovia
-Modelli IA DeepSeek Flash in Svizzera, Claude nell’UE per lo sviluppo
-Fonti Bollettini di pesata, contratti, Abacus
-La tariffa in vigore alla data della consegna
-La pesa registra il materiale e il peso. Per la fattura servono anche il volume della benna e il listino del cliente. Se il contratto cambia tra la consegna e la fatturazione, usare l’ultima versione può portare a un importo errato.
-La contabilità doveva cercare l’accordo nella cartella del cliente e contattare la logistica in caso di dubbi. Con Kisuno i due servizi possono verificare la stessa riga del contratto e la data di validità. Il chiarimento rimane nella chat insieme al bollettino e permette di ricostruire l’importo in caso di reclamo.
+Consultare la tariffa del cliente alla pesa
+Due camion che consegnano legno usato uno dopo l’altro possono pagare tariffe diverse. Molti clienti hanno accordi individuali e in alcuni casi conta anche il volume della benna. Un prezzo preso dal listino sbagliato passava facilmente inosservato perché il peso e il calcolo erano corretti.
+Per l’impresa era essenziale poter risalire al contratto per ogni prezzo. Abbiamo organizzato i listini in Kisuno in modo da poter cercare per cliente, materiale e data di consegna. Le vecchie versioni restano disponibili in caso di reclamo.
+Se sul bollettino manca il volume della benna, la contabilità chiede un chiarimento alla logistica nella stessa chat. La logistica controlla l’ordine di trasporto. La risposta rimane con il bollettino e chi riprende la pratica evita una seconda ricerca.
 Confronto tra bollettino di pesata, contratto e fattura
-Il 12 novembre il cliente K-17 consegna legno usato in una benna da 6 m³. Prima di inviare la fattura la contabilità verifica la tariffa applicata da Abacus.
+Il 12 novembre il cliente K-17 consegna una benna di legno usato. La bozza della fattura in Abacus indica CHF 140 per tonnellata. È una tariffa concordata con questo cliente, ma solo per le benne più piccole.
 Bollettino di pesata · 12 novembre Separare peso e volume
 Il bollettino di K-17 indica 2,4 tonnellate di legno usato in una benna da 6 m³. Il volume determina la fascia di prezzo e il peso netto serve a calcolare l’importo. Se il volume manca, la logistica lo verifica.
 Contratto K-17 · Pagina 3 Trovare la tariffa alla consegna
@@ -288,13 +284,17 @@ Meno di 5 m³ 140 336.00
 Da 5 a meno di 10 m³ 128 307.20
 Da 10 m³ 115 276.00
 Abacus · Bozza di fattura Controllare gli scostamenti
-La bozza applica ancora CHF 140 per tonnellata, ossia CHF 336.00 per 2,4 tonnellate. Il contratto dà CHF 307.20. La contabilità controlla la differenza di CHF 28.80 e corregge la bozza in Abacus. Il trasporto resta una voce separata.
+A CHF 140 per tonnellata la bozza indica CHF 336.00 per 2,4 tonnellate di legno. La tariffa concordata dà CHF 307.20. La contabilità verifica la riga del contratto e riduce l’importo di CHF 28.80 in Abacus. Il costo del trasporto rimane invariato.
 Domanda nella chat del team
 Quale tariffa si applica a K-17 il 12 novembre per 6 m³ di legno usato e 2,4 t? Indica versione, pagina, calcolo e differenza dalla bozza di Abacus. Segnala i dati mancanti.
 Risposta con fonti
 Contratto K-17, valido dal 1° ottobre, pagina 3. Con 6 m³ vale la fascia intermedia. 2,4 t × CHF 128 = CHF 307.20. La bozza da CHF 336.00 supera il dovuto di CHF 28.80.
+Configurazione prevista
+Persone 15–30 persone
+Hosting Kisuno nel Canton Argovia
+Modelli IA DeepSeek Flash in Svizzera, Claude nell’UE per lo sviluppo
+Fonti Bollettini di pesata, contratti, Abacus
 Accesso ai contratti e ad Abacus in Svizzera
-Hosting e modelli
 I contratti contengono sconti riservati ai singoli clienti. Solo DeepSeek Flash in Svizzera elabora queste richieste. La contabilità mette a disposizione un estratto di Abacus in sola lettura. La logistica consulta le clausole e le pesature pertinenti. Solo la contabilità modifica le fatture in Abacus.
 Ruolo Sede del modello Dati autorizzati
 Ruolo Logistica
@@ -306,6 +306,7 @@ Dati autorizzati Contratti ed export Abacus in sola lettura
 Ruolo Sviluppo
 Sede del modello UE
 Dati autorizzati File di test senza accesso a ERP e contratti
+Hosting e modelli
 Uso di Claude per sviluppare il programma di importazione
 Gli sviluppatori usano Claude in un ambiente separato nell’UE per scrivere e verificare il programma di importazione. Se una nuova pesa restituisce chilogrammi, Claude aiuta a creare un test che verifichi la conversione di 2 400 kg in 2,4 tonnellate. Bastano file di prova. L’ambiente non ha collegamenti con Abacus o con le cartelle dei clienti.
 Un secondo test controlla che un valore già in tonnellate rimanga invariato. La contabilità può utilizzare il programma verificato in Svizzera senza inviare bollettini a Claude.
@@ -314,7 +315,7 @@ Il numero di pratiche, la loro distribuzione e i tempi sono stime. Il tempo con 
 Bollettini con tariffa certa 450
 Richieste sul volume della benna 18
 Consegne con versione del contratto da chiarire 12
-La contabilità potrebbe controllare direttamente 450 tariffe. Per le altre 30 servirebbe un chiarimento. Per valutare il beneficio si possono rilevare i tempi di ricerca per bollettino e le fatture corrette dopo l’invio.
+La contabilità potrebbe controllare direttamente 450 tariffe. La logistica dovrebbe confermare il volume di 18 benne. Per le altre 12 consegne servirebbe una verifica della versione del contratto. Per misurare il tasso di errore la contabilità registra separatamente le fatture corrette dopo l’invio per una tariffa errata.
 Gestione manuale (6 min per pratica) 48 h
 Gestione con Kisuno (2 min per pratica) 16 h
 Configurazione e formazione 6 h

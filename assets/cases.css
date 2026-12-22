@@ -1,5 +1,5 @@
 /* Practice reports share the site's colour tokens and header. */
-.wrap.case-page{max-width:1160px;padding-top:calc(var(--nav) + clamp(38px,4.4vw,72px));overflow-wrap:anywhere}
+.wrap.case-page{--section-space:clamp(48px,6.5vw,90px);max-width:1160px;padding-top:calc(var(--nav) + clamp(38px,4.4vw,72px));overflow-wrap:anywhere}
 .report-intro,.report-section{display:grid;align-items:start;gap:clamp(32px,5.6vw,88px)}
 
 .report-intro{
@@ -20,9 +20,9 @@
 .report-intro p{font-size:clamp(18px,1.44vw,21px);line-height:1.55;letter-spacing:-.018em;text-wrap:pretty}
 .report-intro figure{align-self:stretch;position:relative;min-height:362px}
 .report-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
-.report-intro .textlink,.report-section .textlink{margin-top:22px;display:inline-flex;align-items:center;gap:9px;font-size:16px;white-space:normal}
+.report-intro .textlink{margin-top:22px;display:inline-flex;align-items:center;gap:9px;font-size:16px;white-space:normal}
 .case-page :is(.textlink,button) svg,.report-facts svg{width:19px;height:19px;flex:none}
-.report-facts{margin:clamp(32px,4vw,62px) 0 clamp(44px,6vw,82px);padding:26px 32px 30px;border-radius:20px;background:var(--muted)}
+.report-facts{margin-top:var(--section-space);padding:26px 32px 30px;border-radius:20px;background:var(--muted)}
 .case-page .report-facts h2{color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.032em;margin-bottom:23px}
 .report-facts dl{display:grid;grid-template-columns:.84fr 1fr 1.28fr 1.42fr}
 .report-facts dl>div{padding-inline:clamp(16px,2vw,34px);border-left:1px solid var(--line)}
@@ -31,7 +31,7 @@
 .report-facts dt{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:14px;font-weight:500;margin-bottom:8px}
 .report-facts svg{color:var(--accent)}
 .report-facts dd{font-size:16px;letter-spacing:-.018em;font-weight:510;line-height:1.45}
-.report-section{grid-template-columns:minmax(0,.78fr) minmax(0,1.55fr);padding-block:clamp(42px,5.3vw,85px);border-top:1px solid var(--line)}
+.report-section{grid-template-columns:minmax(0,.78fr) minmax(0,1.55fr);margin-top:var(--section-space)}
 .case-page .report-section h2{font-size:clamp(31px,2.75vw,43px);text-wrap:balance;line-height:1.12;letter-spacing:-.048em;hyphens:auto}
 .report-heading span+h2{margin-top:12px}
 .report-section p,.report-steps p{font-size:clamp(16px,1.31vw,19px);line-height:1.64;color:var(--sub);letter-spacing:-.012em;text-wrap:pretty}
@@ -43,14 +43,17 @@
 .report-steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;display:grid;place-items:center;border-radius:50%;width:38px;height:38px;color:var(--accent);background:var(--muted);font:500 13px var(--mono)}
 .report-steps li:not(:last-child):after{content:'';position:absolute;left:19px;width:1px;background:var(--line);top:47px;bottom:-24px}
 .report-steps small{font-size:14px}
-.report-chat,.access-map{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.3vw,34px)}
-.report-chat{margin-top:36px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--paper)),var(--paper) 66%)}
+.report-chat{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.3vw,34px);margin-top:36px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--paper)),var(--paper) 66%)}
 .report-chat>div{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .report-chat :is(strong,button){display:flex;align-items:center;gap:8px;font-size:14px;font-weight:560}
 .report-chat button{color:var(--accent);min-height:36px}
-.report-chat blockquote{font-size:17px;line-height:1.54;letter-spacing:-.012em;margin:11px 0 24px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.report-chat blockquote{font-size:17px;line-height:1.54;letter-spacing:-.012em;margin:11px 0 28px}
 .report-chat p{margin-top:12px;font-size:17px}
-.access-map{margin:25px 0 34px;padding:15px 22px;background:var(--muted);border:0}
+.access-map{margin:25px 0 34px;padding:15px 22px 10px;background:var(--muted);border-radius:20px}
+.case-page .access-more{padding:0;display:flex;justify-content:flex-end}
+.case-page .access-more .textlink{display:inline-flex;align-items:center;min-height:44px;font-size:14px;gap:7px;text-decoration:none;white-space:normal}
+.case-page .access-more .textlink:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.case-page .access-more .textlink svg{width:16px;height:16px}
 .access-key,.access-line{display:grid;grid-template-columns:1.05fr .35fr .95fr .35fr 1.44fr;align-items:center;gap:8px}
 .access-key{font-size:13px;color:var(--sub);padding-block:6px 14px}
 .access-key span:nth-child(2){grid-column:3}
@@ -64,7 +67,7 @@
 .isolated>svg{color:var(--sub)}
 .report-section .report-ref{font-size:14px;line-height:1.5;margin-top:34px}
 .report-ref a,.report-section button:hover{text-decoration:underline;text-underline-offset:3px}
-.case-page .j-suggestion{margin-top:0}
+.case-page .j-suggestion{margin-top:var(--section-space)}
 @media(min-width:951px){.report-section>div:first-child{position:sticky;top:calc(var(--nav) + 32px)}}
 @media(max-width:950px){
  .report-facts dl{grid-template-columns:1fr 1fr;gap:24px}
@@ -72,7 +75,6 @@
  .report-section{grid-template-columns:minmax(0,1fr);gap:26px}
  .report-intro{gap:18px 28px}
  .report-intro h1{font-size:clamp(32px,4.48vw,43px)}
- .report-section .textlink{margin-top:14px}
 }
 @media(max-width:720px){
  .wrap.case-page{padding-top:calc(var(--nav) + 26px)}
@@ -83,7 +85,7 @@
  [data-page] .case-page .report-intro figure{min-height:0;aspect-ratio:2}
  [data-page=gemeinde] .case-page .report-intro figure{aspect-ratio:2.7}
  .case-page .report-section h2{font-size:clamp(26px,7.4vw,32px)}
- .report-facts{padding:22px;margin-block:24px 38px}
+ .report-facts{padding:22px}
  .report-facts dl{display:block}
  .report-facts dl>div+div{margin-top:14px}
  .report-facts dt{margin:0 0 3px}
@@ -92,16 +94,15 @@
  .report-steps li:before{width:30px;height:30px;font-size:12px}
  .report-steps li:not(:last-child):after{left:15px;top:38px}
  .access-key{display:none}
- .access-line{grid-template-columns:minmax(0,1.15fr) 28px minmax(0,1fr);gap:9px 10px}
- .access-line:first-of-type{border-top:none}
+ .access-line{grid-template-columns:minmax(0,1fr) auto;gap:9px 10px}
  .access-line:nth-child(2){border-top:none}
- .access-line>svg:last-of-type{display:none}
+ .access-line>svg{display:none}
  .access-zone{justify-content:end}
  .access-data{grid-column:1/-1;color:var(--sub);font-size:14px}
- .access-map{margin:25px 0 34px;padding:3px 18px}
+ .access-map{padding:3px 18px 8px}
 }
 @media(max-width:390px){
- .access-line{font-size:14px;grid-template-columns:1fr 18px 1fr;column-gap:5px}
+ .access-line{font-size:14px;column-gap:6px}
 }
 .report-excerpt{margin-top:16px}
 .report-excerpt summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:var(--accent);font-weight:550;font-size:15px;list-style:none}
@@ -140,7 +141,7 @@
 .report-plans>div+div svg{color:var(--sub)}
 .report-plans>div+div svg g path{stroke-dasharray:6 6}
 
-.report-month .case-distribution{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:26px 0;padding-block:24px;border-block:1px solid var(--line)}
+.report-month .case-distribution{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0}
 .case-distribution>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px}
 .case-distribution dd{font-size:clamp(35px,3.1vw,46px);line-height:1;font-weight:540;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
 .case-distribution>div:first-child dd{color:var(--accent)}
@@ -164,7 +165,7 @@
  .report-plans{column-gap:13px}
  .report-plans b{display:block;hyphens:auto}
  .report-plans>div{display:grid;grid-template-rows:1fr auto 1fr}
- .report-month .case-distribution{display:flex;flex-direction:column;gap:14px;padding-block:20px}
+ .report-month .case-distribution{display:flex;flex-direction:column;gap:14px;margin:24px 0}
  .case-distribution>div{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:14px}
  .case-distribution dd{grid-area:1/1;text-align:right;font-size:31px}
  .case-distribution dt{grid-area:1/2}

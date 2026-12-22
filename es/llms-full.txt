@@ -69,13 +69,13 @@ Kisuno está desarrollado en Rust y utiliza PostgreSQL como base de datos. Tenem
 Guía rápida
 Kisuno en la práctica
 Administración municipal · Revisar acuerdos y plazos
-Secretaría compara un acuerdo sobre el paso de peatones con dos planos. Kisuno localiza la orden abierta y señala el permiso pendiente.
+Kisuno ayuda a secretaría a localizar la orden del paso de peatones y a comprobar qué plano sigue pendiente de autorización.
 https://kisuno.ai/es/gemeinde
 Administración hospitalaria · Preparar la incorporación de personal
-Kisuno comprueba los accesos a ambos centros y propone una visita que no coincide con la formación obligatoria.
+Kisuno señala al equipo de personal un acceso pendiente y un conflicto de horario entre la visita al segundo centro y la formación obligatoria.
 https://kisuno.ai/es/spital
 Reciclaje · Contrastar pesajes y contratos
-Kisuno localiza la tarifa por tonelada para cada tamaño de contenedor. Contabilidad revisa las diferencias antes de enviar la factura.
+Una empresa suiza de reciclaje compara con Kisuno la tarifa de Abacus con el tique de pesaje y el contrato del cliente.
 https://kisuno.ai/es/recycling
 Ver el ejemplo
 Más sectores en el blog
@@ -148,15 +148,10 @@ Antes de empezar Para conocer todo el recorrido de los datos hay que revisar tam
 https://kisuno.ai/es/gemeinde
 
 Seguimiento de acuerdos municipales con Kisuno
-Tras cada sesión, secretaría traslada los acuerdos del acta a la lista de tareas pendientes. Kisuno compara los plazos con las órdenes abiertas y señala las autorizaciones que faltan.
+En un municipio suizo, la brigada municipal debe volver a pintar el paso de peatones del colegio. Al revisar el acuerdo con Kisuno, secretaría encuentra una orden abierta para el mismo trabajo. Puede actualizarla y pedir a la oficina técnica que confirme la ubicación.
 Ver el proceso
-Configuración prevista
-Equipo 20–40 personas
-Alojamiento Servidor del ayuntamiento
-Modelos de IA DeepSeek Flash en Suiza
-Fuentes Actas, registro de planos y órdenes abiertas
 Revisión del permiso para el paso de peatones junto al colegio
-El ayuntamiento acuerda renovar las marcas del paso de peatones antes de finales de mayo. Desde entonces ha llegado otro plano. Antes de remitir la orden, secretaría comprueba qué ubicación tiene autorización.
+El ayuntamiento ha fijado el plazo para el 31 de mayo. En el registro hay dos planos y el más reciente desplaza el paso de peatones. Antes de empezar, secretaría debe comprobar qué plano aprobó la oficina técnica.
 Acta · Punto 4 Separar el plazo de la condición
 Hay que renovar las marcas viales antes del 31 de mayo. Primero se necesita el visto bueno de la oficina técnica. Secretaría pide extraer por separado la fecha, la condición y la referencia.
 Registro de planos · Revisión B Localizar la autorización pendiente
@@ -170,12 +165,16 @@ Pregunta en el chat del equipo
 Compara el punto 4 con el registro de planos y las órdenes abiertas. ¿Qué versión está aprobada? Cita las fuentes y señala posibles duplicados.
 Respuesta con referencias
 W-18 sigue abierta. El punto 4 fija el plazo del 31 de mayo. El registro solo recoge la aprobación de la revisión A. La oficina técnica debe confirmar la nueva ubicación de la B.
-Trabajo conjunto con permisos diferenciados
-Secretaría necesita el acta completa para comprobar condiciones y plazos. La brigada municipal solo precisa el plano aprobado y su orden de trabajo. Enviar el acta entera expondría el resto de los asuntos del pleno.
-Con Kisuno, secretaría conserva la revisión y las respuestas de la oficina técnica en un solo proyecto. El ayuntamiento usa su propio servidor. Informática elige las carpetas que se pueden consultar, el modelo que procesa las consultas y cuándo instalar las actualizaciones.
+Coordinación entre secretaría y la brigada municipal
+La brigada necesita saber dónde pintar el paso de peatones y en qué plazo. El acta también contiene asuntos reservados al pleno y a secretaría. Enviar el documento completo daría acceso a esos otros asuntos.
+En Kisuno, secretaría puede guardar las respuestas de la oficina técnica junto al acuerdo. Una vez aprobado el plano, la brigada recibe una copia junto con la orden actualizada. Secretaría puede consultar más adelante los motivos de sus instrucciones.
+Configuración prevista
+Equipo 20–40 personas
+Alojamiento Servidor del ayuntamiento
+Modelos de IA DeepSeek Flash en Suiza
+Fuentes Actas, registro de planos y órdenes abiertas
 Accesos de secretaría, la oficina técnica y la brigada municipal
-Alojamiento y modelos
-La oficina técnica facilita a secretaría un extracto del registro de planos. Solo los servicios competentes pueden ver los borradores y el acta completa.
+El ayuntamiento usa Kisuno en su propio servidor. Informática define las carpetas que puede consultar cada departamento. La oficina técnica facilita a secretaría un extracto del registro de planos para esta revisión.
 Función Ubicación del modelo Datos autorizados
 Función Secretaría
 Ubicación del modelo Suiza
@@ -186,6 +185,7 @@ Datos autorizados Registro de planos y orden W-18
 Función Brigada
 Ubicación del modelo Suiza
 Datos autorizados Extracto aprobado de la orden
+Alojamiento y modelos
 Verificación antes de la entrega
 Secretaría prepara un proyecto aparte con el extracto aprobado. Antes de entregarlo, comprueba con una cuenta de la brigada que el buscador excluya el archivo del ayuntamiento y los borradores.
 Proyección del primer mes Seguimiento de 36 acuerdos municipales
@@ -204,33 +204,13 @@ Contexto del sector · BFU ↗
 https://kisuno.ai/es/spital
 
 Incorporación de personal en el hospital con Kisuno
-Antes del primer día de trabajo, personal, informática y recepción deben coordinar los permisos de acceso y la bienvenida. Kisuno comprueba los requisitos de cada centro e identifica las autorizaciones pendientes.
+Una nueva empleada de un hospital suizo trabajará en dos centros durante su primera semana. Recepción ya ha pedido la tarjeta, pero falta el permiso de acceso al segundo centro. Al revisar los datos en Kisuno, el equipo de personal ve a qué dirección debe acudir informática antes del primer turno.
 Ver el proceso
-Configuración prevista
-Equipo 50–80 personas
-Alojamiento Kisuno en el cantón de Argovia
-Modelos de IA Solo DeepSeek Flash en Suiza
-Fuentes Lista de incorporación, matriz de funciones y calendario
-Coordinación entre los tres departamentos
-Si una persona trabaja en dos centros, la anotación «tarjeta solicitada» solo confirma que recepción ha pedido la tarjeta. El segundo centro aún debe aprobar el acceso. Si se cambia de centro a última hora, informática podría enterarse el primer día de trabajo.
-El hospital necesita un responsable y un plazo para cada tarea. Con Kisuno, los tres equipos siguen la misma referencia. Recepción puede cambiar la hora de la visita sin abrir el expediente laboral.
-Modelos de IA alojados en Suiza para gestionar el personal
-Alojamiento y modelos
-En un equipo pequeño, el puesto, la sede y la fecha de inicio pueden identificar a una persona. El hospital solo admite modelos alojados en Suiza. Utiliza DeepSeek Flash y descarta recurrir a servicios en el extranjero incluso en caso de avería.
-Función Ubicación del modelo Datos autorizados
-Función Personal
-Ubicación del modelo Suiza
-Datos autorizados Lista de incorporaciones por referencia
-Función Informática
-Ubicación del modelo Suiza
-Datos autorizados Matriz y solicitudes aprobadas
-Función Recepción
-Ubicación del modelo Suiza
-Datos autorizados Estado de las tarjetas y horarios
-Información disponible para cada departamento
-Los nombres y contratos permanecen en el sistema de personal. Informática accede a las funciones y permisos. Recepción consulta el estado de las tarjetas y las citas. El procedimiento no requiere conexiones a las historias clínicas.
+Comprobación de los permisos para los dos centros
+Recepción ha marcado como completado el pedido de la tarjeta. En la lista de informática solo figura el primer edificio. Si cada equipo revisa su lista por separado, el problema podría pasar inadvertido hasta el primer turno en el segundo centro.
+El equipo de personal agrupa en Kisuno las tareas de ambos centros bajo una sola referencia. Informática sabe a qué dirección pedir el permiso. Recepción puede organizar la visita teniendo en cuenta la formación. Los dos equipos pueden hacerlo sin abrir el expediente laboral.
 Revisión de accesos y horarios antes de la incorporación
-Una nueva recepcionista empieza el lunes en el edificio A. El miércoles tiene su primer turno en el edificio B. Personal prepara ambos turnos con la referencia E-24.
+La empleada empieza el lunes en la recepción del edificio A y trabaja el miércoles en el edificio B. Con la referencia E-24, personal revisa con informática y recepción los accesos y las citas de la primera semana.
 Personal · Expediente E-24 Verificar los turnos en ambos centros
 Personal indica fecha, puesto y centros. Kisuno los compara con la lista de incorporación. El nombre permanece en el sistema de personal. Para el proyecto basta con E-24.
 Informática · Matriz, fila 12 Solicitar el acceso al edificio B
@@ -250,6 +230,26 @@ Permisos de recepción · Fila 12
 Centro Perfil Permiso
 Centro A Recepción Perfil estándar
 Centro B Recepción Dirección local
+Configuración prevista
+Equipo 50–80 personas
+Alojamiento Kisuno en el cantón de Argovia
+Modelos de IA Solo DeepSeek Flash en Suiza
+Fuentes Lista de incorporación, matriz de funciones y calendario
+Modelos de IA alojados en Suiza para gestionar el personal
+En un equipo pequeño, el puesto, la sede y la fecha de inicio pueden identificar a una persona. El hospital solo admite modelos alojados en Suiza. Utiliza DeepSeek Flash y descarta recurrir a servicios en el extranjero incluso en caso de avería.
+Función Ubicación del modelo Datos autorizados
+Función Personal
+Ubicación del modelo Suiza
+Datos autorizados Lista de incorporaciones por referencia
+Función Informática
+Ubicación del modelo Suiza
+Datos autorizados Matriz y solicitudes aprobadas
+Función Recepción
+Ubicación del modelo Suiza
+Datos autorizados Estado de las tarjetas y horarios
+Alojamiento y modelos
+Información disponible para cada departamento
+Los nombres y contratos permanecen en el sistema de personal. Informática accede a las funciones y permisos. Recepción consulta el estado de las tarjetas y las citas. El procedimiento no requiere conexiones a las historias clínicas.
 Proyección del primer mes Preparación de 24 incorporaciones
 El volumen de trabajo, la distribución de casos y los tiempos son estimaciones. El tiempo con Kisuno incluye la revisión del personal.
 Incorporaciones con acceso confirmado a todos los centros 19
@@ -266,18 +266,14 @@ Contexto del sector · Kantonsspital Baden ↗
 https://kisuno.ai/es/recycling
 
 Revisión de facturas con Kisuno en una empresa de reciclaje
-El precio de una tonelada de madera usada varía según el cliente y el volumen del contenedor. Kisuno busca el contrato vigente para cada tique de pesaje y señala las diferencias en el borrador de Abacus.
+Una empresa suiza de reciclaje usa Kisuno para comprobar las tarifas en la báscula. Antes, el equipo consultaba varias listas de precios con cada entrega. Ahora ve en el chat el precio por tonelada junto a la cláusula del contrato. Contabilidad puede corregir un importe erróneo antes de enviar la factura.
 Ver el proceso
-Configuración prevista
-Equipo 15–30 personas
-Alojamiento Kisuno en el cantón de Argovia
-Modelos de IA DeepSeek Flash en Suiza, Claude en la UE para desarrollo
-Fuentes Tiques de pesaje, contratos, Abacus
-La tarifa vigente el día de la entrega
-La báscula registra el material y el peso. Para facturar también hacen falta el volumen del contenedor y la tarifa particular de cada cliente. Si el contrato cambia entre la entrega y la facturación, aplicar la última versión puede dar un precio incorrecto.
-Contabilidad tenía que buscar el contrato en la carpeta del cliente y llamar a logística para resolver dudas. Con Kisuno ambos equipos consultan la misma fila del contrato y su fecha de entrada en vigor. La aclaración queda junto al tique en el chat y permite justificar el importe ante una reclamación.
+Consulta de las tarifas del cliente en la báscula
+Dos camiones que descargan madera usada uno tras otro pueden pagar tarifas distintas. Muchos clientes tienen acuerdos individuales y en algunos casos también cuenta el volumen del contenedor. Un precio tomado de la lista equivocada pasaba fácilmente inadvertido porque tanto el peso como el cálculo eran correctos.
+La empresa necesitaba poder justificar cada tarifa con el contrato. Organizamos las listas en Kisuno para que el equipo pudiera buscar por cliente, material y fecha de entrega. Las versiones anteriores siguen disponibles si un cliente cuestiona una factura.
+Si falta el volumen del contenedor en el tique, contabilidad pregunta a logística en el mismo chat. Logística consulta la orden de transporte. La respuesta queda junto al tique y la siguiente persona que se ocupe del caso se ahorra repetir la búsqueda.
 Comparación del tique, el contrato y la factura
-El 12 de noviembre, el cliente K-17 entrega madera usada en un contenedor de 6 m³. Antes del envío, contabilidad comprueba la tarifa aplicada por Abacus.
+El 12 de noviembre, el cliente K-17 entrega un contenedor de madera usada. En el borrador de Abacus figuran CHF 140 por tonelada. Es una tarifa válida para ese cliente, pero solo para contenedores más pequeños.
 Tique · 12 de noviembre Separar el peso del volumen
 El tique de K-17 indica 2,4 toneladas de madera usada en un contenedor de 6 m³. El volumen determina el tramo y el peso neto fija el importe. Si falta el tamaño, logística debe confirmarlo.
 Contrato K-17 · Página 3 Buscar la tarifa vigente en la entrega
@@ -288,13 +284,17 @@ Menos de 5 m³ 140 336.00
 De 5 a menos de 10 m³ 128 307.20
 Desde 10 m³ 115 276.00
 Abacus · Borrador de factura Revisar las diferencias
-El borrador aún aplica CHF 140 por tonelada, es decir, CHF 336.00 por 2,4 toneladas. El contrato da CHF 307.20. Contabilidad verifica la diferencia de CHF 28.80 y corrige el borrador en Abacus. El transporte figura aparte.
+A CHF 140 por tonelada, el borrador indica CHF 336.00 por 2,4 toneladas de madera. Con la tarifa acordada son CHF 307.20. Contabilidad comprueba la fila del contrato y reduce el importe en CHF 28.80 en Abacus. Los gastos de transporte no cambian.
 Pregunta en el chat del equipo
 ¿Qué tarifa corresponde a K-17 el 12 de noviembre por 6 m³ de madera usada y 2,4 t? Indica versión, página, cálculo y diferencia con el borrador de Abacus. Señala los datos que falten.
 Respuesta con referencias
 Contrato K-17, vigente desde el 1 de octubre, página 3. Con 6 m³ se aplica el tramo intermedio. 2,4 t × CHF 128 = CHF 307.20. El borrador de CHF 336.00 supera esa cifra en CHF 28.80.
+Configuración prevista
+Equipo 15–30 personas
+Alojamiento Kisuno en el cantón de Argovia
+Modelos de IA DeepSeek Flash en Suiza, Claude en la UE para desarrollo
+Fuentes Tiques de pesaje, contratos, Abacus
 Acceso a los contratos y a Abacus desde Suiza
-Alojamiento y modelos
 Los descuentos de cada cliente son confidenciales. Solo DeepSeek Flash alojado en Suiza procesa estas consultas. Contabilidad proporciona un extracto de Abacus de solo lectura. Logística consulta los tiques y las cláusulas pertinentes. Solo contabilidad modifica las facturas en Abacus.
 Función Ubicación del modelo Datos autorizados
 Función Logística
@@ -306,6 +306,7 @@ Datos autorizados Contratos y exportación de Abacus en modo lectura
 Función Desarrollo
 Ubicación del modelo UE
 Datos autorizados Archivos de prueba sin acceso al ERP ni a contratos
+Alojamiento y modelos
 Uso de Claude para desarrollar la importación de tiques
 El equipo de desarrollo usa Claude en un entorno independiente de la UE para programar y probar la importación de tiques. Si una nueva báscula devuelve kilogramos, Claude ayuda a escribir una prueba para comprobar que el programa convierte 2400 kg en 2,4 toneladas. Bastan archivos de prueba. Este entorno carece de conexiones a Abacus y a las carpetas de clientes.
 Una segunda prueba comprueba que un peso en toneladas se mantiene sin cambios. Contabilidad puede usar el programa verificado en Suiza sin enviar tiques a Claude.
@@ -314,7 +315,7 @@ El volumen de trabajo, la distribución de casos y los tiempos son estimaciones.
 Tiques con tarifa inequívoca 450
 Consultas sobre el volumen del contenedor 18
 Entregas con la versión del contrato pendiente de confirmar 12
-Contabilidad podría revisar directamente 450 tarifas. Las otras 30 requerirían aclaraciones. Para evaluar el beneficio se pueden registrar el tiempo de búsqueda por tique y las facturas corregidas después del envío.
+Contabilidad podría revisar directamente 450 tarifas. Logística tendría que confirmar el volumen de 18 contenedores. En los otros 12 casos habría que aclarar la versión del contrato. Para evaluar la tasa de errores, contabilidad registra por separado las facturas corregidas después del envío por una tarifa incorrecta.
 Tramitación manual (6 min por caso) 48 h
 Tramitación con Kisuno (2 min por caso) 16 h
 Configuración y formación 6 h

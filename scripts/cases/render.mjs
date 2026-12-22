@@ -34,7 +34,7 @@ const factIcons=[
  '<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
  '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>'
 ];
-function routes(c,l,slug) {
+function routes(c,l,slug,prefix) {
   return `<figure class="access-map" aria-label="${l.flow}">
     <div class="access-key" aria-hidden="true"><span>${l.role}</span><span>${l.model}</span><span>${l.scope}</span></div>
     ${c.access.map(([role,region,sources],i)=>{
@@ -45,6 +45,7 @@ function routes(c,l,slug) {
         <span class="access-data"><span class="sr">${l.scope} </span>${sources}</span>
       </div>`;
     }).join('\n')}
+    <figcaption class="access-more"><a class="textlink" href="${prefix}/betrieb">${l.more} ${arrow}</a></figcaption>
   </figure>`;
 }
 function projection(slug,c,l){
@@ -112,22 +113,24 @@ function report(c,l,slug,prefix,photo){
    <div>${c.why.map(t=>`<p>${t}</p>`).join('')}</div>
   </section>`;
  const access=`<section class="report-section" aria-labelledby="zugriffe">
-   <div class="report-heading"><h2 id="zugriffe">${c.rights}</h2><a class="textlink" href="${prefix}/betrieb">${l.more} ${arrow}</a></div>
-   <div><p>${c.guard[0]}</p>${routes(c,l,slug)}<h3>${c.detail}</h3>${c.guard[1].split('\n\n').map(t=>`<p>${t}</p>`).join('')}</div>
+   <div class="report-heading"><h2 id="zugriffe">${c.rights}</h2></div>
+   <div><p>${c.guard[0]}</p>${routes(c,l,slug,prefix)}<h3>${c.detail}</h3>${c.guard[1].split('\n\n').map(t=>`<p>${t}</p>`).join('')}</div>
   </section>`;
  const steps=workflow(c,l,slug);
- const parts={gemeinde:[steps,decision,access],spital:[decision,access,steps],recycling:[decision,steps,access]};
+ const facts=`<aside class="report-facts" aria-label="${l.overview}">
+  <h2>${l.overview}</h2>
+  <dl>${['people','hosting','models','data'].map((key,i)=>`<div><dt>${svg(factIcons[i])}${l[key]}</dt><dd>${c[i?key:'size']}</dd></div>`).join('\n')}</dl>
+ </aside>`;
+ const story=slug==='gemeinde'?[steps,decision]:[decision,steps];
  const image=slug==='gemeinde'?photo.replace(/sizes="[^"]*"/,'sizes="(max-width:1280px) 90vw, 1160px"'):photo;
  return `<header class="report-intro">
   <h1>${c.title}</h1>
   <div><p>${c.summary}</p><a class="textlink" href="#ablauf">${l.read} ${down}</a></div>
   <figure>${image}</figure>
  </header>
- <aside class="report-facts" aria-label="${l.overview}">
-  <h2>${l.overview}</h2>
-  <dl>${['people','hosting','models','data'].map((key,i)=>`<div><dt>${svg(factIcons[i])}${l[key]}</dt><dd>${c[i?key:'size']}</dd></div>`).join('\n')}</dl>
- </aside>
- ${parts[slug].join('\n ')}
+ ${story.join('\n ')}
+ ${facts}
+ ${access}
  <section class="report-section" aria-labelledby="monat">
   <div class="report-heading"><span>${l.month}</span><h2 id="monat">${c.workload}</h2></div>
   <div>

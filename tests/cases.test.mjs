@@ -16,7 +16,7 @@ for (const locale of ['de', 'en', 'fr', 'it', 'es']) {
       const report = page.split('<article class="wrap case-page">')[1].split('</article>')[0];
       assert.ok(long.includes(c.title) && long.includes(c.cardTitle) && long.includes(data.labels.explain));
       assert.ok(page.includes('<title>' + c.seo + ' | Kisuno</title>') && page.includes('href="/assets/cases.css"'));
-      for (const text of [c.context,c.evidence.caption,...c.guard.flatMap(t=>t.split('\n\n')),...c.outcomes,c.follow,data.labels.month]) {
+      for (const text of [c.summary,...c.why,c.context,c.evidence.caption,...c.guard.flatMap(t=>t.split('\n\n')),...c.outcomes,c.follow,data.labels.month]) {
         assert.ok(report.includes(text) && long.includes(text), text);
       }
       for (const title of [c.title,c.workflow,c.rights,c.decision,c.detail,c.workload,c.cardTitle]) {
@@ -24,7 +24,11 @@ for (const locale of ['de', 'en', 'fr', 'it', 'es']) {
       }
       assert.doesNotMatch(report, /report-industry|<input|<output|data-estimate/);
       assert.doesNotMatch(page, /assets\/cases\.js/);
-      assert.equal(report.match(/class="access-line/g)?.length, 3);
+      assert.ok(report.indexOf('id="ablauf"') < report.indexOf('<aside class="report-facts"'));
+      const map = report.split('<figure class="access-map"')[1].split('</figure>')[0];
+      assert.equal(map.match(/class="access-line/g)?.length, 3);
+      assert.ok(map.includes('<figcaption class="access-more"><a class="textlink" href="/' + dir + 'betrieb">' + data.labels.more));
+      assert.equal(report.split('href="/' + dir + 'betrieb"').length, 2);
       assert.equal(report.includes('class="access-line isolated"'), slug === 'recycling');
       const [scene, count, previous, review, setup] = {
         gemeinde:['report-plans',36,18,7,2],
