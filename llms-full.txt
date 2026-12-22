@@ -68,14 +68,14 @@ Kisuno selbst betreiben
 Kisuno ist in Rust entwickelt und nutzt PostgreSQL als Datenbank. Die Veröffentlichung als Open Source unter der MIT-Lizenz ist geplant.
 Zum Schnellstart
 Kisuno in der Praxis
-Gemeindeverwaltung · Beschlüsse zum Schulweg umsetzen
-Kisuno gleicht das Protokoll mit dem Markierungsplan ab. Die Kanzlei sieht, welche Aufträge sie weitergeben kann und wo eine Freigabe fehlt.
+Gemeindeverwaltung · Ratsbeschlüsse und Fristen prüfen
+Die Kanzlei gleicht einen Beschluss zum Schulweg mit zwei Bauplänen ab. Kisuno findet den offenen Auftrag und die fehlende Freigabe.
 https://kisuno.ai/gemeinde
-Spitalverwaltung · Den ersten Arbeitstag vorbereiten
-HR, IT und Empfang gleichen ihre Eintrittslisten ab. Kisuno zeigt, welche Freigabe am zweiten Standort fehlt und wer sie einholen muss.
+Spitalverwaltung · Neue Mitarbeitende im Spital einarbeiten
+Kisuno zeigt dem Personalbüro, wo noch eine Zutrittsfreigabe fehlt. Der Empfang kann die Einführung mit den Pflichtschulungen abstimmen.
 https://kisuno.ai/spital
-Recyclingbetrieb · Waagscheine richtig abrechnen
-Für 2,4 Tonnen Altholz kommen drei Tarife infrage. Kisuno findet die gültige Vertragszeile und zeigt der Buchhaltung, wie sich der Betrag zusammensetzt.
+Recyclingbetrieb · Waagscheine mit Verträgen abgleichen
+Kisuno vergleicht Waagscheine und Kundenverträge mit dem Rechnungsentwurf in Abacus. Die Buchhaltung sieht, wo der Tonnenpreis abweicht.
 https://kisuno.ai/recycling
 Zum Beispiel
 Weitere Branchen im Blog
@@ -144,188 +144,181 @@ Vor dem Senden lässt sich zwischen einem internen Modell und einem externen Anb
 Kurzdemo ansehen
 Hinweis zum Einsatz Zu einem vollständigen Überblick gehören auch die Berechtigungen, die angebundenen Dienste und die Vereinbarungen mit den Anbietern.
 
-## KI für Gemeinden – Beschlüsse und Fristen nachverfolgen | Kisuno
+## KI für Gemeinden – Ratsbeschlüsse und Fristen prüfen | Kisuno
 https://kisuno.ai/gemeinde
 
-Gemeindeverwaltung Vom Beschluss zum Auftrag
-Der Werkdienst soll vor Schulbeginn die Markierungen erneuern. Im Sitzungsprotokoll steht ein Termin, im Plan fehlt die Freigabe. Welche Arbeiten können schon beginnen?
+Beschlüsse des Gemeinderats mit Kisuno nachverfolgen
+Die Gemeindekanzlei überträgt Beschlüsse aus Sitzungsprotokollen in die Liste der offenen Aufträge. Kisuno vergleicht die Fristen mit bestehenden Aufgaben und zeigt, welche Freigaben noch fehlen.
 Zum Ablauf
-Einsatzprofil und Planungsgrössen
+Vorgesehene Konfiguration
 Teamgrösse 20–40 Personen
-Betrieb Eigener Server der Gemeinde
+Hosting Eigener Server der Gemeinde
 KI-Modelle DeepSeek Flash in der Schweiz
 Datenquellen Ratsprotokolle, Planregister, Pendenzenliste
-Warum Kisuno? Wer braucht welchen Teil des Protokolls?
-Nach jeder Sitzung überträgt die Kanzlei Beschlüsse in die Pendenzenliste. Bei einer Planänderung muss sie zusätzlich alte Aufträge und den letzten genehmigten Stand finden. Eine Suche im jüngsten Protokoll allein kann dazu führen, dass dieselbe Arbeit zweimal in der Liste steht.
-Für den Eigenbetrieb sprechen die Kontrolle über die installierte Software und die Auswahl der Modelle. Als Alternative zu einer separaten Copilot-Abfrage in jedem Amt kann die Kanzlei die Prüfung in einem gemeinsamen Kisuno-Projekt bündeln. Der Werkdienst erhält anschliessend nur den freigegebenen Auszug.
-Arbeitsablauf Welche Fassung gilt am Schulweg?
-Ratsprotokoll · Traktandum 4 Beschluss und Bedingung trennen
-Die Markierung beim Schulhaus soll bis 31. Mai erneuert werden. Der Auftrag setzt eine Freigabe der Bauverwaltung voraus. Die Kanzlei lässt Frist, Bedingung und Fundstelle getrennt erfassen.
-Planregister · Revision B Die fehlende Freigabe zuordnen
-Für Revision A liegt eine Unterschrift vor. Revision B verschiebt die Querung und trägt den Vermerk «Entwurf». Der frühere Entscheid genügt für die geänderte Lage nicht. Die Bauverwaltung erhält eine Rückfrage mit beiden Planständen.
-Pendenzenliste · W-18 Den bestehenden Auftrag ergänzen
-W-18 betrifft dieselbe Querung. Nach dem Abgleich ergänzt die Kanzlei den Auftrag um die ausstehende Freigabe. Der Werkdienst kann Material reservieren. Die Ausführung bleibt bis zur Bestätigung gesperrt.
+Planfreigabe für den Fussgängerstreifen am Schulhaus prüfen
+Der Gemeinderat beschliesst, den Fussgängerstreifen vor dem Schulhaus bis Ende Mai erneuern zu lassen. Inzwischen liegt ein neuer Plan vor. Bevor die Kanzlei den Auftrag weitergibt, prüft sie, welcher Standort genehmigt ist.
+Sitzungsprotokoll · Traktandum 4 Frist und Bedingung aus dem Beschluss übernehmen
+Im Protokoll steht der 31. Mai als Frist. Mit der Ausführung darf der Werkdienst erst beginnen, wenn die Bauverwaltung den Plan freigegeben hat. Kisuno zeigt der Kanzlei die beiden Textstellen nebeneinander.
+Planregister Den genehmigten Plan mit dem Entwurf vergleichen
+Plan A zeigt den bisherigen Fussgängerstreifen und trägt die Unterschrift der Bauverwaltung. In Plan B liegt der Übergang zwölf Meter weiter östlich. Dieser Plan ist noch ein Entwurf. Die Kanzlei legt beide Fassungen der Bauverwaltung zur Klärung vor.
+Planregister · Fussgängerstreifen am Schulhaus
+A · Genehmigt Bisheriger Standort
+B · Entwurf 12 m weiter östlich
+Liste der offenen Aufträge Den offenen Auftrag ergänzen
+Kisuno findet unter der Nummer W-18 bereits einen Auftrag für denselben Übergang. Die Kanzlei vermerkt dort die offene Planfreigabe. Der Werkdienst kann das Material reservieren. Mit der Markierung wartet er auf die Bestätigung der Bauverwaltung.
 Frage im Teamchat
-Vergleiche Traktandum 4 mit dem Planregister und den offenen Aufträgen. Welche Fassung ist freigegeben? Zeige die Fundstellen und markiere mögliche Doppelaufträge.
+Prüfe Traktandum 4 zum Fussgängerstreifen am Schulhaus. Welcher Plan ist genehmigt und gibt es schon einen Auftrag? Nenne die Frist und die Fundstellen.
 Antwort mit Fundstellen
-W-18 ist bereits offen. Traktandum 4 nennt den 31. Mai als Ausführungsfrist. Im Register ist nur Revision A freigegeben. Für Revision B fehlt die Bestätigung. Nächster Schritt für die Bauverwaltung ist die Prüfung der neuen Lage.
-Fundstelle prüfen
-Planregister · Querung Schulhaus
-Stand Lage Freigabe
-A Bisherige Querung Bestätigt
-B 12 m weiter östlich Ausstehend
-Rollen und Zugriffe Ein Auszug für den Werkdienst
+Traktandum 4 nennt den 31. Mai. Im Planregister ist Plan A freigegeben. Für den verschobenen Übergang in Plan B fehlt die Bestätigung. In der Auftragsliste ist W-18 noch offen.
+Ratsprotokolle und Arbeitsaufträge getrennt halten
+Die Kanzlei braucht das vollständige Protokoll, um Bedingungen und Fristen zu prüfen. Der Werkdienst benötigt für die Ausführung nur den genehmigten Plan und seinen Auftrag. Würde die Kanzlei das ganze Protokoll weiterleiten, wären auch andere Sitzungsgeschäfte für den Werkdienst einsehbar.
+In Kisuno kann die Kanzlei Rückfragen der Bauverwaltung direkt beim Beschluss festhalten und dem Werkdienst einen eigenen Auftrag zuweisen. Für den Betrieb auf dem eigenen Server spricht, dass die IT der Gemeinde selbst festlegt, welche Ordner Kisuno durchsuchen darf, welches KI-Modell die Anfragen bearbeitet und wann sie die Software aktualisiert.
+Zugriffsrechte der Gemeinde
 Betrieb und Modelle
+Die Bauverwaltung stellt der Kanzlei für den Abgleich einen Auszug aus dem Planregister zur Verfügung. Nur die zuständigen Stellen sehen die Entwürfe und das vollständige Protokoll.
 Rolle Modellstandort Freigegebene Daten
 Rolle Kanzlei
 Modellstandort Schweiz
-Freigegebene Daten Genehmigte Protokolle und Pendenzen
+Freigegebene Daten Protokolle, Planauszug und offene Aufträge
 Rolle Bauverwaltung
 Modellstandort Schweiz
 Freigegebene Daten Planregister und Auftrag W-18
 Rolle Werkdienst
 Modellstandort Schweiz
 Freigegebene Daten Freigegebener Auftragsauszug
-Die Kanzlei legt den Auszug in einem eigenen Projekt ab. Der Werkdienst hat keinen Zugang zum Ratsarchiv. Vor der Einführung prüft die Gemeinde mit einem Testkonto, ob auch die Suche nach einem anderen Traktandum ohne Treffer bleibt.
-Der erste Monat Zeitersparnis berechnen
-Beschlüsse pro Monat 36
-Bisher je Fall 18 Min.
-Mit Prüfung je Fall 7 Min.
-Einrichtung im ersten Monat 2 h
-Bisheriger Aufwand 10 h 48 Min.
-Mit Kisuno inkl. Einrichtung 6 h 12 Min.
-Zeitgewinn im ersten Monat 4 h 36 Min.
-Hochrechnung mit veränderbaren Annahmen. Der Aufwand mit Kisuno umfasst die Prüfung jedes Falls sowie einmalig die Einrichtung und Schulung.
-Ziel für den ersten Monat
-Bei mindestens 32 von 36 Beschlüssen soll die Kanzlei nach der ersten Prüfung wissen, wer bis wann handeln muss. Fehlt eine Frist im Protokoll, zählt auch ein ausdrücklicher Hinweis darauf.
-Was lässt sich nach vier Wochen prüfen?
-Wie viele Beschlüsse enthalten beim ersten Durchgang eine Frist, eine zuständige Stelle und die Fundstelle?
-Wie oft wird ein offener Auftrag ergänzt, statt dieselbe Arbeit doppelt zu erfassen?
-Wie viele Rückfragen erreichen die Kanzlei erst nach der Übergabe an den Werkdienst?
-Für die Auswertung zwei Sitzungen mit ähnlich vielen Beschlüssen vergleichen. Die Zeit vom Öffnen des Protokolls bis zum geprüften Auftrag messen. Wartezeit für politische Entscheide separat erfassen.
+Kontrolle vor der Weitergabe
+Für den Werkdienst legt die Kanzlei einen geprüften Auszug in einem eigenen Projekt ab. Vor der Übergabe prüft sie mit einem Konto des Werkdienstes, dass sich weder das Ratsarchiv noch die Entwürfe durchsuchen lassen.
+Hochrechnung für den ersten Monat Nachbearbeitung von 36 Ratsbeschlüssen
+Fallzahlen und Zeiten sind geschätzt. Der Aufwand mit Kisuno umfasst auch die Prüfung durch die Mitarbeitenden.
+Neue Aufträge mit Frist und Zuständigkeit 29
+Ergänzungen zu bestehenden Aufträgen 3
+Beschlüsse mit offenen Rückfragen 4
+Für die Kanzlei ist vor allem wichtig, dass sie die drei bestehenden Aufträge erkennt. Sonst könnte der Werkdienst dieselbe Arbeit zweimal einplanen. Die Hochrechnung berücksichtigt die Zeit für die Prüfung und das Erfassen der Aufträge. Die Wartezeit auf politische Entscheide bleibt ausgeklammert.
+Manuelle Bearbeitung (18 Min. pro Fall) 10 h 48 Min.
+Bearbeitung mit Kisuno (7 Min. pro Fall) 4 h 12 Min.
+Einrichtung und Schulung 2 h
+Geschätzte Zeitersparnis 4 h 36 Min.
 Branchenhintergrund · BFU ↗
 
-## KI im Spital – Personaleintritte mit Schweizer Modellen planen | Kisuno
+## KI im Spital – Onboarding neuer Mitarbeitender planen | Kisuno
 https://kisuno.ai/spital
 
-Spitalverwaltung Ein Eintritt, zwei Standorte
-Eine neue Mitarbeiterin beginnt am Montag in der Patientenadministration. Am Mittwoch wechselt sie an einen zweiten Standort. Der Badge ist bestellt, die Berechtigung für das zweite Haus noch offen.
+Personaleintritte im Spital mit Kisuno planen
+Vor dem ersten Arbeitstag müssen Personalbüro, IT und Empfang klären, welche Räume neue Mitarbeitende betreten dürfen und wann die Einführung stattfindet. Kisuno gleicht die Angaben für jeden Einsatzort ab.
 Zum Ablauf
-Einsatzprofil und Planungsgrössen
+Vorgesehene Konfiguration
 Teamgrösse 50–80 Personen
-Betrieb Kisuno im Aargau
+Hosting Bei Kisuno im Aargau
 KI-Modelle Ausschliesslich DeepSeek Flash in der Schweiz
-Datenquellen Eintrittscheckliste, Rollenmatrix, Einführungskalender
-Warum Kisuno? Eine Liste für HR, IT und Empfang
-HR führt die Eintrittsliste, die IT arbeitet mit einem Rollenverzeichnis und der Empfang organisiert die Badges. Eine Änderung des Einsatzorts erreicht oft nur eine dieser Stellen. Der Abgleich kostet vor allem dann Zeit, wenn mehrere Eintritte auf denselben Montag fallen.
-Die Spitalverwaltung braucht einen gemeinsamen Arbeitsort für Rückfragen und Aufgaben. Eine einheitliche Modellwahl und freigegebene Vorlagen geben dem Team eine Alternative zu privaten KI-Konten. Für diesen Ablauf sind weder Patientendossiers noch vollständige Personalakten erforderlich.
-Arbeitsablauf Was fehlt vor dem zweiten Einsatz?
-HR · Eintrittsliste E-24 Mit der Fallnummer beginnen
-HR stellt Eintrittstag, Funktion und Einsatzorte bereit. Kisuno gleicht diese Angaben mit der Checkliste ab. Den Namen führt HR im Personalsystem. Im Projekt genügt die Kennung E-24.
-IT · Rollenmatrix, Zeile 12 Bestellung und Genehmigung unterscheiden
-Die Standardrolle deckt den Empfang in Haus A ab. Für Haus B verlangt die Matrix eine separate Bestätigung der Standortleitung. Die IT erhält eine Prüfaufgabe. Ein als bestellt markierter Badge belegt keine Zutrittsfreigabe.
-Empfang · Einführungskalender Eine Terminüberschneidung auflösen
-Die Einführung in Haus B liegt am Mittwoch um 9 Uhr, die Pflichtschulung bis 10 Uhr. Das Sekretariat prüft den freien Termin um 11 Uhr und bestätigt ihn mit der Teamleitung. Eine Einladung geht erst nach dieser Prüfung hinaus.
-Frage im Teamchat
-Prüfe E-24 gegen die Eintrittscheckliste, Zeile 12 der Rollenmatrix und den Einführungskalender. Welche Voraussetzung fehlt je Standort? Schlage einen konfliktfreien Termin vor.
-Antwort mit Fundstellen
-Haus A ist in der Standardrolle enthalten. Für Haus B fehlt laut Zeile 12 die Bestätigung der Standortleitung. Am Mittwoch überschneidet sich die Einführung um 9 Uhr mit der Pflichtschulung. Im Kalender ist 11 Uhr frei.
-Fundstelle prüfen
-Rollenmatrix · Zeile 12
-Standort Profil Freigabe
-Haus A Empfang Standardrolle
-Haus B Empfang Standortleitung
-Rollen und Zugriffe Nur Modelle mit Standort Schweiz
+Datenquellen Eintrittsliste, Zutrittsregeln, Schulungskalender
+Absprachen zwischen Personalbüro, IT und Empfang
+Bei einem Einsatz an zwei Standorten reicht der Vermerk «Badge bestellt» in der Eintrittsliste nicht aus. Er bestätigt nur, dass der Empfang die Zutrittskarte bestellt hat. Wer am zweiten Standort Türen öffnen darf, entscheidet die dortige Leitung. Ändert sich der Einsatzplan kurzfristig, erfährt die IT davon oft erst durch eine Rückfrage.
+Die Spitalverwaltung braucht deshalb für jede offene Aufgabe eine zuständige Stelle und einen Termin. In Kisuno ordnet das Personalbüro die Aufgaben für IT und Empfang derselben Eintrittsnummer zu. Bei einem Standortwechsel sehen beide Stellen, welche Zusagen noch fehlen. Der Empfang kann die Einführung neu planen, ohne das Personaldossier zu öffnen.
+KI für die Personalverwaltung mit Datenverarbeitung in der Schweiz
 Betrieb und Modelle
+Schon Funktion, Arbeitsort und Startdatum können in einem kleinen Team auf eine bestimmte Person hinweisen. Die Spitalverwaltung lässt deshalb nur KI-Modelle zu, die in der Schweiz laufen. Für diesen Ablauf richtet die IT DeepSeek Flash ein. Auch bei einem Ausfall sieht sie keinen Wechsel zu einem Dienst im Ausland vor.
 Rolle Modellstandort Freigegebene Daten
 Rolle Personalbüro
 Modellstandort Schweiz
 Freigegebene Daten Eintrittsliste mit Fallnummern
 Rolle IT-Service
 Modellstandort Schweiz
-Freigegebene Daten Rollenmatrix und freigegebene Anträge
+Freigegebene Daten Zutrittsregeln und bestätigte Anträge
 Rolle Empfang
 Modellstandort Schweiz
-Freigegebene Daten Badge-Status und Einführungstermine
-Für diese Installation werden nur Schweizer Modellendpunkte eingerichtet. Die freie Modellauswahl und Ausweichmodelle im Ausland bleiben ausgeschaltet. Es gibt keine Verbindung zum Klinikinformationssystem. Zutrittsrechte vergibt die zuständige Stelle im bestehenden System. Modellfreigabe und Datenzugriff werden getrennt festgelegt. Als Test fragt der Empfang nach einem Personaldossier. Der Zugriff muss bereits an der Datenquelle scheitern.
-Der erste Monat Zeitersparnis berechnen
-Eintritte pro Monat 24
-Bisher je Fall 45 Min.
-Mit Prüfung je Fall 20 Min.
-Einrichtung im ersten Monat 3 h
-Bisheriger Aufwand 18 h
-Mit Kisuno inkl. Einrichtung 11 h
-Zeitgewinn im ersten Monat 7 h
-Hochrechnung mit veränderbaren Annahmen. Der Aufwand mit Kisuno umfasst die Prüfung jedes Falls sowie einmalig die Einrichtung und Schulung.
-Ziel für den ersten Monat
-Bei mindestens 22 von 24 Eintritten sollen spätestens am Vortag alle Beteiligten wissen, wer die offenen Zugangsfragen klärt. Eine zugewiesene Aufgabe ersetzt keine Freigabe.
-Was lässt sich nach vier Wochen prüfen?
-Bei wie vielen Eintritten sind alle nötigen Freigaben am Vortag bestätigt?
-Wie oft werden Terminkollisionen vor dem Versand einer Einladung erkannt?
-Wie viele Nachfragen zu Badge oder Benutzerkonto treffen in der ersten Arbeitswoche ein?
-Für jeden Eintritt die Bearbeitungszeit aller drei Stellen addieren. Verschobene Eintritte getrennt auswerten. So zeigt sich, ob die Arbeit insgesamt sinkt oder lediglich von HR zur IT wandert.
+Freigegebene Daten Kartenbestellung und Einführungstermine
+Angaben für die einzelnen Abteilungen
+Das Personalbüro behält Namen und Verträge im Personalsystem. In Kisuno erhält die IT die Angaben zur Funktion und den Freigaben. Der Empfang sieht den Stand der Kartenbestellung und die Termine. Eine Verbindung zu Patientendossiers ist für diesen Ablauf nicht vorgesehen.
+Zutritt und Schulungen vor dem Stellenantritt prüfen
+Eine neue Mitarbeiterin beginnt am Montag am Empfang in Haus A. Am Mittwoch ist sie zum ersten Mal in Haus B eingeteilt. Das Personalbüro bereitet beide Einsätze unter der Nummer E-24 vor.
+Personalbüro Einsatzorte mit der Eintrittsliste abgleichen
+Das Personalbüro trägt die Funktion, die Arbeitstage und beide Häuser in die gemeinsame Liste ein. Kisuno vergleicht diese Angaben mit den Aufgaben für neue Mitarbeitende. Für Haus B fehlt noch eine Bestätigung.
+IT und Standortleitung Zutritt für das zweite Haus beantragen
+In der Tabelle für Zutrittsrechte steht in Zeile 12, dass die übliche Berechtigung für Empfangsmitarbeitende nur Haus A umfasst. Die IT bittet die Leitung von Haus B um Zustimmung und hält die Antwort beim Auftrag fest. Erst nach der Freigabe richtet sie den Zugang ein.
+Empfang Die Einführung in Haus B verschieben
+Am Mittwoch ist die Einführung um 9 Uhr geplant. Eine Pflichtschulung dauert bis 10 Uhr. Kisuno findet um 11 Uhr einen freien Termin. Der Empfang spricht ihn mit der Teamleitung ab und verschickt die Einladung.
+Mittwoch · Einführung in Haus B
+09:00 Einführung und Pflichtschulung überschneiden sich
+10:00 Ende der Pflichtschulung
+11:00 Freier Termin für die Einführung
+Frage im Teamchat
+Prüfe für den Eintritt E-24 die Zutrittsrechte und den Einführungskalender. Welche Bestätigung fehlt? Wann kann die Einführung in Haus B stattfinden?
+Antwort mit Fundstellen
+Die Berechtigung für Haus A ist vorhanden. Für Haus B fehlt laut Zeile 12 die Zustimmung der Standortleitung. Die Einführung am Mittwoch um 9 Uhr überschneidet sich mit der Pflichtschulung. Um 11 Uhr ist ein Termin frei.
+Fundstelle im Dokument
+Zutrittsrechte für den Empfang · Zeile 12
+Standort Profil Freigabe
+Haus A Empfang Standardrolle
+Haus B Empfang Standortleitung
+Hochrechnung für den ersten Monat Vorbereitung von 24 Personaleintritten
+Fallzahlen und Zeiten sind geschätzt. Der Aufwand mit Kisuno umfasst auch die Prüfung durch die Mitarbeitenden.
+Eintritte mit bestätigtem Zutritt an allen Einsatzorten 19
+Ausstehende Zusagen der Standortleitung 3
+Eintritte mit noch unklarem Einsatzort 2
+Am Vortag wären damit bei fünf Eintritten noch Abklärungen nötig. Für die Auswertung zählt die Arbeitszeit von Personalbüro, IT und Empfang zusammen. So wird sichtbar, ob eine zusätzliche Prüfung in der IT tatsächlich Rückfragen beim Empfang erspart.
+Manuelle Bearbeitung (45 Min. pro Fall) 18 h
+Bearbeitung mit Kisuno (20 Min. pro Fall) 8 h
+Einrichtung und Schulung 3 h
+Geschätzte Zeitersparnis 7 h
 Branchenhintergrund · Kantonsspital Baden ↗
 
 ## KI im Recycling – Waagscheine und Vertragspreise prüfen | Kisuno
 https://kisuno.ai/recycling
 
-Recyclingbetrieb Welcher Preis gilt an der Waage?
-Zwei Mulden mit demselben Material können pro Tonne unterschiedlich viel kosten. Entscheidend sind die Vereinbarung mit dem Kunden, der Liefertag und das Volumen der Mulde.
+Rechnungen im Recyclingbetrieb mit Kisuno prüfen
+Was eine Tonne Altholz kostet, hängt vom Kundenvertrag und von der Grösse der Mulde ab. Kisuno sucht für jeden Waagschein die passende Preiszeile und zeigt der Buchhaltung, ob der Rechnungsentwurf in Abacus davon abweicht.
 Zum Ablauf
-Einsatzprofil und Planungsgrössen
+Vorgesehene Konfiguration
 Teamgrösse 15–30 Personen
-Betrieb Kisuno im Aargau
-KI-Modelle DeepSeek Flash in der Schweiz, Claude in der EU für Entwicklung
-Datenquellen Waagscheine, Verträge, Abacus-Export
-Warum Kisuno? Den Preis bis zur Vertragszeile zurückverfolgen
-In einem Recyclingbetrieb musste der Mitarbeiter an der Waage für jede Lieferung die passende Kundenpreisliste suchen. Mehrere Fassungen lagen nebeneinander. Ein korrekt übertragener Preis aus der falschen Liste war auf der Rechnung kaum zu erkennen.
-Der Betrieb hat die Preislisten in einer Wissensbasis erfasst. Eine Suche nach Kundencode, Material und Lieferdatum führt direkt zur Vertragszeile. In Kisuno lassen sich Preisstaffel und Beleg im selben Chat prüfen. Die Buchhaltung kann eine Abweichung mit der Disposition klären, ohne den ganzen Vorgang ein zweites Mal nachzuschlagen.
-Arbeitsablauf Wie entstehen CHF 307.20?
-Waagschein · 12. November Gewicht und Volumen trennen
-Der Waagschein für K-17 nennt 2,4 Tonnen Altholz und eine 6-m³-Mulde. Das Volumen bestimmt die Preisstufe. Abgerechnet wird das Nettogewicht. Fehlt die Muldengrösse, geht der Beleg zur Klärung an die Disposition.
-Vertrag K-17 · Seite 3 Den Tarif am Liefertag bestimmen
-Die ab 1. Oktober gültige Fassung nennt CHF 140 pro Tonne unter 5 m³, CHF 128 ab 5 bis unter 10 m³ und CHF 115 ab 10 m³. Kisuno sucht die passende Zeile in den freigegebenen Dokumenten und zeigt sie neben der Antwort.
-Abacus · Rechnungsentwurf Nur die Abweichungen nachprüfen
-Im Export steht noch der alte Ansatz von CHF 140. Die Differenz beträgt CHF 28.80 für diese Lieferung. Die Buchhaltung prüft die Vertragsstelle und korrigiert den Entwurf im ERP. Transport und weitere Positionen bleiben separat.
-Frage im Teamchat
-Welche Preisstufe gilt für K-17 am 12. November bei 6 m³ Altholz und 2,4 t? Zeige Vertragsfassung, Seite, Rechenweg und die Differenz zum Abacus-Entwurf. Melde fehlende Angaben.
-Antwort mit Fundstellen
-Vertrag K-17, gültig ab 1. Oktober, Seite 3. Bei 6 m³ gilt der mittlere Tarif. 2,4 t × CHF 128 = CHF 307.20. Der Entwurf über CHF 336.00 liegt CHF 28.80 darüber.
-Fundstelle prüfen
-Vertrag K-17 · Seite 3
-Volumen CHF pro Tonne Betrag für 2,4 t
+Hosting Bei Kisuno im Aargau
+KI-Modelle DeepSeek Flash in der Schweiz, Claude in der EU für die Entwicklung
+Datenquellen Waagscheine, Kundenverträge, Abacus
+Die gültige Preisliste für jede Lieferung finden
+Bei jeder Anlieferung hält der Betrieb auf einem Waagschein fest, welches Material der Kunde abgegeben hat und wie viel es wiegt. Für die Rechnung braucht die Buchhaltung auch die Grösse der Mulde und die Preisliste dieses Kunden. Ändert sich der Vertrag zwischen Anlieferung und Rechnungsstellung, gilt für die Lieferung noch der frühere Preis.
+Bisher suchte die Buchhaltung jede Vereinbarung im Kundenordner und fragte bei der Disposition nach, wenn eine Angabe fehlte. Der Betrieb hat die Preislisten deshalb in einer durchsuchbaren Sammlung in Kisuno abgelegt. Entscheidend war, dass beide Stellen im Teamchat dieselbe Vertragszeile mit ihrem Gültigkeitsdatum sehen. Bei einer Reklamation lässt sich so nachvollziehen, auf welcher Grundlage die Buchhaltung den Preis gewählt hat.
+Waagschein, Kundenvertrag und Rechnung abgleichen
+Ein Kunde mit dem Kürzel K-17 liefert am 12. November Altholz an. Die Buchhaltung prüft vor dem Versand der Rechnung, ob Abacus den richtigen Preis für diese Lieferung verwendet.
+Waagschein Gewicht und Muldengrösse erfassen
+Die Waage weist 2,4 Tonnen Altholz aus. Die Mulde fasst 6 Kubikmeter. Ihr Volumen bestimmt, welche Zeile der Preisliste gilt. Mit dem Gewicht berechnet die Buchhaltung anschliessend den Betrag. Fehlt die Muldengrösse, klärt die Disposition sie anhand des Transportauftrags.
+Kundenvertrag K-17 · Seite 3 Den gültigen Tonnenpreis ermitteln
+Kisuno sucht in den freigegebenen Preislisten nach Kunde, Material und Liefertag. Die Vereinbarung vom 1. Oktober nennt für Mulden von 5 bis unter 10 Kubikmetern einen Preis von CHF 128 pro Tonne. Sind zwei Vereinbarungen gleichzeitig gültig, muss die Buchhaltung zuerst den Vertrag klären.
+Preisliste für Altholz · Vertrag K-17, Seite 3
+Volumen CHF pro Tonne Preis für 2,4 t
 unter 5 m³ 140 336.00
 5 bis unter 10 m³ 128 307.20
 ab 10 m³ 115 276.00
-Rollen und Zugriffe Verträge in der Schweiz, Skripte in der EU
+Abacus Eine Abweichung vor dem Versand korrigieren
+Der Rechnungsentwurf enthält noch CHF 140 pro Tonne. Bei 2,4 Tonnen ergibt das CHF 336.00. Laut Vertrag sind CHF 307.20 fällig. Die Buchhaltung öffnet die Vertragsstelle, prüft die Differenz von CHF 28.80 und korrigiert den Entwurf in Abacus. Die Transportkosten bleiben eine eigene Position.
+Frage im Teamchat
+Prüfe den Rechnungsentwurf in Abacus für die Altholzlieferung von K-17 am 12. November. Welcher Tonnenpreis gilt für die 6-m³-Mulde? Zeige die Vertragsstelle und rechne die Differenz für 2,4 Tonnen aus.
+Antwort mit Fundstellen
+Auf Seite 3 der Preisliste für K-17 gilt seit 1. Oktober der Tarif von CHF 128 pro Tonne. Für 2,4 Tonnen sind das CHF 307.20. Im Entwurf stehen CHF 336.00. Die Position für Altholz ist damit um CHF 28.80 zu hoch.
+Zugriff auf Verträge und Abacus in der Schweiz
 Betrieb und Modelle
+Die Preislisten enthalten vertrauliche Rabatte einzelner Kunden. Für die Prüfung ist deshalb nur DeepSeek Flash mit Verarbeitung in der Schweiz vorgesehen. Die Buchhaltung stellt einen Auszug aus Abacus zum Lesen bereit. Die Disposition erhält die nötigen Vertragszeilen und Waagscheine. Nur die Buchhaltung ändert Rechnungen in Abacus.
 Rolle Modellstandort Freigegebene Daten
 Rolle Disposition
 Modellstandort Schweiz
 Freigegebene Daten Waagscheine und Vertragsauszüge
 Rolle Buchhaltung
 Modellstandort Schweiz
-Freigegebene Daten Verträge und Abacus-Export, nur lesend
+Freigegebene Daten Verträge und Auszug aus Abacus, nur lesend
 Rolle Entwicklung
 Modellstandort EU
-Freigegebene Daten Testdateien ohne ERP- oder Vertragszugriff
-Für Skripte erhält die Entwicklung eine getrennte Umgebung mit EU-Modell. Dort sind die internen Konnektoren nicht eingerichtet. Ein Entwickler testet den Import mit neutralen Spalten und Testwerten. Nur die Schweizer Umgebung erhält den freigegebenen Abacus-Export. Der Rückweg ins ERP bleibt manuell. Auch im EU-Projekt darf ein Wechsel des Modells keine Verbindung zu den Preislisten öffnen. Deshalb prüft die IT mit der Entwicklerrolle, ob die Suche nach K-17 leer bleibt und kein ERP-Werkzeug angeboten wird.
-Der erste Monat Zeitersparnis berechnen
-Waagscheine pro Monat 480
-Bisher je Fall 6 Min.
-Mit Prüfung je Fall 2 Min.
-Einrichtung im ersten Monat 6 h
-Bisheriger Aufwand 48 h
-Mit Kisuno inkl. Einrichtung 22 h
-Zeitgewinn im ersten Monat 26 h
-Hochrechnung mit veränderbaren Annahmen. Der Aufwand mit Kisuno umfasst die Prüfung jedes Falls sowie einmalig die Einrichtung und Schulung.
-Ziel für den ersten Monat
-Bei mindestens 450 von 480 Waagscheinen soll die Buchhaltung die gültige Vertragszeile ohne zweite Suche finden. Bei unklarer Preisstufe bleibt die Rechnung offen.
-Was lässt sich nach vier Wochen prüfen?
-Für wie viele Belege steht die gültige Preiszeile beim ersten Durchgang fest?
-Wie oft fehlen Volumen, Materialcode oder eine am Liefertag gültige Vereinbarung?
-Wie viele Entwürfe werden vor dem Versand korrigiert und welche Gutschriften fallen später an?
-Eine Woche mit und eine Woche ohne Kisuno vergleichen. Die Suche, die Sichtprüfung und die Rückfragen pro Beleg messen. Eine erkannte Preisdifferenz ist kein zusätzlicher Umsatz und zählt hier nicht als Zeitgewinn.
+Freigegebene Daten Testdateien ohne Zugang zu Abacus oder Verträgen
+Entwicklung der Importsoftware mit Claude
+Die Entwickler nutzen Claude, um das Programm zum Einlesen der Waagscheine anzupassen und passende Tests zu schreiben. Das ist etwa nötig, wenn eine neue Waage Kilogramm statt Tonnen liefert. Ein Test prüft, ob das Programm 2 400 kg korrekt als 2,4 t übernimmt. Ein zweiter prüft, ob ein bereits in Tonnen erfasster Wert unverändert bleibt.
+Dafür reichen die Spaltennamen und einige Testwerte. Claude läuft deshalb in einer getrennten Umgebung in der EU ohne Verbindung zu Abacus und den Kundenordnern. Die Buchhaltung kann das geprüfte Programm anschliessend in der Schweiz nutzen, ohne Waagscheine an Claude zu senden.
+Hochrechnung für den ersten Monat Aufwand für 480 Waagscheine
+Fallzahlen und Zeiten sind geschätzt. Der Aufwand mit Kisuno umfasst auch die Prüfung durch die Mitarbeitenden.
+Belege mit eindeutigem Vertragspreis 450
+Rückfragen zur Muldengrösse 18
+Lieferungen mit unklarer Vertragsfassung 12
+Die Buchhaltung könnte die 30 unklaren Belege gezielt an die Disposition oder die Vertragsverantwortlichen weitergeben. Für die übrigen 450 entfiele die Suche im Kundenordner. Die Hochrechnung berücksichtigt die Kontrolle jedes Belegs und den zusätzlichen Aufwand für Rückfragen.
+Manuelle Bearbeitung (6 Min. pro Fall) 48 h
+Bearbeitung mit Kisuno (2 Min. pro Fall) 16 h
+Einrichtung und Schulung 6 h
+Geschätzte Zeitersparnis 26 h
 Branchenhintergrund · Lindau Recycling ↗
 
 ## KI für interne Dokumente und SharePoint | Kisuno

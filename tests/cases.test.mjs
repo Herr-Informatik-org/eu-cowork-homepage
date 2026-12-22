@@ -13,19 +13,33 @@ for (const locale of ['de', 'en', 'fr', 'it', 'es']) {
       const c = data[slug], page = read(dir + slug + '/index.html');
       assert.ok(home.includes(c.cardBody) && home.includes('href="/' + dir + slug + '"'));
       assert.ok(page.includes('<h1>' + c.title + '</h1>') && page.includes(c.seo));
-      assert.ok(long.includes(c.goal) && long.includes(data.labels.explain));
-      assert.ok(page.includes(c.evidence.caption) && page.includes(c.guard));
-      assert.ok(page.includes('href="/assets/cases.css"') && page.includes('src="/assets/cases.js"'));
-      assert.equal(page.match(/class="access-line/g)?.length, 3);
-      assert.equal(page.includes('class="access-line isolated"'), slug === 'recycling');
-      const inputs = [...page.matchAll(/<input type="number"[^>]* value="(\d+)"/g)].map(match => Number(match[1]));
-      assert.equal(inputs.length, 4);
-      const [count, previous, review, setup] = inputs;
+      const report = page.split('<article class="wrap case-page">')[1].split('</article>')[0];
+      assert.ok(long.includes(c.title) && long.includes(c.cardTitle) && long.includes(data.labels.explain));
+      assert.ok(page.includes('<title>' + c.seo + ' | Kisuno</title>') && page.includes('href="/assets/cases.css"'));
+      for (const text of [c.context,c.evidence.caption,...c.guard.flatMap(t=>t.split('\n\n')),...c.outcomes,c.follow,data.labels.month]) {
+        assert.ok(report.includes(text) && long.includes(text), text);
+      }
+      for (const title of [c.title,c.workflow,c.rights,c.decision,c.detail,c.workload,c.cardTitle]) {
+        assert.doesNotMatch(title, /[?¿]|CHF/);
+      }
+      assert.doesNotMatch(report, /report-industry|<input|<output|data-estimate/);
+      assert.doesNotMatch(page, /assets\/cases\.js/);
+      assert.equal(report.match(/class="access-line/g)?.length, 3);
+      assert.equal(report.includes('class="access-line isolated"'), slug === 'recycling');
+      const [scene, count, previous, review, setup] = {
+        gemeinde:['report-plans',36,18,7,2],
+        spital:['report-calendar',24,45,20,3],
+        recycling:['report-table',480,6,2,6]
+      }[slug];
+      assert.ok(report.includes('class="' + scene + '"'));
+      const outcomes = report.split('class="case-distribution">')[1].split('</dl>')[0];
+      const numbers = [...outcomes.matchAll(/<dd>(\d+)<\/dd>/g)].map(m=>Number(m[1]));
+      assert.equal(numbers.length, 3);
+      assert.equal(numbers.reduce((a,b)=>a+b), count);
       const minutes = count * (previous - review) - setup * 60;
       const expected = Math.floor(minutes/60) + ' h' + (minutes%60 ? ' ' + minutes%60 + ' ' + data.labels.unit : '');
-      assert.ok(page.includes('>' + expected + '</output>'));
+      assert.ok(report.includes('<dt>' + data.labels.net + '</dt><dd>' + expected + '</dd>'));
       assert.ok(long.includes(data.labels.net + ' ' + expected));
-      assert.equal(page.match(/<label><input type="checkbox">/g)?.length, 3);
       assert.doesNotMatch(page, /(?:Fiktives Beispiel|Fictional example|Exemple fictif|Esempio fittizio|Ejemplo ficticio)/i);
     });
   }

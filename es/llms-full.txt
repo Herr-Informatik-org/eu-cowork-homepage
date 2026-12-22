@@ -68,14 +68,14 @@ Alojar Kisuno en un servidor propio
 Kisuno está desarrollado en Rust y utiliza PostgreSQL como base de datos. Tenemos previsto publicar el código fuente bajo la licencia MIT.
 Guía rápida
 Kisuno en la práctica
-Administración municipal · Aplicar los acuerdos sobre el camino escolar
-Kisuno compara el acta con el registro de planos. Secretaría ve qué órdenes puede enviar y cuáles requieren una autorización.
+Administración municipal · Revisar acuerdos y plazos
+Secretaría compara un acuerdo sobre el paso de peatones con dos planos. Kisuno localiza la orden abierta y señala el permiso pendiente.
 https://kisuno.ai/es/gemeinde
-Administración hospitalaria · Preparar el primer día
-Personal, informática y recepción cotejan sus listas. Kisuno identifica qué permiso falta para el segundo centro y quién debe solicitarlo.
+Administración hospitalaria · Preparar la incorporación de personal
+Kisuno comprueba los accesos a ambos centros y propone una visita que no coincide con la formación obligatoria.
 https://kisuno.ai/es/spital
-Reciclaje · Comprobar el importe de cada pesaje
-Para 2,4 toneladas de madera usada hay tres tarifas posibles. Kisuno localiza la fila del contrato y muestra el cálculo a contabilidad.
+Reciclaje · Contrastar pesajes y contratos
+Kisuno localiza la tarifa por tonelada para cada tamaño de contenedor. Contabilidad revisa las diferencias antes de enviar la factura.
 https://kisuno.ai/es/recycling
 Ver el ejemplo
 Más sectores en el blog
@@ -144,99 +144,79 @@ Antes de enviar el mensaje, se puede elegir entre un modelo interno y un proveed
 Ver la demo
 Antes de empezar Para conocer todo el recorrido de los datos hay que revisar también los permisos, los servicios conectados y los acuerdos con los proveedores.
 
-## IA para ayuntamientos – Seguimiento de acuerdos y plazos | Kisuno
+## IA en ayuntamientos – Seguimiento de acuerdos y plazos | Kisuno
 https://kisuno.ai/es/gemeinde
 
-Administración municipal Del acuerdo a la orden de trabajo
-La brigada municipal debe renovar la señalización antes de que empiecen las clases. El acta fija una fecha, pero el plano revisado sigue sin aprobarse. ¿Qué tareas pueden empezar?
+Seguimiento de acuerdos municipales con Kisuno
+Tras cada sesión, secretaría traslada los acuerdos del acta a la lista de tareas pendientes. Kisuno compara los plazos con las órdenes abiertas y señala las autorizaciones que faltan.
 Ver el proceso
-Perfil y supuestos de trabajo
+Configuración prevista
 Equipo 20–40 personas
 Alojamiento Servidor del ayuntamiento
 Modelos de IA DeepSeek Flash en Suiza
 Fuentes Actas, registro de planos y órdenes abiertas
-¿Por qué Kisuno? ¿Quién necesita el acta completa?
-Tras cada sesión, secretaría incorpora los acuerdos a la lista de tareas. Si cambia un plano, también debe buscar las órdenes abiertas y la última versión aprobada. Consultar solo el acta más reciente puede duplicar un encargo.
-El alojamiento propio permite controlar el software instalado y elegir los modelos. Como alternativa a las consultas independientes en Copilot, secretaría puede centralizar la revisión en un proyecto compartido de Kisuno. La brigada recibe solo el extracto aprobado.
-Proceso ¿Qué plano se aplica junto a la escuela?
+Revisión del permiso para el paso de peatones junto al colegio
+El ayuntamiento acuerda renovar las marcas del paso de peatones antes de finales de mayo. Desde entonces ha llegado otro plano. Antes de remitir la orden, secretaría comprueba qué ubicación tiene autorización.
 Acta · Punto 4 Separar el plazo de la condición
 Hay que renovar las marcas viales antes del 31 de mayo. Primero se necesita el visto bueno de la oficina técnica. Secretaría pide extraer por separado la fecha, la condición y la referencia.
 Registro de planos · Revisión B Localizar la autorización pendiente
 La revisión A está firmada. La B desplaza el paso de peatones y figura como borrador. La autorización anterior no cubre la nueva ubicación. La oficina técnica recibe ambas versiones para revisarlas.
+Registro de planos · Escuela
+A · Confirmado Paso actual
+B · Pendiente 12 m al este
 Órdenes abiertas · W-18 Actualizar la orden existente
 W-18 se refiere al mismo paso. Secretaría anota la aprobación pendiente. La brigada puede reservar el material y espera la confirmación para iniciar las obras.
 Pregunta en el chat del equipo
 Compara el punto 4 con el registro de planos y las órdenes abiertas. ¿Qué versión está aprobada? Cita las fuentes y señala posibles duplicados.
 Respuesta con referencias
 W-18 sigue abierta. El punto 4 fija el plazo del 31 de mayo. El registro solo recoge la aprobación de la revisión A. La oficina técnica debe confirmar la nueva ubicación de la B.
-Consultar la fuente
-Registro de planos · Escuela
-Versión Ubicación Permiso
-A Paso actual Confirmado
-B 12 m al este Pendiente
-Funciones y accesos Un extracto para la brigada
+Trabajo conjunto con permisos diferenciados
+Secretaría necesita el acta completa para comprobar condiciones y plazos. La brigada municipal solo precisa el plano aprobado y su orden de trabajo. Enviar el acta entera expondría el resto de los asuntos del pleno.
+Con Kisuno, secretaría conserva la revisión y las respuestas de la oficina técnica en un solo proyecto. El ayuntamiento usa su propio servidor. Informática elige las carpetas que se pueden consultar, el modelo que procesa las consultas y cuándo instalar las actualizaciones.
+Accesos de secretaría, la oficina técnica y la brigada municipal
 Alojamiento y modelos
+La oficina técnica facilita a secretaría un extracto del registro de planos. Solo los servicios competentes pueden ver los borradores y el acta completa.
 Función Ubicación del modelo Datos autorizados
 Función Secretaría
 Ubicación del modelo Suiza
-Datos autorizados Actas aprobadas y tareas pendientes
+Datos autorizados Actas, extractos de planos y órdenes
 Función Oficina técnica
 Ubicación del modelo Suiza
 Datos autorizados Registro de planos y orden W-18
 Función Brigada
 Ubicación del modelo Suiza
 Datos autorizados Extracto aprobado de la orden
-Secretaría guarda el extracto en un proyecto separado. La brigada no tiene acceso al archivo del pleno. Antes de empezar, el ayuntamiento comprueba con una cuenta de prueba que la búsqueda de otro punto del acta no devuelva resultados.
-El primer mes Calcular el tiempo ahorrado
-Acuerdos al mes 36
-Antes, por caso 18 min
-Con revisión, por caso 7 min
-Puesta en marcha el primer mes 2 h
-Tiempo anterior 10 h 48 min
-Con Kisuno y puesta en marcha 6 h 12 min
-Tiempo ahorrado el primer mes 4 h 36 min
-Estimación con supuestos ajustables. El tiempo de configuración y formación se descuenta una vez del ahorro total.
-Objetivo del primer mes
-En al menos 32 de 36 acuerdos, secretaría debería conocer el responsable y el plazo en la primera revisión. También cuenta señalar expresamente que falta una fecha.
-¿Qué revisar al cabo de cuatro semanas?
-¿Cuántos acuerdos incluyen plazo, responsable y fuente en la primera revisión?
-¿Cuántas veces se actualiza una orden abierta en lugar de crear un duplicado?
-¿Cuántas consultas llegan a secretaría solo después de entregar la orden a la brigada?
-Comparar dos sesiones con un número similar de acuerdos. Medir el trabajo desde la apertura del acta hasta la revisión de la orden. Registrar por separado las esperas por decisiones políticas.
+Verificación antes de la entrega
+Secretaría prepara un proyecto aparte con el extracto aprobado. Antes de entregarlo, comprueba con una cuenta de la brigada que el buscador excluya el archivo del ayuntamiento y los borradores.
+Proyección del primer mes Seguimiento de 36 acuerdos municipales
+El volumen de trabajo, la distribución de casos y los tiempos son estimaciones. El tiempo con Kisuno incluye la revisión del personal.
+Órdenes nuevas con responsable y plazo 29
+Actualizaciones de órdenes existentes 3
+Acuerdos pendientes de aclaración 4
+Secretaría podría actualizar tres órdenes existentes y tendría que aclarar cuatro acuerdos. El tiempo incluye revisar el acta y preparar la orden. Se excluye la espera de una decisión política.
+Tramitación manual (18 min por caso) 10 h 48 min
+Tramitación con Kisuno (7 min por caso) 4 h 12 min
+Configuración y formación 2 h
+Ahorro de tiempo estimado 4 h 36 min
 Contexto del sector · BFU ↗
 
-## IA en hospitales – Incorporaciones con modelos suizos | Kisuno
+## IA en hospitales – Incorporación de personal y accesos | Kisuno
 https://kisuno.ai/es/spital
 
-Administración hospitalaria Una incorporación en dos centros
-Una administrativa empieza el lunes en admisiones y el miércoles se traslada a otro centro. La tarjeta está solicitada, pero falta el permiso de acceso al segundo edificio.
+Incorporación de personal en el hospital con Kisuno
+Antes del primer día de trabajo, personal, informática y recepción deben coordinar los permisos de acceso y la bienvenida. Kisuno comprueba los requisitos de cada centro e identifica las autorizaciones pendientes.
 Ver el proceso
-Perfil y supuestos de trabajo
+Configuración prevista
 Equipo 50–80 personas
 Alojamiento Kisuno en el cantón de Argovia
 Modelos de IA Solo DeepSeek Flash en Suiza
 Fuentes Lista de incorporación, matriz de funciones y calendario
-¿Por qué Kisuno? Una lista común para tres servicios
-Personal mantiene la lista de incorporaciones, informática gestiona los perfiles y recepción prepara las tarjetas. Un cambio de centro a veces solo llega a uno de los servicios. El cotejo lleva tiempo cuando varias personas empiezan el mismo lunes.
-La administración busca un lugar compartido para consultas y tareas. Las plantillas aprobadas y una selección común de modelos ofrecen una alternativa a las cuentas privadas de IA. El proceso no necesita historias clínicas ni expedientes laborales completos.
-Proceso ¿Qué falta para el segundo centro?
-Personal · Expediente E-24 Usar un número de referencia
-Personal indica fecha, puesto y centros. Kisuno los compara con la lista de incorporación. El nombre permanece en el sistema de personal. Para el proyecto basta con E-24.
-Informática · Matriz, fila 12 Distinguir solicitud y permiso
-El perfil estándar cubre la recepción del edificio A. El B requiere una confirmación de la dirección local. Informática recibe una tarea de revisión. Pedir la tarjeta no acredita el permiso.
-Recepción · Calendario Resolver un conflicto de horarios
-La visita al edificio B está prevista el miércoles a las 9. La formación obligatoria termina a las 10. Secretaría confirma con la responsable la disponibilidad de las 11 antes de enviar la invitación.
-Pregunta en el chat del equipo
-Comprueba E-24 con la lista de incorporación, la fila 12 de la matriz y el calendario. ¿Qué falta en cada centro? Propón un horario sin conflictos.
-Respuesta con referencias
-El perfil estándar cubre el edificio A. Según la fila 12, falta el permiso de la dirección del B. La visita del miércoles a las 9 coincide con la formación. Las 11 están libres en el calendario.
-Consultar la fuente
-Matriz · Fila 12
-Centro Perfil Permiso
-Centro A Recepción Perfil estándar
-Centro B Recepción Dirección local
-Funciones y accesos Solo modelos alojados en Suiza
+Coordinación entre los tres departamentos
+Si una persona trabaja en dos centros, la anotación «tarjeta solicitada» solo confirma que recepción ha pedido la tarjeta. El segundo centro aún debe aprobar el acceso. Si se cambia de centro a última hora, informática podría enterarse el primer día de trabajo.
+El hospital necesita un responsable y un plazo para cada tarea. Con Kisuno, los tres equipos siguen la misma referencia. Recepción puede cambiar la hora de la visita sin abrir el expediente laboral.
+Modelos de IA alojados en Suiza para gestionar el personal
 Alojamiento y modelos
+En un equipo pequeño, el puesto, la sede y la fecha de inicio pueden identificar a una persona. El hospital solo admite modelos alojados en Suiza. Utiliza DeepSeek Flash y descarta recurrir a servicios en el extranjero incluso en caso de avería.
 Función Ubicación del modelo Datos autorizados
 Función Personal
 Ubicación del modelo Suiza
@@ -247,58 +227,75 @@ Datos autorizados Matriz y solicitudes aprobadas
 Función Recepción
 Ubicación del modelo Suiza
 Datos autorizados Estado de las tarjetas y horarios
-La instalación solo tiene configurados servicios de modelos en Suiza. La selección libre y los modelos de respaldo en otros países están desactivados. El sistema clínico queda desconectado. El servicio competente concede los permisos en su herramienta habitual. La selección de modelos y el acceso a datos se configuran por separado. Para probarlo, recepción solicita un expediente laboral. La fuente debe denegar el acceso.
-El primer mes Calcular el tiempo ahorrado
-Incorporaciones al mes 24
-Antes, por caso 45 min
-Con revisión, por caso 20 min
-Puesta en marcha el primer mes 3 h
-Tiempo anterior 18 h
-Con Kisuno y puesta en marcha 11 h
-Tiempo ahorrado el primer mes 7 h
-Estimación con supuestos ajustables. El tiempo de configuración y formación se descuenta una vez del ahorro total.
-Objetivo del primer mes
-En al menos 22 de 24 incorporaciones, cada duda sobre accesos debería tener responsable el día anterior. Asignar una tarea no concede ningún permiso.
-¿Qué revisar al cabo de cuatro semanas?
-¿Cuántas incorporaciones cuentan con todos los permisos el día anterior?
-¿Cuántos conflictos se detectan antes de enviar las invitaciones?
-¿Cuántas dudas sobre tarjetas o cuentas se reciben la primera semana?
-Sumar el tiempo de los tres servicios por cada incorporación. Separar los inicios aplazados para comprobar si la carga total disminuye o simplemente pasa de personal a informática.
+Información disponible para cada departamento
+Los nombres y contratos permanecen en el sistema de personal. Informática accede a las funciones y permisos. Recepción consulta el estado de las tarjetas y las citas. El procedimiento no requiere conexiones a las historias clínicas.
+Revisión de accesos y horarios antes de la incorporación
+Una nueva recepcionista empieza el lunes en el edificio A. El miércoles tiene su primer turno en el edificio B. Personal prepara ambos turnos con la referencia E-24.
+Personal · Expediente E-24 Verificar los turnos en ambos centros
+Personal indica fecha, puesto y centros. Kisuno los compara con la lista de incorporación. El nombre permanece en el sistema de personal. Para el proyecto basta con E-24.
+Informática · Matriz, fila 12 Solicitar el acceso al edificio B
+La tabla de permisos indica que el perfil habitual de recepción cubre el edificio A. Informática solicita la aprobación de la dirección del edificio B, registra la respuesta y solo activa el acceso tras recibir la autorización.
+Recepción · Calendario Resolver un conflicto de horarios
+La visita al edificio B está prevista el miércoles a las 9. La formación obligatoria termina a las 10. Secretaría confirma con la responsable la disponibilidad de las 11 antes de enviar la invitación.
+Miércoles · Visita al edificio B
+09:00 Visita incompatible con la formación
+10:00 Fin de la formación obligatoria
+11:00 Horario disponible para la visita
+Pregunta en el chat del equipo
+Comprueba E-24 con la lista de incorporación, la fila 12 de la matriz y el calendario. ¿Qué falta en cada centro? Propón un horario sin conflictos.
+Respuesta con referencias
+El perfil estándar cubre el edificio A. Según la fila 12, falta el permiso de la dirección del B. La visita del miércoles a las 9 coincide con la formación. Las 11 están libres en el calendario.
+Consultar la fuente
+Permisos de recepción · Fila 12
+Centro Perfil Permiso
+Centro A Recepción Perfil estándar
+Centro B Recepción Dirección local
+Proyección del primer mes Preparación de 24 incorporaciones
+El volumen de trabajo, la distribución de casos y los tiempos son estimaciones. El tiempo con Kisuno incluye la revisión del personal.
+Incorporaciones con acceso confirmado a todos los centros 19
+Autorizaciones pendientes de la dirección local 3
+Casos con centro aún por confirmar 2
+En la víspera aún habría cinco casos por aclarar. Sumar el tiempo de los tres equipos permite evaluar si una comprobación adicional en informática reduce las consultas en recepción.
+Tramitación manual (45 min por caso) 18 h
+Tramitación con Kisuno (20 min por caso) 8 h
+Configuración y formación 3 h
+Ahorro de tiempo estimado 7 h
 Contexto del sector · Kantonsspital Baden ↗
 
-## IA para reciclaje – Verificar pesajes y tarifas de contrato | Kisuno
+## IA en reciclaje – Revisar pesajes y tarifas por contrato | Kisuno
 https://kisuno.ai/es/recycling
 
-Reciclaje ¿Qué tarifa se aplica en la báscula?
-Dos contenedores del mismo material pueden tener distintos precios por tonelada. Influyen el contrato del cliente, la fecha de entrega y el volumen del contenedor.
+Revisión de facturas con Kisuno en una empresa de reciclaje
+El precio de una tonelada de madera usada varía según el cliente y el volumen del contenedor. Kisuno busca el contrato vigente para cada tique de pesaje y señala las diferencias en el borrador de Abacus.
 Ver el proceso
-Perfil y supuestos de trabajo
+Configuración prevista
 Equipo 15–30 personas
 Alojamiento Kisuno en el cantón de Argovia
 Modelos de IA DeepSeek Flash en Suiza, Claude en la UE para desarrollo
-Fuentes Tiques de pesaje, contratos y exportación de Abacus
-¿Por qué Kisuno? Rastrear el precio hasta la fila del contrato
-En una empresa de reciclaje, el operario de báscula tenía que buscar la tarifa del cliente para cada entrega. Convivían varias versiones. Un precio bien copiado de la lista equivocada era difícil de detectar en la factura.
-La empresa indexó los contratos para localizar el pasaje relevante. En Kisuno se pueden revisar el tramo de precios y el tique en el mismo chat. Contabilidad puede consultar una diferencia con logística sin repetir la búsqueda.
-Proceso ¿Cómo se llega a CHF 307.20?
+Fuentes Tiques de pesaje, contratos, Abacus
+La tarifa vigente el día de la entrega
+La báscula registra el material y el peso. Para facturar también hacen falta el volumen del contenedor y la tarifa particular de cada cliente. Si el contrato cambia entre la entrega y la facturación, aplicar la última versión puede dar un precio incorrecto.
+Contabilidad tenía que buscar el contrato en la carpeta del cliente y llamar a logística para resolver dudas. Con Kisuno ambos equipos consultan la misma fila del contrato y su fecha de entrada en vigor. La aclaración queda junto al tique en el chat y permite justificar el importe ante una reclamación.
+Comparación del tique, el contrato y la factura
+El 12 de noviembre, el cliente K-17 entrega madera usada en un contenedor de 6 m³. Antes del envío, contabilidad comprueba la tarifa aplicada por Abacus.
 Tique · 12 de noviembre Separar el peso del volumen
 El tique de K-17 indica 2,4 toneladas de madera usada en un contenedor de 6 m³. El volumen determina el tramo y el peso neto fija el importe. Si falta el tamaño, logística debe confirmarlo.
 Contrato K-17 · Página 3 Buscar la tarifa vigente en la entrega
-La versión del 1 de octubre indica CHF 140 por tonelada por debajo de 5 m³, CHF 128 desde 5 hasta menos de 10 m³ y CHF 115 a partir de 10 m³. Kisuno encuentra la fila en los documentos autorizados y la muestra junto a la respuesta.
-Abacus · Borrador de factura Revisar las diferencias
-La exportación sigue aplicando CHF 140. La diferencia asciende a CHF 28.80 por esta entrega. Contabilidad revisa la cláusula y corrige el borrador en el ERP. El transporte figura aparte.
-Pregunta en el chat del equipo
-¿Qué tarifa corresponde a K-17 el 12 de noviembre por 6 m³ de madera usada y 2,4 t? Indica versión, página, cálculo y diferencia con el borrador de Abacus. Señala los datos que falten.
-Respuesta con referencias
-Contrato K-17, vigente desde el 1 de octubre, página 3. Con 6 m³ se aplica el tramo intermedio. 2,4 t × CHF 128 = CHF 307.20. El borrador de CHF 336.00 supera esa cifra en CHF 28.80.
-Consultar la fuente
+El contrato vigente desde el 1 de octubre fija CHF 128 por tonelada para contenedores de 5 a menos de 10 m³. Kisuno busca la fila por cliente, material y fecha. Si dos contratos cubren esa fecha, contabilidad debe aclarar cuál corresponde.
 Contrato K-17 · Página 3
 Volumen CHF por tonelada Precio para 2,4 t
 Menos de 5 m³ 140 336.00
 De 5 a menos de 10 m³ 128 307.20
 Desde 10 m³ 115 276.00
-Funciones y accesos Contratos en Suiza, scripts en la UE
+Abacus · Borrador de factura Revisar las diferencias
+El borrador aún aplica CHF 140 por tonelada, es decir, CHF 336.00 por 2,4 toneladas. El contrato da CHF 307.20. Contabilidad verifica la diferencia de CHF 28.80 y corrige el borrador en Abacus. El transporte figura aparte.
+Pregunta en el chat del equipo
+¿Qué tarifa corresponde a K-17 el 12 de noviembre por 6 m³ de madera usada y 2,4 t? Indica versión, página, cálculo y diferencia con el borrador de Abacus. Señala los datos que falten.
+Respuesta con referencias
+Contrato K-17, vigente desde el 1 de octubre, página 3. Con 6 m³ se aplica el tramo intermedio. 2,4 t × CHF 128 = CHF 307.20. El borrador de CHF 336.00 supera esa cifra en CHF 28.80.
+Acceso a los contratos y a Abacus desde Suiza
 Alojamiento y modelos
+Los descuentos de cada cliente son confidenciales. Solo DeepSeek Flash alojado en Suiza procesa estas consultas. Contabilidad proporciona un extracto de Abacus de solo lectura. Logística consulta los tiques y las cláusulas pertinentes. Solo contabilidad modifica las facturas en Abacus.
 Función Ubicación del modelo Datos autorizados
 Función Logística
 Ubicación del modelo Suiza
@@ -309,23 +306,19 @@ Datos autorizados Contratos y exportación de Abacus en modo lectura
 Función Desarrollo
 Ubicación del modelo UE
 Datos autorizados Archivos de prueba sin acceso al ERP ni a contratos
-Para los scripts se usa un entorno separado con un modelo en la UE y sin conectores internos. El equipo prueba la importación con encabezados neutros y valores de prueba. Solo el entorno suizo recibe la exportación autorizada de Abacus. El ERP se actualiza manualmente. Cambiar de modelo en el proyecto europeo no debe abrir las tarifas. Informática comprueba con el perfil de desarrollo que buscar K-17 no devuelve resultados y que no hay herramientas del ERP disponibles.
-El primer mes Calcular el tiempo ahorrado
-Tiques al mes 480
-Antes, por caso 6 min
-Con revisión, por caso 2 min
-Puesta en marcha el primer mes 6 h
-Tiempo anterior 48 h
-Con Kisuno y puesta en marcha 22 h
-Tiempo ahorrado el primer mes 26 h
-Estimación con supuestos ajustables. El tiempo de configuración y formación se descuenta una vez del ahorro total.
-Objetivo del primer mes
-En al menos 450 de 480 tiques, contabilidad debería localizar la tarifa aplicable sin repetir la búsqueda. Si el tramo no está claro, la factura queda pendiente.
-¿Qué revisar al cabo de cuatro semanas?
-¿En cuántos tiques se encuentra la tarifa correcta en la primera revisión?
-¿Cuántas veces falta el volumen, el código de material o el contrato vigente?
-¿Cuántos borradores se corrigen antes del envío y cuántos abonos se emiten después?
-Comparar una semana con Kisuno y otra sin él. Incluir búsquedas, controles y consultas por tique. Una diferencia de precio no representa un ingreso adicional ni tiempo ahorrado.
+Uso de Claude para desarrollar la importación de tiques
+El equipo de desarrollo usa Claude en un entorno independiente de la UE para programar y probar la importación de tiques. Si una nueva báscula devuelve kilogramos, Claude ayuda a escribir una prueba para comprobar que el programa convierte 2400 kg en 2,4 toneladas. Bastan archivos de prueba. Este entorno carece de conexiones a Abacus y a las carpetas de clientes.
+Una segunda prueba comprueba que un peso en toneladas se mantiene sin cambios. Contabilidad puede usar el programa verificado en Suiza sin enviar tiques a Claude.
+Proyección del primer mes Revisión de 480 tiques de pesaje
+El volumen de trabajo, la distribución de casos y los tiempos son estimaciones. El tiempo con Kisuno incluye la revisión del personal.
+Tiques con tarifa inequívoca 450
+Consultas sobre el volumen del contenedor 18
+Entregas con la versión del contrato pendiente de confirmar 12
+Contabilidad podría revisar directamente 450 tarifas. Las otras 30 requerirían aclaraciones. Para evaluar el beneficio se pueden registrar el tiempo de búsqueda por tique y las facturas corregidas después del envío.
+Tramitación manual (6 min por caso) 48 h
+Tramitación con Kisuno (2 min por caso) 16 h
+Configuración y formación 6 h
+Ahorro de tiempo estimado 26 h
 Contexto del sector · Lindau Recycling ↗
 
 ## Búsqueda con IA en documentos internos y SharePoint | Kisuno

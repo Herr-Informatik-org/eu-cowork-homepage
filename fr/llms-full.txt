@@ -68,14 +68,14 @@ Héberger Kisuno en interne
 Kisuno est développé en Rust et utilise la base de données PostgreSQL. Nous prévoyons de publier le code source sous licence MIT.
 Démarrage rapide
 Kisuno en pratique
-Administration communale · Sécuriser le chemin de l’école
-Kisuno rapproche le procès-verbal du registre des plans. Le greffe repère les mandats à transmettre et les validations en attente.
+Administration communale · Suivre les décisions et les délais
+Le greffe compare la décision sur un passage piéton à deux plans. Kisuno retrouve le mandat en cours et signale le visa manquant.
 https://kisuno.ai/fr/gemeinde
-Administration hospitalière · Préparer le premier jour
-Les RH, l’informatique et l’accueil comparent leurs listes. Kisuno relève le visa manquant sur le deuxième site et indique à qui le demander.
+Administration hospitalière · Organiser l’arrivée du personnel
+Kisuno vérifie les droits d’accès aux deux sites et propose une visite qui tient compte de la formation obligatoire.
 https://kisuno.ai/fr/spital
-Recyclage · Vérifier le prix de chaque pesée
-Pour 2,4 tonnes de bois usagé, trois tarifs sont possibles. Kisuno retrouve la ligne du contrat et détaille le montant pour la comptabilité.
+Recyclage · Comparer les pesées aux contrats
+Kisuno retrouve le prix par tonne convenu pour chaque taille de benne. La comptabilité vérifie les écarts avant l’envoi.
 https://kisuno.ai/fr/recycling
 Voir l’exemple
 Autres secteurs sur le blog
@@ -147,96 +147,76 @@ Avant la mise en service Pour avoir une vue complète, vérifier aussi les autor
 ## IA pour les communes – Suivi des décisions et des délais | Kisuno
 https://kisuno.ai/fr/gemeinde
 
-Administration communale De la décision au mandat
-Le service de voirie doit refaire le marquage avant la rentrée. Le procès-verbal fixe un délai, mais le nouveau plan attend encore une validation. Que peut-on déjà préparer ?
+Suivre les décisions communales avec Kisuno
+Après la séance, le greffe reprend les décisions du procès-verbal dans la liste des mandats en cours. Kisuno compare les délais aux tâches déjà ouvertes et signale les validations manquantes.
 Voir le déroulement
-Profil et hypothèses de travail
+Configuration envisagée
 Équipe 20 à 40 personnes
 Hébergement Serveur de la commune
 Modèles d’IA DeepSeek Flash en Suisse
 Sources Procès-verbaux, registre des plans, tâches en cours
-Pourquoi Kisuno ? Qui doit lire le procès-verbal complet ?
-Après chaque séance, le greffe inscrit les décisions dans la liste de suivi. Si un plan change, il doit retrouver les mandats ouverts et la dernière version approuvée. Une recherche limitée au dernier procès-verbal risque de créer un doublon.
-L’hébergement interne permet de maîtriser le logiciel installé et le choix des modèles. Au lieu de multiplier les requêtes dans Copilot au sein de chaque service, le greffe peut réunir les contrôles dans un projet Kisuno partagé. La voirie reçoit uniquement l’extrait validé.
-Déroulement Quel plan fait foi devant l’école ?
+Vérifier le visa du plan de marquage devant l’école
+La commune prévoit de refaire le passage piéton devant l’école avant la fin mai. Un nouveau plan a été déposé depuis. Avant de transmettre le mandat, le greffe vérifie quel emplacement a été approuvé.
 Procès-verbal · Point 4 Distinguer le délai de la condition
 Le marquage devant l’école doit être refait d’ici au 31 mai. Il faut d’abord le visa du service des constructions. Le greffe demande de relever séparément la date, la condition et la référence.
 Registre des plans · Révision B Retrouver le visa manquant
 La révision A porte une signature. La version B déplace le passage et reste à l’état de projet. Le visa précédent ne couvre pas le nouvel emplacement. Le service reçoit les deux versions pour examen.
+Registre des plans · École
+A · Confirmé Passage actuel
+B · En attente 12 m plus à l’est
 Mandats en cours · W-18 Compléter le mandat existant
 W-18 concerne le même passage. Le greffe y ajoute la validation en attente. La voirie peut réserver le matériel, mais attend la confirmation avant d’intervenir.
 Question dans le chat d’équipe
 Compare le point 4 au registre des plans et aux mandats ouverts. Quelle version a été approuvée ? Cite les sources et signale les doublons possibles.
 Réponse avec références
 W-18 est déjà ouvert. Le point 4 fixe le délai au 31 mai. Seule la révision A est approuvée dans le registre. Le service des constructions doit confirmer le nouvel emplacement de la version B.
-Vérifier la source
-Registre des plans · École
-Révision Emplacement Visa
-A Passage actuel Confirmé
-B 12 m plus à l’est En attente
-Rôles et accès Un extrait pour la voirie
+Accès aux documents selon les responsabilités
+Le greffe doit consulter tout le procès-verbal pour vérifier les conditions et les délais. La voirie a besoin du plan approuvé et de son mandat. Lui transférer le procès-verbal entier révélerait les autres dossiers de la séance.
+Avec Kisuno, le greffe peut conserver le contrôle et les réponses du service des constructions dans un même projet. La commune utilise son propre serveur. Le service informatique choisit les dossiers consultables, le modèle qui traite les demandes et le calendrier des mises à jour.
+Accès du greffe, des constructions et de la voirie
 Hébergement et modèles
+Le service des constructions fournit au greffe un extrait du registre des plans. Seuls les services concernés accèdent aux projets de plans et au procès-verbal complet.
 Rôle Lieu du modèle Données accessibles
 Rôle Greffe
 Lieu du modèle Suisse
-Données accessibles Procès-verbaux approuvés et suivi
+Données accessibles Procès-verbaux, extraits de plans et mandats
 Rôle Constructions
 Lieu du modèle Suisse
 Données accessibles Registre des plans et mandat W-18
 Rôle Voirie
 Lieu du modèle Suisse
 Données accessibles Extrait validé du mandat
-Le greffe place l’extrait dans un projet distinct. La voirie n’a pas accès aux archives du conseil. Avant le lancement, la commune vérifie avec un compte de test qu’une recherche sur un autre point de séance ne donne aucun résultat.
-Le premier mois Estimer le temps gagné
-Décisions par mois 36
-Avant, par dossier 18 min
-Avec vérification, par dossier 7 min
-Mise en place le premier mois 2 h
-Temps habituel 10 h 48 min
-Avec Kisuno et mise en place 6 h 12 min
-Temps gagné le premier mois 4 h 36 min
-Estimation fondée sur des hypothèses modifiables. Le temps de mise en place et de formation est déduit une seule fois du gain total.
-Objectif du premier mois
-Pour au moins 32 des 36 décisions, le greffe devrait identifier le responsable et le délai dès le premier contrôle. Une absence de délai signalée explicitement compte aussi.
-Que vérifier après quatre semaines ?
-Combien de décisions comportent dès la première lecture un délai, un responsable et une référence ?
-Combien de mandats en cours peut-on compléter au lieu de créer un doublon ?
-Combien de questions arrivent au greffe seulement après transmission à la voirie ?
-Comparer deux séances avec un nombre similaire de décisions. Mesurer le travail entre l’ouverture du procès-verbal et la vérification du mandat. Compter à part le temps d’attente des décisions politiques.
+Vérification avant transmission
+Le greffe dépose l’extrait validé dans un projet distinct. Avant la transmission, il vérifie avec un compte de la voirie que les recherches excluent les archives du conseil et les projets de plans.
+Projection pour le premier mois Suivi de 36 décisions communales
+Le nombre de dossiers, leur répartition et les durées sont des estimations. Le temps avec Kisuno comprend le contrôle par le personnel.
+Nouveaux mandats avec responsable et délai 29
+Mandats existants mis à jour 3
+Décisions à clarifier 4
+Le greffe pourrait compléter trois mandats existants et devrait clarifier quatre décisions. La durée comprend la lecture du procès-verbal et la préparation du mandat. Les délais politiques sont exclus.
+Traitement manuel (18 min par dossier) 10 h 48 min
+Traitement avec Kisuno (7 min par dossier) 4 h 12 min
+Configuration et formation 2 h
+Gain de temps estimé 4 h 36 min
 Contexte métier · BFU ↗
 
-## IA à l’hôpital – Préparer les arrivées avec des modèles suisses | Kisuno
+## IA à l’hôpital – Accueil du personnel et droits d’accès | Kisuno
 https://kisuno.ai/fr/spital
 
-Administration hospitalière Une recrue, deux sites
-Une collaboratrice débute lundi aux admissions et rejoint un deuxième site mercredi. Son badge est commandé, mais l’accès au second bâtiment attend une confirmation.
+Préparer l’arrivée du personnel à l’hôpital avec Kisuno
+Avant la prise de fonction, les ressources humaines, l’informatique et l’accueil doivent coordonner les accès et les séances d’introduction. Kisuno vérifie les exigences de chaque site et signale les autorisations manquantes.
 Voir le déroulement
-Profil et hypothèses de travail
+Configuration envisagée
 Équipe 50 à 80 personnes
 Hébergement Chez Kisuno en Argovie
 Modèles d’IA DeepSeek Flash en Suisse uniquement
 Sources Liste d’entrée, matrice des rôles, calendrier d’accueil
-Pourquoi Kisuno ? Une liste commune aux trois services
-Les RH tiennent la liste des arrivées, l’informatique gère les rôles et l’accueil prépare les badges. Un changement de site ne parvient parfois qu’à un service. Le rapprochement prend du temps lorsque plusieurs personnes arrivent le même lundi.
-L’administration cherche un espace partagé pour les questions et les tâches. Des modèles d’IA approuvés et des documents de référence offrent une alternative aux comptes privés. Le processus ne demande ni dossier patient ni dossier personnel complet.
-Déroulement Que manque-t-il pour le second site ?
-RH · Fiche E-24 Commencer par une référence
-Les RH renseignent la date, la fonction et les sites. Kisuno les compare à la liste d’entrée. Le nom reste dans le système RH. La référence E-24 suffit pour le projet.
-Informatique · Matrice, ligne 12 Distinguer commande et autorisation
-Le rôle standard couvre l’accueil du bâtiment A. Le bâtiment B exige un accord distinct de la direction du site. L’informatique doit le vérifier. La commande du badge ne prouve pas le droit d’accès.
-Accueil · Calendrier Résoudre un conflit d’horaire
-La visite du bâtiment B est prévue mercredi à 9 h. La formation obligatoire finit à 10 h. Le secrétariat confirme avec la responsable le créneau libre de 11 h avant d’envoyer l’invitation.
-Question dans le chat d’équipe
-Vérifie E-24 avec la liste d’entrée, la ligne 12 de la matrice et le calendrier. Que reste-t-il à valider pour chaque site ? Propose un horaire compatible.
-Réponse avec références
-Le rôle standard couvre le bâtiment A. Selon la ligne 12, il manque l’accord de la direction pour B. Mercredi à 9 h, la visite coïncide avec la formation. Le calendrier indique une disponibilité à 11 h.
-Vérifier la source
-Matrice · Ligne 12
-Site Profil Accord
-Site A Accueil Rôle standard
-Site B Accueil Direction du site
-Rôles et accès Uniquement des modèles hébergés en Suisse
+Coordination entre les trois services
+Pour une personne affectée à deux sites, la mention « badge commandé » confirme seulement que l’accueil a demandé la carte. La direction du deuxième site doit encore autoriser l’accès. En cas de changement tardif, le service informatique risque de l’apprendre le jour de l’arrivée.
+L’hôpital veut attribuer chaque tâche à un service et fixer un délai. Dans Kisuno, les trois services suivent la même référence. L’accueil peut ainsi déplacer la visite sans ouvrir le dossier personnel.
+Modèles d’IA hébergés en Suisse pour les RH
 Hébergement et modèles
+Dans une petite équipe, la fonction, le lieu et la date d’entrée peuvent suffire à identifier une personne. L’hôpital autorise donc uniquement des modèles hébergés en Suisse. Il utilise DeepSeek Flash et exclut tout recours à un service étranger en cas de panne.
 Rôle Lieu du modèle Données accessibles
 Rôle RH
 Lieu du modèle Suisse
@@ -247,58 +227,75 @@ Données accessibles Matrice et demandes approuvées
 Rôle Accueil
 Lieu du modèle Suisse
 Données accessibles État des badges et horaires
-Seuls des services de modèles en Suisse sont configurés. Le choix libre et le basculement vers un modèle à l’étranger sont désactivés. Le système clinique reste déconnecté. Le service compétent accorde les accès dans son outil habituel. Le choix des modèles et les droits sur les données se règlent séparément. Pour le test, l’accueil demande un dossier du personnel. La source doit refuser l’accès.
-Le premier mois Estimer le temps gagné
-Arrivées par mois 24
-Avant, par dossier 45 min
-Avec vérification, par dossier 20 min
-Mise en place le premier mois 3 h
-Temps habituel 18 h
-Avec Kisuno et mise en place 11 h
-Temps gagné le premier mois 7 h
-Estimation fondée sur des hypothèses modifiables. Le temps de mise en place et de formation est déduit une seule fois du gain total.
-Objectif du premier mois
-Pour au moins 22 des 24 arrivées, chaque question d’accès devrait être attribuée à un service au plus tard la veille. Cette attribution ne vaut pas autorisation.
-Que vérifier après quatre semaines ?
-Pour combien d’arrivées tous les accords sont-ils confirmés la veille ?
-Combien de conflits sont détectés avant l’envoi des invitations ?
-Combien de questions sur les badges ou les comptes arrivent la première semaine ?
-Additionner le temps de travail des trois services pour chaque entrée. Séparer les arrivées reportées pour vérifier si la charge diminue vraiment ou passe simplement des RH à l’informatique.
+Informations accessibles par service
+Les RH conservent les noms et les contrats dans leur système. L’informatique voit les fonctions et autorisations. L’accueil consulte les commandes de badges et le calendrier. Aucune connexion aux dossiers des patients n’est prévue.
+Contrôler les accès et les horaires avant la prise de fonction
+Une nouvelle réceptionniste commence lundi dans le bâtiment A. Mercredi, elle travaille pour la première fois dans le bâtiment B. Les RH préparent les deux affectations sous la référence E-24.
+RH · Fiche E-24 Vérifier les deux affectations
+Les RH renseignent la date, la fonction et les sites. Kisuno les compare à la liste d’entrée. Le nom reste dans le système RH. La référence E-24 suffit pour le projet.
+Informatique · Matrice, ligne 12 Demander l’accès au bâtiment B
+Le tableau des droits indique que le profil de l’accueil couvre le bâtiment A. L’informatique demande l’accord de la direction du bâtiment B, consigne sa réponse et attend sa confirmation avant d’activer l’accès.
+Accueil · Calendrier Résoudre un conflit d’horaire
+La visite du bâtiment B est prévue mercredi à 9 h. La formation obligatoire finit à 10 h. Le secrétariat confirme avec la responsable le créneau libre de 11 h avant d’envoyer l’invitation.
+Mercredi · Visite du bâtiment B
+09:00 Visite en conflit avec la formation
+10:00 Fin de la formation obligatoire
+11:00 Créneau libre pour la visite
+Question dans le chat d’équipe
+Vérifie E-24 avec la liste d’entrée, la ligne 12 de la matrice et le calendrier. Que reste-t-il à valider pour chaque site ? Propose un horaire compatible.
+Réponse avec références
+Le rôle standard couvre le bâtiment A. Selon la ligne 12, il manque l’accord de la direction pour B. Mercredi à 9 h, la visite coïncide avec la formation. Le calendrier indique une disponibilité à 11 h.
+Consulter la source
+Accès du personnel d’accueil · Ligne 12
+Site Profil Accord
+Site A Accueil Rôle standard
+Site B Accueil Direction du site
+Projection pour le premier mois Préparation de 24 arrivées
+Le nombre de dossiers, leur répartition et les durées sont des estimations. Le temps avec Kisuno comprend le contrôle par le personnel.
+Accès confirmés sur tous les sites 19
+Accords attendus des directions locales 3
+Affectations encore à préciser 2
+La veille de l’arrivée, cinq dossiers demanderaient encore des précisions. Le total des heures des trois services permet de vérifier si une étape supplémentaire en informatique réduit réellement les demandes à l’accueil.
+Traitement manuel (45 min par dossier) 18 h
+Traitement avec Kisuno (20 min par dossier) 8 h
+Configuration et formation 3 h
+Gain de temps estimé 7 h
 Contexte métier · Kantonsspital Baden ↗
 
-## IA et recyclage – Vérifier les pesées et les tarifs contractuels | Kisuno
+## IA et recyclage – Vérifier les pesées et les tarifs | Kisuno
 https://kisuno.ai/fr/recycling
 
-Recyclage Quel tarif à la pesée ?
-Deux bennes de même matériau peuvent avoir des prix à la tonne différents. Le contrat, la date de livraison et le volume de la benne déterminent le tarif.
+Vérifier les factures d’une entreprise de recyclage avec Kisuno
+Pour une même tonne de bois usagé, le tarif varie selon le client et la taille de la benne. Kisuno retrouve le contrat applicable à chaque ticket de pesée et signale les écarts dans le projet de facture Abacus.
 Voir le déroulement
-Profil et hypothèses de travail
+Configuration envisagée
 Équipe 15 à 30 personnes
 Hébergement Chez Kisuno en Argovie
 Modèles d’IA DeepSeek Flash en Suisse, Claude dans l’UE pour le développement
-Sources Tickets de pesée, contrats, export Abacus
-Pourquoi Kisuno ? Remonter du montant à la ligne du contrat
-Dans une entreprise de recyclage, le préposé à la pesée devait chercher la grille de chaque client pour chaque livraison. Plusieurs versions coexistaient. Une erreur de grille était difficile à repérer sur la facture lorsque le prix avait été recopié sans faute.
-L’entreprise a indexé les contrats pour retrouver les passages pertinents. Dans Kisuno, le tarif et le ticket se vérifient dans le même chat. La comptabilité peut traiter un écart avec la répartition sans recommencer la recherche.
-Déroulement Comment arrive-t-on à CHF 307.20 ?
+Sources Tickets de pesée, contrats, Abacus
+Le tarif applicable à la date de livraison
+La bascule enregistre le poids et le type de matériau. Pour facturer, il faut aussi connaître le volume de la benne et les conditions de chaque client. Si le contrat change entre la livraison et la facturation, le tarif le plus récent peut donner un montant erroné.
+La comptabilité devait chercher la convention dans le dossier du client et appeler le service de répartition en cas de doute. Avec Kisuno, les deux services peuvent consulter la même ligne du contrat et sa date d’effet. La réponse reste dans le chat avec le ticket, ce qui permet de justifier le prix en cas de réclamation.
+Rapprocher le ticket de pesée, le contrat et la facture
+Le 12 novembre, le client K-17 livre du bois usagé dans une benne de 6 m³. Avant l’envoi, la comptabilité vérifie le tarif appliqué par Abacus pour cette livraison.
 Ticket · 12 novembre Séparer poids et volume
 Le ticket K-17 indique 2,4 tonnes de bois usagé dans une benne de 6 m³. Le volume détermine la tranche, le poids net sert à la facturation. Si la taille manque, le service de répartition doit la préciser.
 Contrat K-17 · Page 3 Vérifier la date d’application
-La version du 1er octobre fixe CHF 140 par tonne en dessous de 5 m³, CHF 128 de 5 à moins de 10 m³ et CHF 115 dès 10 m³. Kisuno retrouve la ligne dans les documents autorisés et la présente à côté de la réponse.
-Abacus · Projet de facture Contrôler les écarts
-L’export applique encore CHF 140. La différence atteint CHF 28.80 pour cette livraison. La comptabilité vérifie le contrat et corrige le projet dans l’ERP. Le transport reste une ligne séparée.
-Question dans le chat d’équipe
-Quel tarif appliquer à K-17 le 12 novembre pour 6 m³ de bois usagé et 2,4 t ? Indique version, page, calcul et écart avec le projet Abacus. Signale toute donnée manquante.
-Réponse avec références
-Contrat K-17, applicable dès le 1er octobre, page 3. Avec 6 m³, la tranche intermédiaire s’applique. 2,4 t × CHF 128 = CHF 307.20. Le projet à CHF 336.00 est supérieur de CHF 28.80.
-Vérifier la source
+L’accord valable dès le 1er octobre fixe le prix à CHF 128 par tonne pour une benne de 5 à moins de 10 m³. Kisuno recherche la ligne par client, matériau et date de livraison. Si deux conventions couvrent la même date, la comptabilité doit clarifier laquelle fait foi.
 Contrat K-17 · Page 3
 Volume CHF par tonne Prix pour 2,4 t
 Moins de 5 m³ 140 336.00
 De 5 à moins de 10 m³ 128 307.20
 Dès 10 m³ 115 276.00
-Rôles et accès Contrats en Suisse, scripts dans l’UE
+Abacus · Projet de facture Contrôler les écarts
+Abacus applique encore CHF 140 par tonne, soit CHF 336.00 pour 2,4 tonnes. Le contrat donne CHF 307.20. La comptabilité contrôle la différence de CHF 28.80 et corrige la facture dans Abacus. Le transport reste une ligne séparée.
+Question dans le chat d’équipe
+Quel tarif appliquer à K-17 le 12 novembre pour 6 m³ de bois usagé et 2,4 t ? Indique version, page, calcul et écart avec le projet Abacus. Signale toute donnée manquante.
+Réponse avec références
+Contrat K-17, applicable dès le 1er octobre, page 3. Avec 6 m³, la tranche intermédiaire s’applique. 2,4 t × CHF 128 = CHF 307.20. Le projet à CHF 336.00 est supérieur de CHF 28.80.
+Accès aux contrats et à Abacus en Suisse
 Hébergement et modèles
+Les contrats indiquent les rabais accordés à chaque client. Seul DeepSeek Flash hébergé en Suisse traite ces demandes. La comptabilité fournit un extrait d’Abacus en lecture seule. La répartition consulte les tickets et les clauses utiles. La comptabilité garde la responsabilité des corrections dans Abacus.
 Rôle Lieu du modèle Données accessibles
 Rôle Répartition
 Lieu du modèle Suisse
@@ -309,23 +306,19 @@ Données accessibles Contrats et export Abacus en lecture seule
 Rôle Développement
 Lieu du modèle UE
 Données accessibles Fichiers de test sans accès aux contrats ni à l’ERP
-L’environnement de développement utilise un modèle dans l’UE sans connecteurs internes. Les scripts d’import sont testés avec des en-têtes neutres et des valeurs de test. Seul l’environnement suisse reçoit l’export Abacus autorisé. La saisie dans l’ERP reste manuelle. Changer de modèle dans le projet européen ne doit pas donner accès aux tarifs. L’informatique vérifie avec le rôle de développement que la recherche de K-17 reste vide et qu’aucun outil ERP n’est accessible.
-Le premier mois Estimer le temps gagné
-Tickets par mois 480
-Avant, par dossier 6 min
-Avec vérification, par dossier 2 min
-Mise en place le premier mois 6 h
-Temps habituel 48 h
-Avec Kisuno et mise en place 22 h
-Temps gagné le premier mois 26 h
-Estimation fondée sur des hypothèses modifiables. Le temps de mise en place et de formation est déduit une seule fois du gain total.
-Objectif du premier mois
-Pour au moins 450 tickets sur 480, la comptabilité devrait trouver le tarif applicable sans seconde recherche. En cas de doute, la facture reste en attente.
-Que vérifier après quatre semaines ?
-Pour combien de tickets le bon tarif est-il disponible du premier coup ?
-Combien de fois manque-t-il un volume, un code matière ou un contrat valable à la livraison ?
-Combien de projets sont corrigés avant envoi et combien d’avoirs faut-il établir ensuite ?
-Comparer une semaine avec Kisuno et une sans. Inclure la recherche, le contrôle et les demandes de précision pour chaque ticket. Un écart tarifaire ne constitue ni une recette supplémentaire ni un gain de temps.
+Utilisation de Claude pour développer le logiciel d’importation
+L’équipe de développement se sert de Claude dans un environnement distinct dans l’UE pour programmer et tester l’importation des tickets. Si une nouvelle balance indique des kilogrammes, Claude aide à écrire un test qui vérifie la conversion de 2 400 kg en 2,4 tonnes. Des fichiers de test suffisent. Cet environnement ne dispose d’aucune connexion à Abacus ni aux dossiers clients.
+Un deuxième test vérifie que le programme ne convertit pas à nouveau un poids déjà exprimé en tonnes. Le service comptable peut utiliser le programme testé en Suisse sans envoyer de tickets à Claude.
+Projection pour le premier mois Traitement de 480 tickets de pesée
+Le nombre de dossiers, leur répartition et les durées sont des estimations. Le temps avec Kisuno comprend le contrôle par le personnel.
+Tickets avec un tarif clairement établi 450
+Demandes sur la taille de la benne 18
+Livraisons dont la version du contrat reste à confirmer 12
+La comptabilité pourrait vérifier directement 450 tarifs. Les 30 autres demanderaient une clarification. Pour évaluer le bénéfice, il faut relever le temps de recherche par ticket et le nombre de factures corrigées après envoi.
+Traitement manuel (6 min par dossier) 48 h
+Traitement avec Kisuno (2 min par dossier) 16 h
+Configuration et formation 6 h
+Gain de temps estimé 26 h
 Contexte métier · Lindau Recycling ↗
 
 ## Recherche IA dans SharePoint et les fichiers internes | Kisuno

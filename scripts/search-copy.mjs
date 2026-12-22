@@ -1,6 +1,8 @@
 // Public editorial copy in the same order as the language menu. The first
 // line in each pair is the page title, the second the search description.
+import { readFileSync } from 'node:fs';
 export const languages = ['de','en','fr','it','es'];
+const reports = languages.map(lang=>JSON.parse(readFileSync(new URL(`./cases/${lang}.json`,import.meta.url),'utf8')));
 export const meta = {
   index: [
     ['Kisuno – Schweizer KI-Assistent für Unternehmen', 'KI für Schweizer KMU und Teams. Dokumente mit Quellen prüfen, Excel auswerten und Projekte im Chat planen. Hosting im Aargau oder auf dem eigenen Server.'],
@@ -54,9 +56,9 @@ export const meta = {
 };
 export const titles = {
   konnektoren: ['KI mit Microsoft 365 und SharePoint verbinden','AI integrations for Microsoft 365 and SharePoint','Intégrations IA pour Microsoft 365 et SharePoint','Integrazioni IA per Microsoft 365 e SharePoint','Integraciones de IA con Microsoft 365 y SharePoint'],
-  gemeinde: ["KI für Gemeinden – Beschlüsse und Fristen nachverfolgen", "AI for local government – Tracking council decisions and deadlines", "IA pour les communes – Suivi des décisions et des délais", "IA per i comuni – Seguire decisioni e scadenze", "IA para ayuntamientos – Seguimiento de acuerdos y plazos"],
-  spital: ["KI im Spital – Personaleintritte mit Schweizer Modellen planen", "AI in hospital administration – Staff onboarding with Swiss models", "IA à l’hôpital – Préparer les arrivées avec des modèles suisses", "IA in ospedale – Gestire gli ingressi con modelli svizzeri", "IA en hospitales – Incorporaciones con modelos suizos"],
-  recycling: ["KI im Recycling – Waagscheine und Vertragspreise prüfen", "AI for recycling – Checking weighbridge tickets against contract rates", "IA et recyclage – Vérifier les pesées et les tarifs contractuels", "IA nel riciclaggio – Verificare pesature e tariffe", "IA para reciclaje – Verificar pesajes y tarifas de contrato"],
+  gemeinde: reports.map(t=>t.gemeinde.seo),
+  spital: reports.map(t=>t.spital.seo),
+  recycling: reports.map(t=>t.recycling.seo),
   handbuch: ['KI-Chat einrichten und selbst hosten – Handbuch','AI chat setup and self-hosting guide','Guide du chat IA et de l’auto-hébergement','Guida alla chat IA e all’installazione sul server','Guía del chat con IA y del alojamiento propio'],
   demo: ['KI-Demo – Vom Kundentermin zum Aufgabenplan','AI demo – From client visit to task list','Démo IA – Du rendez-vous client au plan d’action','Demo IA – Dalla visita al cliente alle attività','Demo de IA – De la visita al cliente al plan de tareas'],
   projektfilm: ['KI für Projektmanagement – Der Projektfilm','AI for project management – A video walkthrough','Gestion de projet avec l’IA – Démo vidéo','IA per la gestione dei progetti – Video demo','IA para la gestión de proyectos – Vídeo de ejemplo']

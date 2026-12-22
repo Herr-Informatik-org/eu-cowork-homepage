@@ -68,14 +68,14 @@ Self-hosting Kisuno
 Kisuno is written in Rust and uses PostgreSQL. We plan to release the source code under the MIT licence.
 Quick start
 Kisuno in practice
-Local government · Putting council decisions into practice
-Kisuno checks the minutes against the plan register. The clerk sees which work orders can go out and which still need approval.
+Local government · Track council decisions and deadlines
+The clerk checks a decision on a school crossing against two plans. Kisuno finds the open work order and the missing approval.
 https://kisuno.ai/en/gemeinde
-Hospital administration · Getting ready for the first day
-HR, IT and reception compare their onboarding lists. Kisuno identifies the missing approval at the second site and who needs to request it.
+Hospital administration · Prepare for new hospital staff
+Kisuno checks access at both sites and finds an induction slot that fits around mandatory training.
 https://kisuno.ai/en/spital
-Recycling · Check charges against weighbridge tickets
-Three rates could apply to 2.4 tonnes of waste wood. Kisuno finds the contract row and shows accounts how the charge is calculated.
+Recycling · Check weighbridge tickets against contracts
+Kisuno finds the agreed rate per tonne for each skip size. Accounts can check discrepancies before sending the invoice.
 https://kisuno.ai/en/recycling
 Read the example
 More industries on the blog
@@ -144,99 +144,79 @@ Choose an in-house model or an external provider before sending a message. The l
 Watch a short demo
 Before using Kisuno For a complete picture, also review access permissions, connected services and agreements with each provider.
 
-## AI for local government – Tracking council decisions and deadlines | Kisuno
+## AI in local government – Tracking council decisions | Kisuno
 https://kisuno.ai/en/gemeinde
 
-Local government From council decision to work order
-The maintenance crew needs to renew road markings before school starts. The minutes set a deadline, yet the revised plan lacks approval. Which work can begin?
+Tracking council decisions with Kisuno
+After a council meeting, the clerk turns decisions in the minutes into work orders. Kisuno checks deadlines against open tasks and highlights approvals that are still missing.
 View workflow
-Deployment profile and planning assumptions
+Proposed setup
 Team size 20–40 people
 Hosting Municipal server
 AI models DeepSeek Flash in Switzerland
 Sources Council minutes, plan register, open work orders
-Why Kisuno? Who needs to see the full minutes?
-After each meeting, the clerk turns decisions into work orders. If a plan changes, the clerk also has to find previous orders and the last approved drawing. Searching only the latest minutes can easily lead to duplicate work.
-Self-hosting gives the municipality control over the software it runs and its choice of models. Instead of each office making its own Copilot request, the clerk can coordinate the review in a shared Kisuno project. The maintenance crew receives only the approved extract.
-Workflow Which plan applies to the school route?
+Checking approval for a school crossing
+The council wants the crossing outside the school repainted by the end of May. A new plan has since been submitted. Before issuing the order, the clerk checks which location has been approved.
 Council minutes · Item 4 Separate the deadline from the condition
 The markings outside the school are due for renewal by 31 May. The planning office must approve the drawing first. The clerk asks for the date, condition and supporting passage as separate fields.
 Plan register · Revision B Trace the missing approval
 Revision A carries a signature. Revision B moves the crossing and is marked “Draft”. The earlier approval does not cover the new location. The planning office receives a query with both revisions.
+Plan register · School crossing
+A · Confirmed Existing crossing
+B · Pending 12 m further east
 Open work orders · W-18 Update the existing order
 W-18 covers the same crossing. The clerk adds the missing approval to that order. The crew can reserve materials while work on site remains on hold.
 Question in the team chat
 Check item 4 against the plan register and open orders. Which revision is approved? Cite each source and flag potential duplicates.
 Answer with sources
 W-18 is already open. Item 4 sets a deadline of 31 May. Only revision A has been approved in the register. The planning office needs to confirm the new location in revision B.
-Check the source
-Plan register · School crossing
-Revision Location Approval
-A Existing crossing Confirmed
-B 12 m further east Pending
-Roles and access An extract for the maintenance crew
+Working together with separate access rights
+The clerk needs the full minutes to check conditions and deadlines. The maintenance team needs the approved plan and the work order. Forwarding the full minutes would expose unrelated council business.
+Kisuno lets the clerk keep the review and the planning office’s replies in one project. Running Kisuno on the council’s own server lets IT choose which folders to index, which model handles queries and when to install software updates.
+Access for the clerk, planning office and maintenance team
 Hosting and models
+The planning office shares an extract from the plan register with the clerk. Only the relevant departments can see the drafts and complete minutes.
 Role Model location Approved sources
 Role Clerk’s office
 Model location Switzerland
-Approved sources Approved minutes and open orders
+Approved sources Minutes, plan extract and open work orders
 Role Planning office
 Model location Switzerland
 Approved sources Plan register and order W-18
 Role Maintenance
 Model location Switzerland
 Approved sources Approved extract of the order
-The clerk saves the extract in a separate project. The crew has no access to the council archive. Before rollout, the municipality uses a test account to check that a search for an unrelated agenda item returns nothing.
-The first month Estimate time saved
-Decisions per month 36
-Previous time per case 18 min
-Including review 7 min
-First-month setup 2 h
-Previous workload 10 h 48 min
-With Kisuno and setup 6 h 12 min
-Time saved in month one 4 h 36 min
-Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.
-First-month target
-For at least 32 of 36 decisions, the clerk should know who acts by when after the first review. An explicit flag for an absent deadline also counts.
-What to check after four weeks
-How many decisions include a deadline, an owner and a source on the first pass?
-How often does the clerk update an existing order instead of creating a duplicate?
-How many questions reach the clerk only after handover to the crew?
-Compare two meetings with similar numbers of decisions. Time the work from opening the minutes to checking the work order. Record time spent waiting for council decisions separately.
+Checking permissions before handover
+The clerk creates a separate project for the approved extract. Before handing it over, a test using a maintenance account confirms that neither council archives nor draft plans can be searched.
+First-month projection Following up 36 council decisions
+Case volumes, outcomes and handling times are estimates. Time with Kisuno includes review by staff.
+New tasks with an owner and deadline 29
+Updates to existing work orders 3
+Decisions requiring clarification 4
+The clerk could update three existing orders and would need to clarify four decisions with the relevant department. Handling time covers reviewing minutes and preparing tasks. It excludes time waiting for a political decision.
+Manual processing (18 min per case) 10 h 48 min
+Processing with Kisuno (7 min per case) 4 h 12 min
+Setup and training 2 h
+Estimated time saved 4 h 36 min
 Industry background · BFU ↗
 
-## AI in hospital administration – Staff onboarding with Swiss models | Kisuno
+## AI in hospitals – Planning staff onboarding and access | Kisuno
 https://kisuno.ai/en/spital
 
-Hospital administration One new hire, two sites
-A new administrator starts on Monday. On Wednesday she moves to a second site. Her badge is on order, but access to the second building is still pending.
+Planning hospital staff onboarding with Kisuno
+Before a new employee starts, HR, IT and reception need to agree on building access and induction dates. Kisuno checks the requirements for each site and flags missing approvals and timetable clashes.
 View workflow
-Deployment profile and planning assumptions
+Proposed setup
 Team size 50–80 people
 Hosting Hosted by Kisuno in Aargau
 AI models DeepSeek Flash in Switzerland only
 Sources Onboarding checklist, role matrix, induction calendar
-Why Kisuno? One checklist for HR, IT and reception
-HR maintains the starter list, IT works from a role matrix and reception handles badges. A site change may reach just one of them. Reconciling the lists is especially time-consuming when several people start on the same Monday.
-A shared workspace keeps questions and tasks together. Approved templates and a consistent choice of models give staff an alternative to personal AI accounts. This process requires no patient records or complete personnel files.
-Workflow What is missing for the second site?
-HR · Record E-24 Start with a reference number
-HR supplies the start date, job function and sites. Kisuno checks the details against the onboarding list. The name stays in the HR system. The project uses E-24.
-IT · Role matrix, row 12 Distinguish a request from an approval
-The standard role covers reception in building A. Building B needs separate confirmation from the site manager. IT receives a review task. An order for a badge is no proof of access.
-Reception · Induction calendar Resolve a scheduling clash
-The induction in building B is set for Wednesday at 9 am, but mandatory training runs until 10. The office checks the 11 am slot with the team lead before sending an invitation.
-Question in the team chat
-Check E-24 against the onboarding list, row 12 of the role matrix and the induction calendar. Which requirements are outstanding at each site? Suggest a time that works.
-Answer with sources
-The standard role covers building A. Row 12 requires approval from the site manager for building B. Wednesday’s 9 am induction overlaps with training. The calendar shows an opening at 11 am.
-Check the source
-Role matrix · Row 12
-Site Profile Approval
-Building A Reception Standard role
-Building B Reception Site manager
-Roles and access Swiss-hosted models only
+Coordinating HR, IT and reception
+When a new starter works at two sites, “badge ordered” only confirms that reception has requested a card. The second site manager still needs to approve access. A last-minute change of site may only reach IT once the employee asks for help.
+The hospital needs someone responsible for each outstanding task and a deadline for it. With Kisuno, staff can follow the same onboarding record by reference number. Reception can rearrange the induction without opening the personnel file.
+Swiss-hosted AI for staff administration
 Hosting and models
+A job, a site and a start date can identify someone in a small team. The hospital therefore allows only models running in Switzerland. It uses DeepSeek Flash and rules out switching to a service abroad during an outage.
 Role Model location Approved sources
 Role HR
 Model location Switzerland
@@ -247,58 +227,75 @@ Approved sources Role matrix and approved requests
 Role Reception
 Model location Switzerland
 Approved sources Badge status and induction dates
-This installation uses only Swiss model endpoints. Unrestricted model selection and overseas fallbacks are disabled. The clinical information system is disconnected. The authorised team grants access through the existing system. Model permissions and data access are configured separately. In a test, reception requests a personnel file. Access must be denied at the source.
-The first month Estimate time saved
-New hires per month 24
-Previous time per case 45 min
-Including review 20 min
-First-month setup 3 h
-Previous workload 18 h
-With Kisuno and setup 11 h
-Time saved in month one 7 h
-Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.
-First-month target
-For at least 22 of 24 starters, every outstanding access question should have an owner by the day before arrival. Assigning a task does not grant access.
-What to check after four weeks
-How many starters have all required approvals the day before they arrive?
-How many scheduling conflicts are spotted before invitations go out?
-How many questions about badges or accounts arise during the first week?
-Add up processing time across all three teams for each hire. Track postponed starts separately to see if overall work falls or simply moves from HR to IT.
+Information available to each department
+Names and contracts stay in the HR system. IT sees roles and approvals. Reception can check the card order and induction dates. This workflow does not connect to patient records.
+Checking access and induction dates before the first day
+A new receptionist starts in building A on Monday. Her first shift in building B is on Wednesday. HR uses reference E-24 to coordinate both assignments.
+HR · Record E-24 Check assignments at both sites
+HR supplies the start date, job function and sites. Kisuno checks the details against the onboarding list. The name stays in the HR system. The project uses E-24.
+IT · Role matrix, row 12 Request access to building B
+The table of access rights shows that the standard reception role covers building A. IT requests approval from the manager of building B, records the reply and grants access only once approval arrives.
+Reception · Induction calendar Resolve a scheduling clash
+The induction in building B is set for Wednesday at 9 am, but mandatory training runs until 10. The office checks the 11 am slot with the team lead before sending an invitation.
+Wednesday · Induction in building B
+09:00 Induction clashes with training
+10:00 Mandatory training ends
+11:00 Available induction slot
+Question in the team chat
+Check E-24 against the onboarding list, row 12 of the role matrix and the induction calendar. Which requirements are outstanding at each site? Suggest a time that works.
+Answer with sources
+The standard role covers building A. Row 12 requires approval from the site manager for building B. Wednesday’s 9 am induction overlaps with training. The calendar shows an opening at 11 am.
+View the source
+Reception access rights · Row 12
+Site Profile Approval
+Building A Reception Standard role
+Building B Reception Site manager
+First-month projection Preparing for 24 new employees
+Case volumes, outcomes and handling times are estimates. Time with Kisuno includes review by staff.
+Starters with access approved at all sites 19
+Approvals still due from site managers 3
+Starters awaiting site assignment 2
+Five cases would still need follow-up the day before work starts. Adding up time spent by HR, IT and reception helps check whether extra work in IT actually reduces enquiries at reception.
+Manual processing (45 min per case) 18 h
+Processing with Kisuno (20 min per case) 8 h
+Setup and training 3 h
+Estimated time saved 7 h
 Industry background · Kantonsspital Baden ↗
 
-## AI for recycling – Checking weighbridge tickets against contract rates | Kisuno
+## AI in recycling – Checking weighbridge tickets and rates | Kisuno
 https://kisuno.ai/en/recycling
 
-Recycling Which rate applies at the weighbridge?
-Two skips containing the same material can have different rates per tonne. The customer agreement, delivery date and skip volume determine which rate applies.
+Checking invoices with Kisuno at a recycling company
+Two customers can pay different rates for the same tonne of waste wood. Kisuno matches each weighbridge ticket to the agreement in force and flags differences in the draft invoice in Abacus.
 View workflow
-Deployment profile and planning assumptions
+Proposed setup
 Team size 15–30 people
 Hosting Hosted by Kisuno in Aargau
 AI models DeepSeek Flash in Switzerland, Claude in the EU for development
-Sources Weighbridge tickets, contracts, Abacus export
-Why Kisuno? Trace a charge back to the contract
-At a recycling company, the weighbridge operator had to find a customer price list for every delivery. Several versions sat side by side. An accurately copied rate from the wrong list was hard to spot on the invoice.
-The business indexed contracts so that searches return the source passage. The team can review the price band and the ticket in one Kisuno chat. Accounts can resolve a discrepancy with dispatch without starting the search again.
-Workflow How does the charge come to CHF 307.20?
+Sources Weighbridge tickets, contracts, Abacus
+Why accounts needs the contract in force on delivery
+The weighbridge records material and weight. Accounts also needs the skip size and the customer’s individual rate sheet. If the contract changed between delivery and invoicing, the latest version could lead to an incorrect charge.
+Staff used to search customer folders and call dispatch for missing details. The reason to use Kisuno is that both teams can check the same contract row and its effective date. The team chat records the clarification alongside the ticket, so accounts can reconstruct the charge if the customer queries it later.
+Comparing a ticket, a contract and an invoice
+On 12 November, customer K-17 delivers waste wood in a 6 m³ skip. Before sending the invoice, accounts checks the rate that Abacus applied to this delivery.
 Ticket · 12 November Separate weight from volume
 Ticket K-17 shows 2.4 tonnes of waste wood in a 6 m³ skip. The volume selects the rate and the net weight sets the charge. If the skip size is missing, dispatch needs to clarify it.
 Contract K-17 · Page 3 Find the rate on the delivery date
-The version effective 1 October lists CHF 140 per tonne below 5 m³, CHF 128 from 5 to under 10 m³ and CHF 115 from 10 m³. Kisuno retrieves the matching row from the approved documents and shows it alongside the answer.
-Abacus · Draft invoice Review the exceptions
-The export still uses the previous CHF 140 rate. The difference is CHF 28.80 for this delivery. Accounts checks the clause and corrects the draft in the ERP system. Transport and other items stay separate.
-Question in the team chat
-Which rate applies to K-17 on 12 November for 6 m³ of waste wood weighing 2.4 t? Show the contract version, page, calculation and difference from the Abacus draft. Flag missing fields.
-Answer with sources
-Contract K-17, effective 1 October, page 3. At 6 m³ the middle band applies. 2.4 t × CHF 128 = CHF 307.20. The draft of CHF 336.00 is CHF 28.80 higher.
-Check the source
+The agreement effective from 1 October sets a rate of CHF 128 per tonne for skips from 5 to under 10 m³. Kisuno finds the row by customer, material and delivery date. Accounts investigates if two agreements cover that date.
 Contract K-17 · Page 3
 Volume CHF per tonne Charge for 2.4 t
 Under 5 m³ 140 336.00
 5 to under 10 m³ 128 307.20
 From 10 m³ 115 276.00
-Roles and access Swiss contract data and EU development
+Abacus · Draft invoice Review the exceptions
+The Abacus draft still uses CHF 140 per tonne, or CHF 336.00 for 2.4 tonnes. The agreed price gives CHF 307.20. Accounts checks the CHF 28.80 difference against the contract and corrects the draft in Abacus. Transport remains a separate charge.
+Question in the team chat
+Which rate applies to K-17 on 12 November for 6 m³ of waste wood weighing 2.4 t? Show the contract version, page, calculation and difference from the Abacus draft. Flag missing fields.
+Answer with sources
+Contract K-17, effective 1 October, page 3. At 6 m³ the middle band applies. 2.4 t × CHF 128 = CHF 307.20. The draft of CHF 336.00 is CHF 28.80 higher.
+Access to contracts and Abacus in Switzerland
 Hosting and models
+Individual discounts are confidential. DeepSeek Flash processes the rate lookup in Switzerland. Accounts provides a read-only extract from Abacus. Dispatch can see the relevant contract clauses and tickets. Only accounts changes invoices in Abacus.
 Role Model location Approved sources
 Role Dispatch
 Model location Switzerland
@@ -309,23 +306,19 @@ Approved sources Contracts and read-only Abacus export
 Role Development
 Model location EU
 Approved sources Test files without ERP or contract access
-Developers write scripts in a separate environment with an EU model and no internal connectors. They test the import with neutral column names and test values. Only the Swiss environment receives the approved Abacus export. Updates to the ERP remain manual. Switching models in the EU project must never open the price lists. IT checks that a search for K-17 as a developer returns no results and that no ERP tool is available.
-The first month Estimate time saved
-Tickets per month 480
-Previous time per case 6 min
-Including review 2 min
-First-month setup 6 h
-Previous workload 48 h
-With Kisuno and setup 22 h
-Time saved in month one 26 h
-Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.
-First-month target
-Accounts should find the applicable contract row without a second search for at least 450 of 480 tickets. If the rate is unclear, the invoice stays open.
-What to check after four weeks
-How many tickets have a valid price row on the first pass?
-How often is the volume, material code or applicable agreement missing?
-How many drafts are corrected before issue and how many credits are needed later?
-Compare one week with Kisuno to one without. Include searches, visual checks and follow-up queries per ticket. A price discrepancy is neither new revenue nor time saved.
+Using Claude to develop the import software
+Developers use Claude in a separate EU environment to write and test the ticket import. If a new scale reports kilograms, they can ask Claude for a test that checks whether the software converts 2,400 kg to 2.4 tonnes. Test files are sufficient. This environment has no connections to Abacus or customer folders.
+A second test checks that a weight already recorded in tonnes remains unchanged. Accounts can run the tested software in Switzerland without sending tickets to Claude.
+First-month projection Processing 480 weighbridge tickets
+Case volumes, outcomes and handling times are estimates. Time with Kisuno includes review by staff.
+Tickets with a clear contract rate 450
+Queries about skip size 18
+Deliveries with an unclear contract version 12
+Accounts could check the rate immediately for 450 tickets. The other 30 would require follow-up. To assess the benefit, track the time spent finding each rate and the number of invoices corrected after dispatch.
+Manual processing (6 min per case) 48 h
+Processing with Kisuno (2 min per case) 16 h
+Setup and training 6 h
+Estimated time saved 26 h
 Industry background · Lindau Recycling ↗
 
 ## AI search for internal documents and SharePoint | Kisuno
