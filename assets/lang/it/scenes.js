@@ -167,36 +167,6 @@ if(deck){
  const fileID=['excel','word','pdf'].indexOf(new URLSearchParams(location.search).get('datei'));
  show(steps[fileID<0?2:fileID]);
 }
-for(const tour of all('.touch-tour')){
- const pop=tour.closest('dialog'),allStops=all('[data-stop]',tour),stops=all('.hot-location',tour),articles=all('.stop-copy article',tour),
-       next=$('[data-tour-next]',tour),back=$('[data-tour-back]',tour);
- let index=0,timer;
- function move(n){
-  clearTimeout(timer);
-  n=(n+articles.length)%articles.length;
-  tour.dataset.tourActive=n;
-  articles.forEach((e,j)=>e.hidden=n!==j);
-  all(".magnified>div",tour).forEach((e,j)=>e.hidden=n!==j);
-  allStops.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stop===n)));
-  $('span',next).textContent=n===articles.length-1?"Ricomincia":"Avanti";
-  back.disabled=n===0;
-  if(index!==n&&!held()&&!body.classList.contains('keyboard')){
-    const target=articles[n];target.getAnimations().forEach(a=>a.cancel());
-    target.animate([{opacity:.22,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210,easing:'cubic-bezier(.23,1,.32,1)'});
-  }
-  index=n;
- }
- next.onclick=()=>move(index+1);back.onclick=()=>move(index-1);
- allStops.forEach(b=>{
-   const n=+b.dataset.stop;
-   b.onclick=()=>move(n);b.onfocus=()=>{if(body.classList.contains('keyboard'))move(n)};
-   b.onpointerenter=e=>{if(touch.matches&&e.pointerType!=='touch'){clearTimeout(timer);timer=setTimeout(()=>move(n),68)}};
-   b.onpointerleave=()=>clearTimeout(timer);
- });
- for(const arr of [stops,all('.tour-select button',tour)])arrows(arr,b=>move(+b.dataset.stop));
- pop?.addEventListener('tour-start',()=>move(0));
- move(0);
-}
 window.KisunoDemo={schedule,animate,refresh,arrows,blocked,held,select};
 })();
 

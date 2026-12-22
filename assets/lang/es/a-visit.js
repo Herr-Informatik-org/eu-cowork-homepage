@@ -125,10 +125,6 @@ function whenVisible(element,callback,threshold=.02){
  io.observe(element);
 }
 function configureView(){
- const github=$('[data-open="github"].git-link');
- if(!$('#rundgang')){
-  $$('a[href="#rundgang"]').forEach(el=>{el.href='#tour';el.dataset.open='tour'})
- }
  for(const a of $$('a[href^="#"]')){
   const id=a.getAttribute('href').slice(1);
   if(id&&!document.getElementById(id))a.href="/es#"+id;
@@ -150,7 +146,6 @@ function showDialog(id,button){
  target.showModal();target.scrollTop=0;
  if(target.id==='diktat')resetDictation();
 
- if(target.id==='tour')target.dispatchEvent(new CustomEvent('tour-start'));
  if(target.id==='film'){
   if(video.dataset.deferredPoster&&video.getAttribute('poster')!==video.dataset.deferredPoster)video.poster=video.dataset.deferredPoster;
   video.currentTime=0;video.play().catch(()=>{})}
