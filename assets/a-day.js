@@ -5,7 +5,7 @@
  const root=one('#arbeitstag');
  if(!root)return;
  const deck=one('.side-show',root),row=one('.travel',deck),cards=many('[data-day]',row);
- const bar=one('.pick-clip',deck),topics=many('button',bar),openers=many('.slide-action',row);
+ const more=one('.day-more',root),openers=many('.day-link',row);
  const films=cards.map(card=>({
    key:card.dataset.day,template:one('template',card).content,preview:one('.day-film',card),
    duration:+card.dataset.length,poster:+card.dataset.poster
@@ -35,21 +35,17 @@
   },{rootMargin:'350px'});
   cards.forEach(card=>nearby.observe(card));
   function player(surface,controls,render,name){
-   const button=one('.day-play',controls);
+   const button=one('.day-play',controls),pauseLabel=button.getAttribute('aria-label');
    const timer=clock(surface,render,{name,duration:()=>active().duration,still:()=>active().poster,threshold:.2});
    function label(){
     const paused=timer.paused();
     button.dataset.paused=String(paused);
-    button.setAttribute('aria-label',paused?"Riproduci il video":"Metti in pausa il video")
+    button.setAttribute('aria-label',paused?button.dataset.playLabel:pauseLabel)
    }
    new MutationObserver(label).observe(surface,{attributes:true,attributeFilter:['data-hold']});
    label();
    button.onclick=()=>{timer.toggle();label()};
    return timer
-  }
-  function align(topic,smooth){
-   const offset=topic.getBoundingClientRect().left-bar.getBoundingClientRect().left;
-   bar.scrollTo({left:bar.scrollLeft+offset-(bar.clientWidth-topic.offsetWidth)/2,behavior:smooth?'smooth':'instant'})
   }
   function choose(n){
    if(selected!==n){
@@ -57,12 +53,12 @@
     selected=n;
     railTime.reset(railTime.paused()?active().poster:0);
    }
-   KisunoDemo.select(topics,topics[n]);
+   more.setAttribute('href',openers[n].getAttribute('href'));
+   more.setAttribute('aria-labelledby','day-more-text '+openers[n].id);
    cards.forEach((card,j)=>card.classList.toggle('current',n===j));
    for(const b of many('[data-day-step]',root))b.disabled=b.dataset.dayStep==='-1'?n===0:n===max;
    text(one('.slide-count',deck),String(n+1).padStart(2,'0')+' / '+films.length);
    one('.slide-meter span',deck).style.transform='translateX('+100*n+'%)';
-   align(topics[n],motion())
   }
   function go(n,smooth=motion()){
    cancelHover();clearTimeout(settle);settle=null;
@@ -73,8 +69,6 @@
   railTime=player(row,deck,t=>draw(active(),t),'arbeitstag');
   const initial=new URLSearchParams(location.search).get('beispiel');
   go(Math.max(0,films.findIndex(f=>f.key===initial)),false);
-  topics.forEach((button,n)=>button.onclick=()=>go(n));
-  KisunoDemo.arrows(topics,button=>go(topics.indexOf(button)));
   for(const b of many('[data-day-step]',root))b.onclick=()=>go(selected+Number(b.dataset.dayStep));
   row.addEventListener('keydown',e=>{
    const index={ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:max}[e.key];
@@ -109,31 +103,38 @@
    });
    card.addEventListener('pointerleave',()=>cancelHover());
   });
-  // Touch and trackpads stay native. Mouse dragging uses the same snap points.
+  // Let a normal click follow the card link. Capture only after a mouse drag starts.
+  // Touch and trackpads keep their native scrolling and link behaviour.
   row.addEventListener('pointerdown',e=>{
    stop();
-   if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;
+   if(e.pointerType!=='mouse'||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    drag={id:e.pointerId,x:e.clientX,start:row.scrollLeft,from:nearest()};
-   row.setPointerCapture(e.pointerId)
   });
   row.addEventListener('pointermove',e=>{
    if(drag?.id!==e.pointerId)return;
    const dx=drag.x-e.clientX;
-   if(Math.abs(dx)<6&&!drag.moved)return;
-   drag.moved=true;row.classList.add('dragging');row.scrollLeft=drag.start+dx
+   if(!drag.moved){
+    if(Math.abs(dx)<6)return;
+    row.setPointerCapture(e.pointerId);
+    drag.moved=true;row.classList.add('dragging')
+   }
+   row.scrollLeft=drag.start+dx
   });
-  row.addEventListener('lostpointercapture',e=>{
+  function release(e){
    if(drag?.id!==e.pointerId)return;
    const {start,from,moved}=drag;drag=null;
    if(!moved)return;
    const near=nearest(),dx=row.scrollLeft-start;
    row.classList.remove('dragging');
    go(near===from&&Math.abs(dx)>45?from+Math.sign(dx):near)
-  });
+  }
+  row.addEventListener('pointerup',release);
+  row.addEventListener('pointercancel',release);
+  row.addEventListener('lostpointercapture',release);
+  row.addEventListener('pointerleave',e=>{if(!drag?.moved)release(e)});
   new ResizeObserver(()=>{
    if(!drag){
     row.scrollTo({left:left(selected),behavior:'instant'});
-    align(topics[selected],false)
    }
   }).observe(row)
  }

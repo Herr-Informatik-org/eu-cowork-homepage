@@ -1,4 +1,16 @@
-/* Use the same card layout, colours, heading and topic bar as the horizontal rail. */
+/* One link follows the playing preview. Each card also has a direct link. */
+.workday .block-heading{max-width:63rem;margin-bottom:clamp(24px,3vw,42px)}
+.workday .day-more{min-height:44px;flex:none;gap:9px;font-size:16px;white-space:nowrap}
+.workday .day-link::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit}
+.workday .day-link:focus-visible{outline:none}
+.workday .day-link:focus-visible::after{outline:3px solid currentColor;outline-offset:-5px}
+@media(hover:hover) and (pointer:fine){
+ .workday .day-link:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:700px){
+ .workday .block-heading{gap:6px;margin-bottom:14px}
+ .workday .day-more{font-size:15px}
+}
 .workday h2 br{display:inline}
 .workday .day-panel{container:film-panel / inline-size;position:relative;isolation:isolate}
 .workday .slide .day-panel{margin-top:auto}
@@ -8,11 +20,8 @@
 .workday .day-film:after{display:none}
 .workday .day-film .theatre{transition:opacity .18s ease}
 .workday .slide:not(.current) .theatre *,.workday .travel:not([data-playing=true]) .theatre *{animation-play-state:paused!important}
-.workday .slide-action{min-height:36px;justify-content:center}
 .workday .slide>:is(h3,p){text-wrap:pretty}
 .workday .slide>h3{text-wrap:balance}
-.workday .pick-clip{flex-flow:row nowrap;overflow:auto;scrollbar-width:none;padding:5px;margin:-5px}
-.workday .pick-clip button{flex:none;min-height:41px}
 .workday .slide-count{white-space:nowrap}
 .workday .rail-foot button{flex-shrink:0}
 .workday .rail-foot .day-play{margin-right:5px}
@@ -24,5 +33,5 @@
  .workday .rail-foot{gap:6px}
  .workday .rail-foot .day-play{margin-right:0}
  .workday .slide-top{gap:5px}
- .workday .slide-top>span{font-size:13px;gap:5px}
+ .workday .slide-top>.day-link{font-size:13px;gap:5px}
 }
