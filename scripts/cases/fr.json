@@ -37,11 +37,11 @@
     "size": "20 à 40 personnes",
     "hosting": "Serveur de la commune",
     "models": "DeepSeek Flash en Suisse",
-    "data": "Procès-verbaux, registre des plans, tâches en cours",
+    "data": "Procès-verbaux et mandats sur DFS, registre des plans dans SharePoint",
     "decision": "Échanges entre le greffe et la voirie",
     "why": [
       "La voirie a besoin de l’emplacement et du délai. Le même procès-verbal contient aussi des affaires réservées au conseil et au greffe. Envoyer le document entier rendrait ces autres dossiers accessibles à la voirie.",
-      "Dans Kisuno, le greffe peut conserver les échanges avec le service des constructions au même endroit que la décision. Dès validation du plan, la voirie reçoit le mandat à jour avec le plan approuvé. Le greffe peut ensuite justifier ses instructions."
+      "Le greffe conserve donc la question adressée au service des constructions avec la décision. Une fois le lieu confirmé, la voirie reçoit le mandat actualisé et le plan approuvé. Les autres points de l’ordre du jour restent au greffe."
     ],
     "steps": [
       [
@@ -61,7 +61,7 @@
       ]
     ],
     "ask": "Compare le point 4 au registre des plans et aux mandats ouverts. Quelle version a été approuvée ? Cite les sources et signale les doublons possibles.",
-    "result": "W-18 est déjà ouvert. Le point 4 fixe le délai au 31 mai. Seule la révision A est approuvée dans le registre. Le service des constructions doit confirmer le nouvel emplacement de la version B.",
+    "result": "Le point 4 fixe le délai au 31 mai. Le mandat W-18 « Marquage du chemin de l’école » est déjà ouvert. Dans le registre sur SharePoint, seul le plan A est approuvé. Le déplacement prévu sur le plan B reste à confirmer.",
     "rights": "Accès du greffe, des constructions et de la voirie",
     "access": [
       [
@@ -81,7 +81,7 @@
       ]
     ],
     "guard": [
-      "La commune exploite Kisuno sur son propre serveur. Le service informatique définit les dossiers que chaque service peut consulter. Pour ce contrôle, le service des constructions transmet au greffe un extrait du registre des plans.",
+      "Le service informatique réserve l’espace de connaissances des dossiers locaux au groupe du greffe. Pour l’extrait de SharePoint, Kisuno vérifie aussi les droits de lecture de chaque personne dans Microsoft 365. La commune autorise uniquement un modèle de langage hébergé en Suisse pour ses documents internes.",
       "Le greffe dépose l’extrait validé dans un projet distinct. Avant la transmission, il vérifie avec un compte de la voirie que les recherches excluent les archives du conseil et les projets de plans."
     ],
     "follow": "Le greffe pourrait compléter trois mandats existants et devrait clarifier quatre décisions. La durée comprend la lecture du procès-verbal et la préparation du mandat. Les délais politiques sont exclus.",
@@ -114,7 +114,22 @@
       "Mandats existants mis à jour",
       "Décisions à clarifier"
     ],
-    "related": "Stockage des données et hébergement des modèles en Suisse"
+    "related": "Stockage des données et hébergement des modèles en Suisse",
+    "setup": {
+      "title": "Rechercher dans les procès-verbaux du conseil et le registre des plans",
+      "sections": [
+        [
+          "Retrouver un mandat dans les archives communales",
+          "Le conseil parle du « passage piéton devant l’école ». La voirie a enregistré le mandat W-18 sous « Marquage du chemin de l’école ». Une recherche limitée aux mots exacts de la décision risquerait de passer à côté du mandat.",
+          "La commune relie d’abord en lecture seule certains dossiers du serveur de fichiers local (DFS). Kisuno indexe les procès-verbaux approuvés et la liste des mandats ouverts dans l’espace de connaissances du greffe. La recherche sémantique repère les formulations de sens proche. Le greffe retrouve W-18 sans en connaître le numéro et vérifie le lieu et la description des travaux."
+        ],
+        [
+          "Consigner le visa du plan dans le mandat",
+          "Le service des constructions partage ensuite avec le greffe un extrait du registre des plans dans SharePoint. Le greffe ouvre l’original depuis Kisuno et vérifie le visa du plan A. La date de modification plus récente du plan B ne suffit pas à autoriser le déplacement du passage.",
+          "Si le service approuve ensuite le plan B, le greffe vérifie le nouveau visa après synchronisation et inscrit le numéro du plan et la date du visa dans W-18. La personne qui assure la suppléance peut ainsi retrouver la raison du changement et la version transmise à la voirie."
+        ]
+      ]
+    }
   },
   "spital": {
     "industry": "Administration hospitalière",
@@ -125,9 +140,9 @@
     "cardBody": "Kisuno signale aux RH une autorisation d’accès manquante et un conflit entre la visite du deuxième site et une formation obligatoire.",
     "menu": "Coordonner les arrivées sur deux sites",
     "size": "50 à 80 personnes",
-    "hosting": "Chez Kisuno en Argovie",
+    "hosting": "Kisuno et index de recherche sur les serveurs de l’hôpital",
     "models": "DeepSeek Flash en Suisse uniquement",
-    "data": "Liste d’entrée, matrice des rôles, calendrier d’accueil",
+    "data": "Dossiers DFS locaux, liste des arrivées et calendrier des formations",
     "decision": "Confirmer les accès aux deux sites",
     "why": [
       "L’accueil a coché la commande du badge. La liste du service informatique ne mentionne que le premier bâtiment. En consultant chaque liste séparément, les deux services risquent de découvrir le problème le jour de l’arrivée sur le deuxième site.",
@@ -150,14 +165,14 @@
         "La visite du bâtiment B est prévue mercredi à 9 h. La formation obligatoire finit à 10 h. Le secrétariat confirme avec la responsable le créneau libre de 11 h avant d’envoyer l’invitation."
       ]
     ],
-    "ask": "Vérifie E-24 avec la liste d’entrée, la ligne 12 de la matrice et le calendrier. Que reste-t-il à valider pour chaque site ? Propose un horaire compatible.",
-    "result": "Le rôle standard couvre le bâtiment A. Selon la ligne 12, il manque l’accord de la direction pour B. Mercredi à 9 h, la visite coïncide avec la formation. Le calendrier indique une disponibilité à 11 h.",
-    "rights": "Modèles d’IA hébergés en Suisse pour les RH",
+    "ask": "Pour l’arrivée E-24 à l’accueil, le badge couvre-t-il les deux bâtiments ? Indique la règle d’accès et propose une heure pour la visite du bâtiment B mercredi.",
+    "result": "Le badge couvre le bâtiment A. Selon la ligne 12 du fichier « Profils de poste.xlsx », la direction du bâtiment B doit donner son accord séparément. Mercredi à 9 h, la visite coïncide avec la formation. Le calendrier indique une disponibilité à 11 h.",
+    "rights": "Traitement local à l’hôpital et modèle d’IA hébergé en Suisse",
     "access": [
       [
         "RH",
         "Suisse",
-        "Liste des arrivées par référence"
+        "Référence de l’arrivée, fonction et sites"
       ],
       [
         "Informatique",
@@ -171,12 +186,12 @@
       ]
     ],
     "guard": [
-      "Dans une petite équipe, la fonction, le lieu et la date d’entrée peuvent suffire à identifier une personne. L’hôpital autorise donc uniquement des modèles hébergés en Suisse. Il utilise DeepSeek Flash et exclut tout recours à un service étranger en cas de panne.",
-      "Les RH conservent les noms et les contrats dans leur système. L’informatique voit les fonctions et autorisations. L’accueil consulte les commandes de badges et le calendrier. Aucune connexion aux dossiers des patients n’est prévue."
+      "L’hôpital exploite Kisuno, la base de données et le moteur de recherche sur son propre réseau. Il y calcule aussi les vecteurs qui permettent de rapprocher des termes comme « carte d’accès » et « badge ». Pour rédiger la réponse, le modèle de langage hébergé en Suisse reçoit la question, le contexte utile du chat et les passages trouvés.",
+      "La fonction et le lieu de travail peuvent suffire à identifier une personne, même sans son nom. L’hôpital autorise donc uniquement DeepSeek Flash hébergé en Suisse pour cette tâche. En cas de panne, la question reste sans réponse. Le service informatique peut consulter la ligne 12 directement sur le serveur et demander l’accord de la direction du bâtiment B."
     ],
     "follow": "La veille de l’arrivée, cinq dossiers demanderaient encore des précisions. Le total des heures des trois services permet de vérifier si une étape supplémentaire en informatique réduit réellement les demandes à l’accueil.",
     "evidence": {
-      "caption": "Accès du personnel d’accueil · Ligne 12",
+      "caption": "Profils de poste.xlsx · Ligne 12",
       "columns": [
         "Site",
         "Profil",
@@ -197,7 +212,7 @@
     },
     "workflow": "Contrôler les accès et les horaires avant la prise de fonction",
     "context": "La collaboratrice commence lundi à l’accueil du bâtiment A. Mercredi, elle travaille au bâtiment B. Les RH utilisent la référence E-24 pour vérifier les accès et les rendez-vous de la première semaine avec l’informatique et l’accueil.",
-    "detail": "Informations accessibles par service",
+    "detail": "Procédure en cas d’indisponibilité du modèle",
     "workload": "Préparation de 24 arrivées",
     "outcomes": [
       "Accès confirmés sur tous les sites",
@@ -210,7 +225,22 @@
       "Fin de la formation obligatoire",
       "Créneau libre pour la visite"
     ],
-    "related": "Documents pour les demandes à l’assurance maladie"
+    "related": "Documents pour les demandes à l’assurance maladie",
+    "setup": {
+      "title": "Retrouver les règles d’accès sur le serveur de fichiers de l’hôpital",
+      "sections": [
+        [
+          "Relier le dossier des directives en vigueur",
+          "Le service informatique cherche les règles d’accès au bâtiment B. Le tableau se trouve dans un fichier intitulé « Profils de poste.xlsx » sur le lecteur réseau. Auparavant, il fallait parcourir les dossiers des deux sites à chaque demande.",
+          "Le service informatique commence par connecter en lecture seule le dossier des directives validées sur le lecteur réseau de l’hôpital (DFS). Kisuno indexe le contenu des fichiers sur place. Dans l’espace de connaissances « Accès aux bâtiments », l’équipe retrouve ainsi la règle à la ligne 12. La direction du site continue de mettre à jour le tableau au même endroit."
+        ],
+        [
+          "Appliquer la règle au dossier d’arrivée E-24",
+          "Les RH indiquent ensuite la fonction, les deux sites et les rendez-vous associés à E-24. Le service informatique compare ces éléments avec la règle applicable à l’accueil. Si la direction la modifie, la nouvelle version est disponible pour les questions suivantes dès que la synchronisation a abouti.",
+          "Pour les dossiers DFS, les groupes de l’espace de connaissances déterminent qui peut consulter les documents. Kisuno ne reprend pas les autorisations Windows individuelles. Le service informatique place donc les règles d’accès dans un dossier distinct. Les dossiers du personnel et des patients restent hors de l’index."
+        ]
+      ]
+    }
   },
   "recycling": {
     "industry": "Recyclage",
@@ -223,12 +253,12 @@
     "size": "15 à 30 personnes",
     "hosting": "Chez Kisuno en Argovie",
     "models": "DeepSeek Flash en Suisse, Claude dans l’UE pour le développement",
-    "data": "Tickets de pesée, contrats, Abacus",
+    "data": "Tarifs dans SharePoint, tickets de pesée et extrait d’Abacus",
     "decision": "Retrouver le tarif du client à la pesée",
     "why": [
       "Deux camions livrent du bois usagé à quelques minutes d’intervalle. Le prix peut varier selon le contrat du client et la taille de la benne. Une erreur de liste passait facilement inaperçue, car le poids et le calcul restaient corrects.",
-      "L’entreprise voulait pouvoir justifier chaque prix à partir du contrat. Nous avons organisé ses listes dans Kisuno pour permettre une recherche par client, matériau et date de livraison. Les anciennes versions restent disponibles en cas de réclamation.",
-      "Si le volume de la benne manque sur le ticket, la comptabilité demande une précision au service de répartition dans le même chat. Ce service consulte l’ordre de transport. La réponse reste avec le ticket et évite une nouvelle recherche à la personne qui reprend le dossier."
+      "La première étape a consisté à réunir les tarifs dans un espace de connaissances Kisuno. Il s’agit d’un ensemble de documents que l’équipe peut consulter depuis le chat. La comptabilité retrouve ainsi la clause applicable à une livraison, même si personne ne se souvient du nom du fichier.",
+      "À chaque question, Kisuno recherche les passages pertinents des tarifs et les transmet au modèle de langage pour préparer la réponse. Cette méthode s’appelle la génération augmentée par la recherche (RAG). La comptabilité peut ouvrir la source et vérifier que le tarif était valable à la date de livraison pour ce volume de benne."
     ],
     "steps": [
       [
@@ -247,8 +277,8 @@
         "Au tarif de CHF 140 par tonne, le projet indique CHF 336.00 pour 2,4 tonnes de bois. Le tarif convenu donne CHF 307.20. La comptabilité vérifie la ligne du contrat et réduit le montant de CHF 28.80 dans Abacus. Les frais de transport restent inchangés."
       ]
     ],
-    "ask": "Quel tarif appliquer à K-17 le 12 novembre pour 6 m³ de bois usagé et 2,4 t ? Indique version, page, calcul et écart avec le projet Abacus. Signale toute donnée manquante.",
-    "result": "Contrat K-17, applicable dès le 1er octobre, page 3. Avec 6 m³, la tranche intermédiaire s’applique. 2,4 t × CHF 128 = CHF 307.20. Le projet à CHF 336.00 est supérieur de CHF 28.80.",
+    "ask": "Compare l’extrait d’Abacus au ticket de pesée de K-17 du 12 novembre. Quel tarif appliquer aux 2,4 tonnes de bois usagé dans la benne de 6 m³ ? Montre la clause du contrat et calcule l’écart.",
+    "result": "Contrat K-17, applicable dès le 1er octobre, page 3. Avec 6 m³, la tranche intermédiaire s’applique. 2,4 t × CHF 128 = CHF 307.20. Le projet à CHF 336.00 est supérieur de CHF 28.80. Le nouveau tarif entre en vigueur le 1er décembre.",
     "rights": "Accès aux contrats et à Abacus en Suisse",
     "access": [
       [
@@ -268,7 +298,7 @@
       ]
     ],
     "guard": [
-      "Les contrats indiquent les rabais accordés à chaque client. Seul DeepSeek Flash hébergé en Suisse traite ces demandes. La comptabilité fournit un extrait d’Abacus en lecture seule. La répartition consulte les tickets et les clauses utiles. La comptabilité garde la responsabilité des corrections dans Abacus.",
+      "Les rabais accordés à chaque client sont confidentiels. Seul DeepSeek Flash hébergé en Suisse est donc activé dans l’espace de la comptabilité. Pour les résultats de SharePoint, Kisuno vérifie les droits de lecture de la personne via son compte Microsoft 365. Le service de répartition reçoit un extrait séparé. Seule la comptabilité peut modifier les factures dans Abacus.",
       "L’équipe de développement se sert de Claude dans un environnement distinct dans l’UE pour programmer et tester l’importation des tickets. Si une nouvelle balance indique des kilogrammes, Claude aide à écrire un test qui vérifie la conversion de 2 400 kg en 2,4 tonnes. Des fichiers de test suffisent. Cet environnement ne dispose d’aucune connexion à Abacus ni aux dossiers clients.\n\nUn deuxième test vérifie que le programme ne convertit pas à nouveau un poids déjà exprimé en tonnes. Le service comptable peut utiliser le programme testé en Suisse sans envoyer de tickets à Claude."
     ],
     "follow": "La comptabilité pourrait vérifier directement 450 tarifs. Le service de répartition devrait confirmer le volume de 18 bennes. Pour les 12 autres livraisons, il faudrait vérifier la version du contrat. Pour évaluer le taux d’erreur, la comptabilité relève séparément le nombre de factures corrigées après envoi en raison du tarif.",
@@ -306,6 +336,21 @@
       "Demandes sur la taille de la benne",
       "Livraisons dont la version du contrat reste à confirmer"
     ],
-    "related": "Tarifs de recyclage à la tonne selon le contrat"
+    "related": "Tarifs de recyclage à la tonne selon le contrat",
+    "setup": {
+      "title": "Contrôler les factures Abacus à partir des tarifs dans SharePoint",
+      "sections": [
+        [
+          "Conserver le tarif en vigueur le jour de la livraison",
+          "Le prochain tarif de K-17 entre en vigueur le 1er décembre. Le service commercial le dépose dans SharePoint dès novembre. Il conserve le tarif d’octobre dans un fichier distinct avec ses dates de validité. En janvier, la comptabilité pourra encore justifier les CHF 128 par tonne facturés pour le 12 novembre.",
+          "Par défaut, Kisuno vérifie le dossier toutes les 15 minutes. Il récupère les changements intervenus depuis le dernier passage via Microsoft Graph et actualise l’index de recherche. En cas de correction urgente, le service informatique peut lancer la synchronisation immédiatement, puis vérifier la ligne dans le fichier d’origine. Personne n’a à joindre à nouveau le tarif au chat."
+        ],
+        [
+          "Vérifier la ligne de facture avant l’envoi",
+          "La comptabilité ajoute ensuite le projet de facture issu du logiciel comptable Abacus. Le numéro du ticket de pesée permet de rattacher la ligne à la livraison. Si le volume de la benne manque, le service de répartition consulte l’ordre de transport et répond dans le chat d’équipe. Ce renseignement permet de choisir entre les trois tarifs.",
+          "Une PME qui utilise bexio peut exporter la facture au format PDF et la joindre au chat avec le ticket de pesée. Ce contrôle ne nécessite aucun accès direct à la comptabilité. La personne responsable vérifie l’écart et corrige la facture dans bexio."
+        ]
+      ]
+    }
   }
 }

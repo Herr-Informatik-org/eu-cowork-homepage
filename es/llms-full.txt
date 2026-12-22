@@ -164,17 +164,24 @@ W-18 se refiere al mismo paso. Secretaría anota la aprobación pendiente. La br
 Pregunta en el chat del equipo
 Compara el punto 4 con el registro de planos y las órdenes abiertas. ¿Qué versión está aprobada? Cita las fuentes y señala posibles duplicados.
 Respuesta con referencias
-W-18 sigue abierta. El punto 4 fija el plazo del 31 de mayo. El registro solo recoge la aprobación de la revisión A. La oficina técnica debe confirmar la nueva ubicación de la B.
+El punto 4 fija el plazo del 31 de mayo. La orden W-18 «Señalización del camino escolar» sigue abierta. El registro de SharePoint solo recoge la aprobación del plano A. Falta confirmar la nueva ubicación del plano B.
 Coordinación entre secretaría y la brigada municipal
 La brigada necesita saber dónde pintar el paso de peatones y en qué plazo. El acta también contiene asuntos reservados al pleno y a secretaría. Enviar el documento completo daría acceso a esos otros asuntos.
-En Kisuno, secretaría puede guardar las respuestas de la oficina técnica junto al acuerdo. Una vez aprobado el plano, la brigada recibe una copia junto con la orden actualizada. Secretaría puede consultar más adelante los motivos de sus instrucciones.
+Secretaría conserva la consulta a la oficina técnica junto al acuerdo. Cuando se confirma la ubicación, la brigada recibe la orden actualizada y el plano aprobado. El resto de los puntos del orden del día quedan en secretaría.
+Consultar las actas del pleno y el registro de planos en una misma búsqueda
+Localizar una orden anterior en el archivo municipal
+El acuerdo menciona el «paso de peatones frente al colegio». La brigada registró la orden W-18 como «Señalización del camino escolar». Una búsqueda limitada a las palabras exactas del acuerdo podría pasar por alto la orden.
+El ayuntamiento conecta primero en modo de solo lectura algunas carpetas de su servidor de archivos local (DFS). Kisuno indexa las actas aprobadas y las órdenes pendientes en el espacio de conocimiento de secretaría. La búsqueda semántica reconoce expresiones de significado similar. Secretaría encuentra W-18 sin conocer su número y comprueba el lugar y la descripción de los trabajos.
+Dejar constancia de la aprobación del plano en la orden
+A continuación, la oficina técnica comparte con secretaría un extracto del registro de planos en SharePoint. Secretaría abre el original desde Kisuno y comprueba la aprobación del plano A. La fecha de modificación más reciente del plano B no autoriza a la brigada a trasladar el paso.
+Si más adelante la oficina aprueba el plano B, secretaría revisa la nueva autorización tras la sincronización y anota en W-18 el número del plano y la fecha de aprobación. Quien cubra una ausencia podrá comprobar por qué cambió la orden y qué versión se entregó a la brigada.
 Configuración prevista
 Equipo 20–40 personas
 Alojamiento Servidor del ayuntamiento
 Modelos de IA DeepSeek Flash en Suiza
-Fuentes Actas, registro de planos y órdenes abiertas
+Fuentes Actas y órdenes en DFS, registro de planos en SharePoint
 Accesos de secretaría, la oficina técnica y la brigada municipal
-El ayuntamiento usa Kisuno en su propio servidor. Informática define las carpetas que puede consultar cada departamento. La oficina técnica facilita a secretaría un extracto del registro de planos para esta revisión.
+Informática limita el espacio de conocimiento de las carpetas locales al grupo de secretaría. Para el extracto de SharePoint, Kisuno también comprueba los permisos de lectura de cada persona en Microsoft 365. El ayuntamiento solo permite un modelo de lenguaje alojado en Suiza para sus documentos internos.
 Función Ubicación del modelo Datos autorizados
 Función Secretaría
 Ubicación del modelo Suiza
@@ -222,25 +229,32 @@ Miércoles · Visita al edificio B
 10:00 Fin de la formación obligatoria
 11:00 Horario disponible para la visita
 Pregunta en el chat del equipo
-Comprueba E-24 con la lista de incorporación, la fila 12 de la matriz y el calendario. ¿Qué falta en cada centro? Propón un horario sin conflictos.
+Para la incorporación E-24 en recepción, ¿sirve la tarjeta para los dos edificios? Indica la norma de acceso y propón una hora para la visita al edificio B el miércoles.
 Respuesta con referencias
-El perfil estándar cubre el edificio A. Según la fila 12, falta el permiso de la dirección del B. La visita del miércoles a las 9 coincide con la formación. Las 11 están libres en el calendario.
+La tarjeta cubre el edificio A. Según la fila 12 de «Perfiles de puesto.xlsx», la dirección del edificio B debe autorizar el acceso por separado. El miércoles a las 9 la visita coincide con la formación. Las 11 están libres en el calendario.
 Consultar la fuente
-Permisos de recepción · Fila 12
+Perfiles de puesto.xlsx · Fila 12
 Centro Perfil Permiso
 Centro A Recepción Perfil estándar
 Centro B Recepción Dirección local
+Localizar las normas de acceso en el servidor de archivos del hospital
+Conectar la carpeta de procedimientos vigentes
+Informática necesita la norma de acceso al edificio B. La tabla está en un archivo llamado «Perfiles de puesto.xlsx» en la unidad de red. Antes, cada consulta obligaba a recorrer las carpetas de ambos centros.
+Informática empieza por conectar en modo de solo lectura la carpeta de procedimientos aprobados en la unidad de red del hospital (DFS). Kisuno indexa el contenido de los archivos en el propio hospital. El equipo encuentra la norma en la fila 12 desde el espacio de conocimiento «Acceso a edificios». La dirección del centro sigue actualizando la tabla en el mismo lugar.
+Aplicar la norma a la incorporación E-24
+Personal añade el puesto, los dos centros y las citas de E-24. Informática puede contrastar el caso con la norma de recepción. Si la dirección modifica la norma, las siguientes consultas pueden utilizar la nueva versión en cuanto se complete la sincronización.
+En las carpetas DFS, los grupos del espacio de conocimiento determinan quién puede consultar los archivos. Kisuno no hereda los permisos individuales de Windows. Informática reserva por tanto una carpeta para las normas de acceso. Los expedientes de personal y las historias clínicas quedan fuera del índice.
 Configuración prevista
 Equipo 50–80 personas
-Alojamiento Kisuno en el cantón de Argovia
+Alojamiento Kisuno e índice de búsqueda en servidores del hospital
 Modelos de IA Solo DeepSeek Flash en Suiza
-Fuentes Lista de incorporación, matriz de funciones y calendario
-Modelos de IA alojados en Suiza para gestionar el personal
-En un equipo pequeño, el puesto, la sede y la fecha de inicio pueden identificar a una persona. El hospital solo admite modelos alojados en Suiza. Utiliza DeepSeek Flash y descarta recurrir a servicios en el extranjero incluso en caso de avería.
+Fuentes Carpetas DFS locales, lista de incorporaciones y calendario de formación
+Procesamiento local en el hospital y modelo de IA alojado en Suiza
+El hospital gestiona Kisuno, la base de datos y el buscador en su propia red. También calcula allí los vectores de búsqueda que permiten relacionar términos como «tarjeta de acceso» y «credencial». Para redactar la respuesta, el modelo de lenguaje alojado en Suiza recibe la pregunta, el contexto pertinente del chat y los pasajes encontrados.
 Función Ubicación del modelo Datos autorizados
 Función Personal
 Ubicación del modelo Suiza
-Datos autorizados Lista de incorporaciones por referencia
+Datos autorizados Referencia de incorporación, puesto y centros
 Función Informática
 Ubicación del modelo Suiza
 Datos autorizados Matriz y solicitudes aprobadas
@@ -248,8 +262,8 @@ Función Recepción
 Ubicación del modelo Suiza
 Datos autorizados Estado de las tarjetas y horarios
 Alojamiento y modelos
-Información disponible para cada departamento
-Los nombres y contratos permanecen en el sistema de personal. Informática accede a las funciones y permisos. Recepción consulta el estado de las tarjetas y las citas. El procedimiento no requiere conexiones a las historias clínicas.
+Procedimiento si falla el modelo
+El puesto y el centro pueden identificar a alguien incluso sin su nombre. Por eso el hospital solo habilita DeepSeek Flash alojado en Suiza para esta tarea. Si el servicio falla, la pregunta queda sin respuesta. Informática puede consultar la fila 12 en el servidor y solicitar la aprobación de la dirección del edificio B.
 Proyección del primer mes Preparación de 24 incorporaciones
 El volumen de trabajo, la distribución de casos y los tiempos son estimaciones. El tiempo con Kisuno incluye la revisión del personal.
 Incorporaciones con acceso confirmado a todos los centros 19
@@ -270,8 +284,8 @@ Una empresa suiza de reciclaje usa Kisuno para comprobar las tarifas en la básc
 Ver el proceso
 Consulta de las tarifas del cliente en la báscula
 Dos camiones que descargan madera usada uno tras otro pueden pagar tarifas distintas. Muchos clientes tienen acuerdos individuales y en algunos casos también cuenta el volumen del contenedor. Un precio tomado de la lista equivocada pasaba fácilmente inadvertido porque tanto el peso como el cálculo eran correctos.
-La empresa necesitaba poder justificar cada tarifa con el contrato. Organizamos las listas en Kisuno para que el equipo pudiera buscar por cliente, material y fecha de entrega. Las versiones anteriores siguen disponibles si un cliente cuestiona una factura.
-Si falta el volumen del contenedor en el tique, contabilidad pregunta a logística en el mismo chat. Logística consulta la orden de transporte. La respuesta queda junto al tique y la siguiente persona que se ocupe del caso se ahorra repetir la búsqueda.
+El primer paso fue reunir las tarifas en un espacio de conocimiento de Kisuno. Es una colección de documentos que el equipo puede consultar desde el chat. Así, contabilidad encuentra la cláusula que corresponde a cada entrega aunque nadie recuerde el nombre del archivo.
+Cuando llega una pregunta, Kisuno busca los pasajes pertinentes de las tarifas y los facilita al modelo de lenguaje para que redacte la respuesta. Esta técnica se llama generación aumentada por recuperación (RAG). Contabilidad puede abrir la fuente y comprobar si la tarifa era válida para ese tamaño de contenedor en la fecha de entrega.
 Comparación del tique, el contrato y la factura
 El 12 de noviembre, el cliente K-17 entrega un contenedor de madera usada. En el borrador de Abacus figuran CHF 140 por tonelada. Es una tarifa válida para ese cliente, pero solo para contenedores más pequeños.
 Tique · 12 de noviembre Separar el peso del volumen
@@ -286,16 +300,23 @@ Desde 10 m³ 115 276.00
 Abacus · Borrador de factura Revisar las diferencias
 A CHF 140 por tonelada, el borrador indica CHF 336.00 por 2,4 toneladas de madera. Con la tarifa acordada son CHF 307.20. Contabilidad comprueba la fila del contrato y reduce el importe en CHF 28.80 en Abacus. Los gastos de transporte no cambian.
 Pregunta en el chat del equipo
-¿Qué tarifa corresponde a K-17 el 12 de noviembre por 6 m³ de madera usada y 2,4 t? Indica versión, página, cálculo y diferencia con el borrador de Abacus. Señala los datos que falten.
+Compara el extracto de Abacus con el tique de pesaje de K-17 del 12 de noviembre. ¿Qué tarifa corresponde a 2,4 toneladas de madera usada en un contenedor de 6 m³? Muestra la cláusula del contrato y calcula la diferencia.
 Respuesta con referencias
-Contrato K-17, vigente desde el 1 de octubre, página 3. Con 6 m³ se aplica el tramo intermedio. 2,4 t × CHF 128 = CHF 307.20. El borrador de CHF 336.00 supera esa cifra en CHF 28.80.
+Contrato K-17, vigente desde el 1 de octubre, página 3. Con 6 m³ se aplica el tramo intermedio. 2,4 t × CHF 128 = CHF 307.20. El borrador de CHF 336.00 supera esa cifra en CHF 28.80. La nueva tarifa entra en vigor el 1 de diciembre.
+Comprobar las facturas de Abacus con las tarifas de SharePoint
+Conservar la tarifa vigente en la fecha de entrega
+La nueva tarifa de K-17 entra en vigor el 1 de diciembre. El departamento comercial la guarda en SharePoint en noviembre y conserva la de octubre en un archivo aparte con sus fechas de vigencia. Así, en enero contabilidad todavía puede justificar los CHF 128 por tonelada de la entrega del 12 de noviembre.
+Por defecto, Kisuno comprueba la carpeta cada 15 minutos. A través de Microsoft Graph obtiene los cambios desde la última consulta y actualiza el índice de búsqueda. Si hay una corrección urgente, informática puede iniciar la sincronización en ese momento y comprobar la fila en el original. Nadie tiene que volver a subir las tarifas al chat.
+Revisar el importe antes de enviar la factura
+En un segundo paso, contabilidad añade el borrador de factura del programa contable Abacus. El número del tique de pesaje permite relacionar la línea de la factura con la entrega. Si falta el volumen del contenedor, logística consulta la orden de transporte y responde en el chat del equipo. Ese dato permite elegir entre las tres tarifas.
+Una pyme que utilice bexio puede exportar la factura en PDF y adjuntarla al chat junto al tique de pesaje. Esta revisión no requiere acceso directo al programa contable. La persona responsable comprueba la diferencia y corrige la factura en bexio.
 Configuración prevista
 Equipo 15–30 personas
 Alojamiento Kisuno en el cantón de Argovia
 Modelos de IA DeepSeek Flash en Suiza, Claude en la UE para desarrollo
-Fuentes Tiques de pesaje, contratos, Abacus
+Fuentes Tarifas en SharePoint, tiques de pesaje y extracto de Abacus
 Acceso a los contratos y a Abacus desde Suiza
-Los descuentos de cada cliente son confidenciales. Solo DeepSeek Flash alojado en Suiza procesa estas consultas. Contabilidad proporciona un extracto de Abacus de solo lectura. Logística consulta los tiques y las cláusulas pertinentes. Solo contabilidad modifica las facturas en Abacus.
+Los descuentos de cada cliente son confidenciales. En el espacio de contabilidad solo se habilita DeepSeek Flash alojado en Suiza. Para los resultados de SharePoint, Kisuno comprueba los permisos de lectura de la persona a través de su cuenta de Microsoft 365. Logística recibe un extracto aparte. Solo contabilidad modifica las facturas en Abacus.
 Función Ubicación del modelo Datos autorizados
 Función Logística
 Ubicación del modelo Suiza

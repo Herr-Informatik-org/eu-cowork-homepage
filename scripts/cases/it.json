@@ -37,11 +37,11 @@
     "size": "20–40 persone",
     "hosting": "Server del comune",
     "models": "DeepSeek Flash in Svizzera",
-    "data": "Verbali, registro dei piani, incarichi aperti",
+    "data": "Verbali e incarichi su DFS, registro dei piani in SharePoint",
     "decision": "Collaborazione tra cancelleria e squadra comunale",
     "why": [
       "Alla squadra comunale servono la posizione del passaggio e la scadenza. Il verbale contiene anche temi riservati al Municipio e alla cancelleria. Inviare tutto il documento renderebbe visibili anche questi temi.",
-      "In Kisuno la cancelleria può conservare le risposte dell’ufficio tecnico insieme alla decisione. Una volta approvato il piano, la squadra riceve il documento con l’incarico aggiornato. La cancelleria può risalire in seguito ai motivi delle istruzioni date."
+      "La cancelleria conserva quindi la domanda all’ufficio tecnico insieme alla decisione. Una volta confermata la posizione, la squadra riceve l’incarico aggiornato e il piano approvato. Gli altri punti all’ordine del giorno restano in cancelleria."
     ],
     "steps": [
       [
@@ -61,7 +61,7 @@
       ]
     ],
     "ask": "Confronta il punto 4 con il registro dei piani e gli incarichi aperti. Quale revisione è approvata? Cita le fonti e segnala eventuali doppioni.",
-    "result": "W-18 è già aperto. Il punto 4 fissa il termine al 31 maggio. Nel registro risulta approvata solo la revisione A. L’ufficio tecnico deve confermare la nuova posizione indicata nella B.",
+    "result": "Il punto 4 fissa il termine al 31 maggio. L’incarico W-18 «Segnaletica sul percorso scolastico» è già aperto. Nel registro in SharePoint risulta approvato solo il piano A. L’ufficio tecnico deve confermare la nuova posizione indicata nel piano B.",
     "rights": "Accesso della cancelleria, dell’ufficio tecnico e della squadra comunale",
     "access": [
       [
@@ -81,7 +81,7 @@
       ]
     ],
     "guard": [
-      "Il comune usa Kisuno sul proprio server. Il servizio informatico stabilisce le cartelle consultabili da ogni ufficio. Per questa verifica l’ufficio tecnico fornisce alla cancelleria un estratto del registro dei piani.",
+      "Il servizio informatico limita l’accesso allo spazio di conoscenza delle cartelle locali al gruppo della cancelleria. Per l’estratto in SharePoint, Kisuno verifica anche le autorizzazioni di lettura personali in Microsoft 365. Per i documenti interni il comune ammette solo un modello linguistico ospitato in Svizzera.",
       "La cancelleria deposita l’estratto approvato in un progetto separato. Prima della consegna verifica con un account della squadra che la ricerca escluda l’archivio del Municipio e le bozze dei piani."
     ],
     "follow": "La cancelleria potrebbe aggiornare tre incarichi aperti. Quattro decisioni richiederebbero chiarimenti. Il tempo comprende la lettura del verbale e la preparazione degli incarichi. Sono esclusi i tempi di attesa per le decisioni politiche.",
@@ -114,7 +114,22 @@
       "Aggiornamenti di incarichi aperti",
       "Decisioni da chiarire"
     ],
-    "related": "Conservazione dei dati e modelli di IA in Svizzera"
+    "related": "Conservazione dei dati e modelli di IA in Svizzera",
+    "setup": {
+      "title": "Consultare insieme i verbali del Municipio e il registro dei piani",
+      "sections": [
+        [
+          "Ritrovare un incarico nell’archivio comunale",
+          "La decisione cita il «passaggio pedonale davanti alla scuola». La squadra comunale ha registrato l’incarico W-18 sotto «Segnaletica sul percorso scolastico». Chi cercasse le parole esatte della decisione rischierebbe di non trovarlo.",
+          "Il comune collega dapprima in sola lettura alcune cartelle del file server locale (DFS). Kisuno indicizza i verbali approvati e gli incarichi aperti nello spazio di conoscenza della cancelleria. La ricerca semantica individua formulazioni di significato simile. La cancelleria ritrova W-18 senza conoscerne il numero e verifica il luogo e la descrizione dei lavori."
+        ],
+        [
+          "Registrare l’approvazione del piano nell’incarico",
+          "L’ufficio tecnico condivide poi con la cancelleria un estratto del registro dei piani in SharePoint. La cancelleria apre l’originale da Kisuno e verifica il visto sul piano A. La data di modifica più recente del piano B non autorizza la squadra a spostare il passaggio.",
+          "Se in seguito l’ufficio approva il piano B, la cancelleria verifica il nuovo visto dopo la sincronizzazione e annota il numero del piano e la data di approvazione in W-18. Anche chi la sostituisce può ricostruire il motivo della modifica e individuare la versione consegnata alla squadra."
+        ]
+      ]
+    }
   },
   "spital": {
     "industry": "Amministrazione ospedaliera",
@@ -125,9 +140,9 @@
     "cardBody": "Kisuno segnala alle risorse umane un permesso mancante e una sovrapposizione tra la visita della seconda sede e la formazione obbligatoria.",
     "menu": "Coordinare gli ingressi su più sedi",
     "size": "50–80 persone",
-    "hosting": "Kisuno nel Canton Argovia",
+    "hosting": "Kisuno e indice di ricerca sui server dell’ospedale",
     "models": "Solo DeepSeek Flash in Svizzera",
-    "data": "Lista d’ingresso, matrice dei ruoli, calendario di formazione",
+    "data": "Cartelle DFS locali, elenco dei nuovi assunti e calendario dei corsi",
     "decision": "Verifica degli accessi alle due sedi",
     "why": [
       "La reception ha già spuntato l’ordine del badge. Nell’elenco del servizio informatico figura solo il primo edificio. Controllando separatamente i due elenchi si rischia di scoprire il problema solo all’arrivo nella seconda sede.",
@@ -150,14 +165,14 @@
         "La visita dell’edificio B è fissata per mercoledì alle 9. La formazione obbligatoria termina alle 10. La segreteria verifica con la responsabile la disponibilità delle 11 prima di inviare l’invito."
       ]
     ],
-    "ask": "Controlla E-24 con la lista d’ingresso, la riga 12 della matrice e il calendario. Cosa manca per ciascuna sede? Proponi un orario compatibile.",
-    "result": "Il ruolo standard copre l’edificio A. Secondo la riga 12 manca la conferma della direzione per il B. Mercoledì alle 9 la visita coincide con la formazione. In calendario le 11 sono libere.",
-    "rights": "Modelli di IA in Svizzera per la gestione del personale",
+    "ask": "Per la pratica E-24 alla reception il badge vale per entrambi gli edifici? Indica la regola di accesso e proponi un orario per la visita dell’edificio B mercoledì.",
+    "result": "Il badge vale per l’edificio A. Secondo la riga 12 di «Profili professionali.xlsx», la direzione dell’edificio B deve autorizzare l’accesso separatamente. Mercoledì alle 9 la visita coincide con la formazione. In calendario le 11 sono libere.",
+    "rights": "Elaborazione locale in ospedale e modello di IA in Svizzera",
     "access": [
       [
         "Personale",
         "Svizzera",
-        "Lista degli ingressi per numero"
+        "Numero di pratica, funzione e sedi"
       ],
       [
         "Informatica",
@@ -171,12 +186,12 @@
       ]
     ],
     "guard": [
-      "In un piccolo gruppo la funzione, la sede e la data di inizio possono identificare una persona. L’ospedale ammette quindi solo modelli in Svizzera. Usa DeepSeek Flash ed esclude il passaggio a un servizio estero anche in caso di guasto.",
-      "Nomi e contratti restano nel sistema del personale. L’informatica vede le funzioni e le autorizzazioni. La reception consulta lo stato dei badge e gli appuntamenti. La procedura non prevede collegamenti con le cartelle dei pazienti."
+      "L’ospedale gestisce Kisuno, la banca dati e il motore di ricerca nella propria rete. Anche i vettori che permettono di associare espressioni come «tessera di accesso» e «badge» sono calcolati localmente. Per formulare la risposta, il modello linguistico ospitato in Svizzera riceve la domanda, il contesto pertinente della chat e i passaggi trovati.",
+      "Anche senza il nome, la funzione e la sede possono identificare una persona. Per questa attività l’ospedale abilita quindi solo DeepSeek Flash in Svizzera. Se il servizio non è disponibile, la domanda resta senza risposta. Il personale informatico può consultare la riga 12 sul server e chiedere l’approvazione alla direzione dell’edificio B."
     ],
     "follow": "Il giorno precedente ci sarebbero ancora cinque pratiche da chiarire. Sommando il lavoro dei tre servizi si può verificare se un controllo in più in informatica riduce le richieste alla reception.",
     "evidence": {
-      "caption": "Permessi per la reception · Riga 12",
+      "caption": "Profili professionali.xlsx · Riga 12",
       "columns": [
         "Sede",
         "Profilo",
@@ -197,7 +212,7 @@
     },
     "workflow": "Controllo degli accessi e degli orari prima dell’inizio del lavoro",
     "context": "La collaboratrice inizia lunedì alla reception dell’edificio A e lavora mercoledì nell’edificio B. Con il numero E-24 le risorse umane verificano insieme all’informatica e alla reception gli accessi e gli appuntamenti della prima settimana.",
-    "detail": "Informazioni disponibili per ciascun servizio",
+    "detail": "Procedura in caso di indisponibilità del modello",
     "workload": "Preparazione di 24 ingressi",
     "outcomes": [
       "Ingressi con accesso confermato a tutte le sedi",
@@ -210,7 +225,22 @@
       "Fine della formazione obbligatoria",
       "Orario libero per la visita"
     ],
-    "related": "Documenti per le richieste alle casse malati"
+    "related": "Documenti per le richieste alle casse malati",
+    "setup": {
+      "title": "Trovare le regole di accesso sul file server dell’ospedale",
+      "sections": [
+        [
+          "Collegare la cartella delle direttive in vigore",
+          "Il servizio informatico cerca la regola di accesso all’edificio B. La tabella si trova in un file chiamato «Profili professionali.xlsx» sull’unità di rete. Prima, a ogni richiesta, bisognava passare in rassegna le cartelle di entrambe le sedi.",
+          "Per prima cosa il servizio informatico collega in sola lettura la cartella delle direttive approvate sull’unità di rete dell’ospedale (DFS). Kisuno indicizza il contenuto dei file localmente. Nello spazio di conoscenza «Accesso agli edifici» il gruppo trova la regola alla riga 12. La direzione della sede continua ad aggiornare la tabella nella stessa cartella."
+        ],
+        [
+          "Applicare la regola alla pratica E-24",
+          "Le risorse umane aggiungono poi la funzione, le due sedi e gli appuntamenti per E-24. Il servizio informatico può confrontare la pratica con la regola per la reception. Se la direzione la modifica, la nuova versione è disponibile per le richieste successive una volta completata la sincronizzazione.",
+          "Per le cartelle DFS sono i gruppi dello spazio di conoscenza a determinare chi può accedere ai contenuti. Kisuno non eredita le autorizzazioni individuali di Windows. Il servizio informatico riserva quindi una cartella alle regole di accesso. I fascicoli del personale e le cartelle dei pazienti restano fuori dall’indice."
+        ]
+      ]
+    }
   },
   "recycling": {
     "industry": "Riciclaggio",
@@ -223,12 +253,12 @@
     "size": "15–30 persone",
     "hosting": "Kisuno nel Canton Argovia",
     "models": "DeepSeek Flash in Svizzera, Claude nell’UE per lo sviluppo",
-    "data": "Bollettini di pesata, contratti, Abacus",
+    "data": "Listini in SharePoint, bollettini di pesata ed estratto di Abacus",
     "decision": "Consultare la tariffa del cliente alla pesa",
     "why": [
       "Due camion che consegnano legno usato uno dopo l’altro possono pagare tariffe diverse. Molti clienti hanno accordi individuali e in alcuni casi conta anche il volume della benna. Un prezzo preso dal listino sbagliato passava facilmente inosservato perché il peso e il calcolo erano corretti.",
-      "Per l’impresa era essenziale poter risalire al contratto per ogni prezzo. Abbiamo organizzato i listini in Kisuno in modo da poter cercare per cliente, materiale e data di consegna. Le vecchie versioni restano disponibili in caso di reclamo.",
-      "Se sul bollettino manca il volume della benna, la contabilità chiede un chiarimento alla logistica nella stessa chat. La logistica controlla l’ordine di trasporto. La risposta rimane con il bollettino e chi riprende la pratica evita una seconda ricerca."
+      "Il primo passo è stato raccogliere i listini in uno spazio di conoscenza di Kisuno. È una raccolta di documenti che il gruppo può consultare dalla chat. La contabilità ritrova la clausola relativa alla consegna anche quando nessuno ricorda il nome del file.",
+      "Quando arriva una domanda, Kisuno cerca i passaggi pertinenti nei listini e li trasmette al modello linguistico per formulare la risposta. Questa tecnica si chiama Retrieval-Augmented Generation (RAG). La contabilità può aprire la fonte e verificare se il prezzo era valido per quel volume di benna alla data di consegna."
     ],
     "steps": [
       [
@@ -247,8 +277,8 @@
         "A CHF 140 per tonnellata la bozza indica CHF 336.00 per 2,4 tonnellate di legno. La tariffa concordata dà CHF 307.20. La contabilità verifica la riga del contratto e riduce l’importo di CHF 28.80 in Abacus. Il costo del trasporto rimane invariato."
       ]
     ],
-    "ask": "Quale tariffa si applica a K-17 il 12 novembre per 6 m³ di legno usato e 2,4 t? Indica versione, pagina, calcolo e differenza dalla bozza di Abacus. Segnala i dati mancanti.",
-    "result": "Contratto K-17, valido dal 1° ottobre, pagina 3. Con 6 m³ vale la fascia intermedia. 2,4 t × CHF 128 = CHF 307.20. La bozza da CHF 336.00 supera il dovuto di CHF 28.80.",
+    "ask": "Confronta l’estratto di Abacus con il bollettino di pesata di K-17 del 12 novembre. Quale tariffa si applica a 2,4 tonnellate di legno usato in una benna da 6 m³? Mostra la clausola del contratto e calcola la differenza.",
+    "result": "Contratto K-17, valido dal 1° ottobre, pagina 3. Con 6 m³ vale la fascia intermedia. 2,4 t × CHF 128 = CHF 307.20. La bozza da CHF 336.00 supera il dovuto di CHF 28.80. Il nuovo listino entra in vigore il 1° dicembre.",
     "rights": "Accesso ai contratti e ad Abacus in Svizzera",
     "access": [
       [
@@ -268,7 +298,7 @@
       ]
     ],
     "guard": [
-      "I contratti contengono sconti riservati ai singoli clienti. Solo DeepSeek Flash in Svizzera elabora queste richieste. La contabilità mette a disposizione un estratto di Abacus in sola lettura. La logistica consulta le clausole e le pesature pertinenti. Solo la contabilità modifica le fatture in Abacus.",
+      "Gli sconti concordati con i clienti sono riservati. Nello spazio della contabilità è quindi attivo solo DeepSeek Flash ospitato in Svizzera. Per i risultati di SharePoint, Kisuno verifica i permessi di lettura personali tramite l’account Microsoft 365. La logistica riceve un estratto separato. Solo la contabilità modifica le fatture in Abacus.",
       "Gli sviluppatori usano Claude in un ambiente separato nell’UE per scrivere e verificare il programma di importazione. Se una nuova pesa restituisce chilogrammi, Claude aiuta a creare un test che verifichi la conversione di 2 400 kg in 2,4 tonnellate. Bastano file di prova. L’ambiente non ha collegamenti con Abacus o con le cartelle dei clienti.\n\nUn secondo test controlla che un valore già in tonnellate rimanga invariato. La contabilità può utilizzare il programma verificato in Svizzera senza inviare bollettini a Claude."
     ],
     "follow": "La contabilità potrebbe controllare direttamente 450 tariffe. La logistica dovrebbe confermare il volume di 18 benne. Per le altre 12 consegne servirebbe una verifica della versione del contratto. Per misurare il tasso di errore la contabilità registra separatamente le fatture corrette dopo l’invio per una tariffa errata.",
@@ -306,6 +336,21 @@
       "Richieste sul volume della benna",
       "Consegne con versione del contratto da chiarire"
     ],
-    "related": "Tariffe di riciclaggio per tonnellata secondo il contratto"
+    "related": "Tariffe di riciclaggio per tonnellata secondo il contratto",
+    "setup": {
+      "title": "Verificare le fatture di Abacus con i listini in SharePoint",
+      "sections": [
+        [
+          "Conservare la tariffa valida alla data della consegna",
+          "Il nuovo listino di K-17 entra in vigore il 1° dicembre. Il reparto vendite lo salva in SharePoint già a novembre e conserva il listino di ottobre in un file separato con le date di validità. Anche a gennaio la contabilità può spiegare perché per la consegna del 12 novembre ha applicato CHF 128 a tonnellata.",
+          "Di norma Kisuno controlla la cartella ogni 15 minuti. Tramite Microsoft Graph rileva le modifiche dall’ultimo controllo e aggiorna l’indice di ricerca. Per una correzione urgente il servizio informatico può avviare subito la sincronizzazione e verificare la riga nel file originale. Il personale non deve caricare nuovamente il listino nella chat."
+        ],
+        [
+          "Controllare la voce in fattura prima dell’invio",
+          "In un secondo momento la contabilità aggiunge la bozza di fattura del programma contabile Abacus. Il numero del bollettino di pesata permette di risalire dalla voce in fattura alla consegna. Se manca il volume della benna, la logistica consulta l’ordine di trasporto e risponde nella chat del gruppo. Questo dato permette di scegliere tra le tre tariffe.",
+          "Una PMI che usa bexio può esportare la fattura in PDF e allegarla alla chat insieme al bollettino di pesata. Per il controllo non serve un accesso diretto al programma contabile. La persona responsabile verifica la differenza e corregge la fattura in bexio."
+        ]
+      ]
+    }
   }
 }

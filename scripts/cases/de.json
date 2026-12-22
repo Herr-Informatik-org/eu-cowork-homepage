@@ -37,11 +37,11 @@
     "size": "20–40 Personen",
     "hosting": "Eigener Server der Gemeinde",
     "models": "DeepSeek Flash in der Schweiz",
-    "data": "Ratsprotokolle, Planregister, Pendenzenliste",
+    "data": "Ratsprotokolle und Pendenzen auf DFS, Planregister in SharePoint",
     "decision": "Zusammenarbeit zwischen Kanzlei und Werkdienst",
     "why": [
       "Für den Werkdienst kommt es darauf an, wo er die Markierung anbringen darf und bis wann die Arbeit erledigt sein soll. Im selben Sitzungsprotokoll stehen aber auch Geschäfte, die nur den Gemeinderat und die Kanzlei betreffen. Das ganze Protokoll an den Werkdienst zu schicken, käme deshalb nicht infrage.",
-      "In Kisuno kann die Kanzlei die Rückfrage an die Bauverwaltung beim Beschluss festhalten. Sobald der Plan genehmigt ist, erhält der Werkdienst den aktualisierten Auftrag mit genau diesem Plan. Bei einer späteren Rückfrage sieht die Kanzlei noch, auf welcher Grundlage sie ihn erteilt hat."
+      "Die Kanzlei hält deshalb die Rückfrage an die Bauverwaltung beim Beschluss fest. Der Werkdienst erhält nach der Klärung den aktualisierten Auftrag und den genehmigten Plan. Die übrigen Traktanden bleiben bei der Kanzlei."
     ],
     "steps": [
       [
@@ -61,7 +61,7 @@
       ]
     ],
     "ask": "Prüfe Traktandum 4 zum Fussgängerstreifen am Schulhaus. Welcher Plan ist genehmigt und gibt es schon einen Auftrag? Nenne die Frist und die Fundstellen.",
-    "result": "Traktandum 4 nennt den 31. Mai. Im Planregister ist Plan A freigegeben. Für den verschobenen Übergang in Plan B fehlt die Bestätigung. In der Auftragsliste ist W-18 noch offen.",
+    "result": "Traktandum 4 nennt den 31. Mai als Frist. In der Pendenzenliste steht bereits W-18 «Markierung Schulweg». Im Planregister auf SharePoint ist Plan A genehmigt. Für den versetzten Übergang in Plan B fehlt die Freigabe.",
     "rights": "Zugriffsrechte der Gemeinde",
     "access": [
       [
@@ -81,7 +81,7 @@
       ]
     ],
     "guard": [
-      "Die Gemeinde betreibt Kisuno auf ihrem eigenen Server. Ihre IT legt für jede Abteilung fest, welche Ordner sie durchsuchen darf. Für den Abgleich stellt die Bauverwaltung der Kanzlei einen Auszug aus dem Planregister bereit.",
+      "Für die lokalen Ordner beschränkt die IT den Wissensraum auf die Gruppe «Kanzlei». Für den Auszug aus SharePoint prüft Kisuno zusätzlich die persönlichen Leserechte in Microsoft 365. Die Gemeinde lässt für ihre internen Unterlagen nur ein in der Schweiz betriebenes Sprachmodell zu.",
       "Für den Werkdienst legt die Kanzlei einen geprüften Auszug in einem eigenen Projekt ab. Vor der Übergabe prüft sie mit einem Konto des Werkdienstes, dass sich weder das Ratsarchiv noch die Entwürfe durchsuchen lassen."
     ],
     "follow": "Für die Kanzlei ist vor allem wichtig, dass sie die drei bestehenden Aufträge erkennt. Sonst könnte der Werkdienst dieselbe Arbeit zweimal einplanen. Die Hochrechnung berücksichtigt die Zeit für die Prüfung und das Erfassen der Aufträge. Die Wartezeit auf politische Entscheide bleibt ausgeklammert.",
@@ -114,7 +114,22 @@
       "Ergänzungen zu bestehenden Aufträgen",
       "Beschlüsse mit offenen Rückfragen"
     ],
-    "related": "Datenhaltung und Modellstandorte für Schweizer Gemeinden"
+    "related": "Datenhaltung und Modellstandorte für Schweizer Gemeinden",
+    "setup": {
+      "title": "Ratsprotokolle und Planregister gemeinsam durchsuchen",
+      "sections": [
+        [
+          "Einen älteren Auftrag im Gemeindearchiv finden",
+          "Im Beschluss steht «Fussgängerstreifen beim Schulhaus». Der Werkdienst hat den Auftrag W-18 unter «Markierung Schulweg» erfasst. Eine Suche nach dem genauen Wortlaut des Beschlusses würde den Auftrag leicht übersehen.",
+          "Zuerst bindet die Gemeinde ausgewählte Ordner ihres lokalen Dateiservers (DFS) nur lesend ein. Im Wissensraum der Kanzlei indexiert Kisuno die genehmigten Protokolle und die Pendenzenliste. Die semantische Suche findet auch inhaltlich verwandte Formulierungen. So stösst die Kanzlei auf W-18, ohne die Auftragsnummer zu kennen. Anhand der Ortsangabe und des Auftragstexts prüft die Kanzlei, ob es sich um dieselbe Arbeit handelt."
+        ],
+        [
+          "Die Planfreigabe beim Auftrag dokumentieren",
+          "Danach gibt die Bauverwaltung der Kanzlei in SharePoint einen Auszug aus dem Planregister frei. Die Kanzlei kann die Fundstelle aus Kisuno im Original öffnen. Entscheidend ist der Freigabevermerk bei Plan A. Plan B wurde später bearbeitet. Eine Genehmigung für den neuen Standort fehlt aber noch.",
+          "Bestätigt die Bauverwaltung später Plan B, prüft die Kanzlei nach dem Abgleich den neuen Vermerk. Sie hält Plannummer und Freigabedatum bei W-18 fest. Auch eine Stellvertretung kann so nachvollziehen, weshalb der Auftrag geändert wurde und welche Fassung an den Werkdienst ging."
+        ]
+      ]
+    }
   },
   "spital": {
     "industry": "Spitalverwaltung",
@@ -125,9 +140,9 @@
     "cardBody": "Beim Eintritt einer neuen Mitarbeiterin zeigt Kisuno dem Personalbüro, wo die Zutrittsfreigabe fehlt und welche Schulung sich mit der Einführung überschneidet.",
     "menu": "Eintritte standortübergreifend planen",
     "size": "50–80 Personen",
-    "hosting": "Bei Kisuno im Aargau",
+    "hosting": "Kisuno und Suchindex auf Servern des Spitals",
     "models": "Ausschliesslich DeepSeek Flash in der Schweiz",
-    "data": "Eintrittsliste, Zutrittsregeln, Schulungskalender",
+    "data": "Lokale DFS-Ordner, Eintrittsliste und Schulungskalender",
     "decision": "Zutrittsrechte für beide Standorte klären",
     "why": [
       "Der Empfang hat die Karte bereits bestellt und die Aufgabe in seiner Liste abgehakt. In der Liste der IT steht dagegen nur das erste Gebäude. Wenn beide Stellen ihre Listen getrennt prüfen, kann die fehlende Berechtigung für das zweite Haus bis zum ersten Einsatz unbemerkt bleiben.",
@@ -150,14 +165,14 @@
         "Am Mittwoch ist die Einführung um 9 Uhr geplant. Eine Pflichtschulung dauert bis 10 Uhr. Kisuno findet um 11 Uhr einen freien Termin. Der Empfang spricht ihn mit der Teamleitung ab und verschickt die Einladung."
       ]
     ],
-    "ask": "Prüfe für den Eintritt E-24 die Zutrittsrechte und den Einführungskalender. Welche Bestätigung fehlt? Wann kann die Einführung in Haus B stattfinden?",
-    "result": "Die Berechtigung für Haus A ist vorhanden. Für Haus B fehlt laut Zeile 12 die Zustimmung der Standortleitung. Die Einführung am Mittwoch um 9 Uhr überschneidet sich mit der Pflichtschulung. Um 11 Uhr ist ein Termin frei.",
-    "rights": "KI für die Personalverwaltung mit Datenverarbeitung in der Schweiz",
+    "ask": "Prüfe den Eintritt E-24 am Empfang. Reicht die Zutrittskarte für beide Häuser, und wann ist am Mittwoch Zeit für die Einführung in Haus B? Zeige mir die Regel dazu.",
+    "result": "Die Karte gilt zunächst nur für Haus A. Laut Zeile 12 in «Funktionsprofile.xlsx» muss die Leitung von Haus B den Zutritt separat bewilligen. Um 9 Uhr läuft noch die Pflichtschulung. Um 11 Uhr ist die Einführung möglich.",
+    "rights": "Lokaler Betrieb im Spital und KI-Modell in der Schweiz",
     "access": [
       [
         "Personalbüro",
         "Schweiz",
-        "Eintrittsliste mit Fallnummern"
+        "Eintrittsnummer, Funktion und Einsatzorte"
       ],
       [
         "IT-Service",
@@ -171,12 +186,12 @@
       ]
     ],
     "guard": [
-      "Schon Funktion, Arbeitsort und Startdatum können in einem kleinen Team auf eine bestimmte Person hinweisen. Die Spitalverwaltung lässt deshalb nur KI-Modelle zu, die in der Schweiz laufen. Für diesen Ablauf richtet die IT DeepSeek Flash ein. Auch bei einem Ausfall sieht sie keinen Wechsel zu einem Dienst im Ausland vor.",
-      "Namen und Arbeitsverträge bleiben im Personalsystem. Die IT erhält die Angaben, die sie für die Zutrittsrechte braucht. Der Empfang sieht die Kartenbestellung und die Termine. Die Patientendossiers bleiben von diesem Ablauf getrennt."
+      "Das Spital betreibt Kisuno, die Datenbank und die Suche im eigenen Netz. Auch die Suchvektoren entstehen dort. Sie helfen, ähnliche Begriffe wie «Zutrittskarte» und «Badge» zu finden. Für die Antwort erhält das in der Schweiz gehostete Sprachmodell die Frage, den relevanten Chatverlauf und die gefundenen Textstellen.",
+      "Auch ohne Namen können Funktion und Einsatzort eine Person erkennbar machen. Deshalb gibt die IT für diesen Ablauf ausschliesslich DeepSeek Flash in der Schweiz frei. Bei einem Ausfall ist kein Wechsel zu einem Dienst im Ausland vorgesehen. Die IT kann Zeile 12 direkt auf dem Dateiserver nachlesen und die Zustimmung von Haus B wie gewohnt einholen."
     ],
     "follow": "Am Vortag wären damit bei fünf Eintritten noch Abklärungen nötig. Für die Auswertung zählt die Arbeitszeit von Personalbüro, IT und Empfang zusammen. So wird sichtbar, ob eine zusätzliche Prüfung in der IT tatsächlich Rückfragen beim Empfang erspart.",
     "evidence": {
-      "caption": "Zutrittsrechte für den Empfang · Zeile 12",
+      "caption": "Funktionsprofile.xlsx · Zeile 12",
       "columns": [
         "Standort",
         "Profil",
@@ -197,7 +212,7 @@
     },
     "workflow": "Zutritt und Schulungen vor dem Stellenantritt prüfen",
     "context": "Am Montag beginnt die Mitarbeiterin am Empfang in Haus A. Für Mittwoch ist sie in Haus B eingeteilt. Unter der Eintrittsnummer E-24 prüft das Personalbüro mit der IT und dem Empfang die Zugänge und Termine für die erste Woche.",
-    "detail": "Angaben für die einzelnen Abteilungen",
+    "detail": "Vorgehen bei einem Ausfall des Sprachmodells",
     "workload": "Vorbereitung von 24 Personaleintritten",
     "outcomes": [
       "Eintritte mit bestätigtem Zutritt an allen Einsatzorten",
@@ -210,7 +225,22 @@
       "Ende der Pflichtschulung",
       "Freier Termin für die Einführung"
     ],
-    "related": "Unterlagen für Versicherungsanfragen im Gesundheitswesen"
+    "related": "Unterlagen für Versicherungsanfragen im Gesundheitswesen",
+    "setup": {
+      "title": "Zutrittsregeln im lokalen Netz des Spitals finden",
+      "sections": [
+        [
+          "Den Ordner mit den gültigen Weisungen einbinden",
+          "Die IT sucht die Zutrittsregel für Haus B. Die entscheidende Tabelle liegt auf dem Netzlaufwerk in einer Datei namens «Funktionsprofile.xlsx». Bisher musste sich die IT bei jeder Rückfrage durch die Ordner beider Standorte klicken.",
+          "Die IT bindet zunächst nur den Ordner mit den gültigen Weisungen ein. Kisuno liest die Dateien vom Netzlaufwerk (DFS) und erstellt auf dem Server des Spitals einen Suchindex. So kann die IT im Wissensraum «Zutritt» den Inhalt der Tabelle durchsuchen. Die Standortleitung pflegt sie weiter am gewohnten Ort."
+        ],
+        [
+          "Die Regel auf den Eintritt E-24 anwenden",
+          "Im nächsten Schritt ergänzt das Personalbüro für E-24 die Funktion, die beiden Einsatzorte und die Termine. Die IT kann den Fall mit der Regel für den Empfang abgleichen. Ändert die Standortleitung die Regel, steht die neue Fassung nach dem nächsten erfolgreichen Abgleich für weitere Anfragen bereit.",
+          "Bei DFS regeln die Gruppen im Wissensraum den Zugriff. Kisuno übernimmt die individuellen Windows-Dateirechte nicht. Deshalb legt die IT die Zutrittsregeln in einen eigenen Ordner. Personalakten und Patientendossiers bleiben ausserhalb der Suche."
+        ]
+      ]
+    }
   },
   "recycling": {
     "industry": "Recyclingbetrieb",
@@ -223,12 +253,12 @@
     "size": "15–30 Personen",
     "hosting": "Bei Kisuno im Aargau",
     "models": "DeepSeek Flash in der Schweiz, Claude in der EU für die Entwicklung",
-    "data": "Waagscheine, Kundenverträge, Abacus",
+    "data": "Preislisten in SharePoint, Waagscheine, Auszug aus Abacus",
     "decision": "Preisvereinbarungen an der Waage nachschlagen",
     "why": [
       "Wenn zwei Lastwagen nacheinander Altholz anliefern, kann für jede Ladung ein anderer Preis gelten. Viele Kunden haben eigene Tarife vereinbart. Bei manchen hängt der Tonnenpreis zusätzlich von der Grösse der Mulde ab. Bei der Kontrolle war ein falscher Tarif leicht zu übersehen, weil das Gewicht und die Berechnung trotzdem stimmten.",
-      "Für den Betrieb war deshalb entscheidend, dass sich jeder Preis bis zum Vertrag zurückverfolgen lässt. Wir haben die Preislisten so in Kisuno hinterlegt, dass das Team nach Kunde, Material und Liefertag suchen kann. Auch ältere Fassungen bleiben auffindbar, falls ein Kunde später eine Rechnung prüfen lässt.",
-      "Fehlt auf dem Waagschein die Muldengrösse, fragt die Buchhaltung im Teamchat bei der Disposition nach. Ein Blick in den Transportauftrag genügt, um die Angabe zu ergänzen. Wer die Rechnung später prüft, findet die Antwort beim Beleg."
+      "Der erste Schritt war ein Wissensraum für die Preislisten in Kisuno. Das ist eine Sammlung von Unterlagen, die das Team im Chat durchsuchen kann. So findet es auch dann die richtige Vertragszeile, wenn niemand mehr weiss, wie die Datei heisst.",
+      "Bei einer Frage sucht Kisuno die passenden Stellen in den Preislisten und gibt sie dem Sprachmodell für die Antwort mit. Dieses Verfahren heisst Retrieval-Augmented Generation (RAG). Die Buchhaltung kann die Quelle direkt öffnen und nachsehen, ob der Tarif am Liefertag für diese Muldengrösse galt."
     ],
     "steps": [
       [
@@ -247,8 +277,8 @@
         "Bei CHF 140 pro Tonne weist Abacus für das Altholz CHF 336.00 aus. Mit dem vereinbarten Tarif kostet die Lieferung CHF 307.20. Die Buchhaltung prüft die markierte Zeile im Vertrag und reduziert die Position in Abacus um CHF 28.80. Die Transportkosten bleiben unverändert."
       ]
     ],
-    "ask": "Prüfe den Rechnungsentwurf in Abacus für die Altholzlieferung von K-17 am 12. November. Welcher Tonnenpreis gilt für die 6-m³-Mulde? Zeige die Vertragsstelle und rechne die Differenz für 2,4 Tonnen aus.",
-    "result": "Auf Seite 3 der Preisliste für K-17 gilt seit 1. Oktober der Tarif von CHF 128 pro Tonne. Für 2,4 Tonnen sind das CHF 307.20. Im Entwurf stehen CHF 336.00. Die Position für Altholz ist damit um CHF 28.80 zu hoch.",
+    "ask": "Vergleiche den Rechnungsauszug aus Abacus mit dem Waagschein von K-17 vom 12. November. Welcher Tonnenpreis gilt für 2,4 t Altholz in der 6-m³-Mulde? Zeige die Vertragsstelle und berechne die Differenz.",
+    "result": "Die Preisliste vom 1. Oktober für K-17 nennt auf Seite 3 CHF 128 pro Tonne für die 6-m³-Mulde. Für 2,4 Tonnen sind das CHF 307.20. Im Entwurf stehen CHF 336.00. Die Position für Altholz ist um CHF 28.80 zu hoch. Die neue Preisliste gilt erst ab 1. Dezember.",
     "rights": "Zugriff auf Verträge und Abacus in der Schweiz",
     "access": [
       [
@@ -268,7 +298,7 @@
       ]
     ],
     "guard": [
-      "In den Verträgen stehen die Rabatte einzelner Kunden. Für die Preisprüfung ist deshalb DeepSeek Flash mit Verarbeitung in der Schweiz vorgesehen. Die Buchhaltung stellt Kisuno einen Auszug aus Abacus zur Verfügung. Die Disposition sieht nur die Waagscheine und die benötigten Vertragszeilen. Rechnungen ändert die Buchhaltung selbst in Abacus.",
+      "Die Rabatte sind vertraulich. Im Wissensraum der Buchhaltung ist deshalb nur DeepSeek Flash mit Verarbeitung in der Schweiz freigegeben. Bei Treffern aus SharePoint prüft Kisuno die Leserechte der angemeldeten Person über ihr Microsoft-365-Konto. Die Disposition erhält einen separaten Auszug. Änderungen an Rechnungen bleiben der Buchhaltung in Abacus vorbehalten.",
       "Die Entwicklung nutzt Claude, wenn sie das Programm zum Einlesen der Waagscheine anpassen muss. Liefert eine neue Waage das Gewicht in Kilogramm, kann Claude neben der Umrechnung auch die passenden Tests vorschlagen. Aus 2 400 kg müssen 2,4 t werden. Stehen auf einem anderen Beleg bereits 2,4 t, muss der Wert unverändert bleiben.\n\nZum Testen genügen die Spaltennamen und ein paar Zahlen. Die Entwickler können deshalb mit Claude in einer getrennten EU-Umgebung arbeiten. Dort gibt es keine Verbindung zu Abacus oder den Kundenordnern. Die echten Waagscheine verarbeitet das geprüfte Programm in der Schweiz."
     ],
     "follow": "Bei 450 Lieferungen könnte das Team den Tarif direkt am Beleg prüfen. In 18 Fällen müsste die Disposition die Muldengrösse nachsehen. Bei den übrigen 12 wäre zu klären, welche Vereinbarung am Liefertag galt. Eine eigene Kennzahl für die Qualität ist der Anteil der Rechnungen, die wegen eines falschen Tarifs nach dem Versand korrigiert werden müssen.",
@@ -306,6 +336,21 @@
       "Rückfragen zur Muldengrösse",
       "Lieferungen mit unklarer Vertragsfassung"
     ],
-    "related": "Tonnenpreise aus Preislisten im Recycling ermitteln"
+    "related": "Tonnenpreise aus Preislisten im Recycling ermitteln",
+    "setup": {
+      "title": "Rechnungen aus Abacus mit Preislisten in SharePoint prüfen",
+      "sections": [
+        [
+          "Neue Tarife mit dem richtigen Stichtag übernehmen",
+          "Der Verkauf legt Mitte November eine neue Preisliste für K-17 in SharePoint ab. Die neuen Preise gelten ab 1. Dezember. Die Oktoberliste bleibt mit ihrem Gültigkeitszeitraum als eigene Datei erhalten. So kann die Buchhaltung auch im Januar noch belegen, weshalb für die Lieferung vom 12. November CHF 128 pro Tonne galten.",
+          "Kisuno prüft den freigegebenen Ordner standardmässig alle 15 Minuten. Über die Schnittstelle Microsoft Graph ruft Kisuno die Änderungen seit dem letzten Abgleich ab und aktualisiert den Suchindex. Bei einer dringenden Korrektur kann die IT «Jetzt abgleichen» wählen. Sobald der Abgleich abgeschlossen ist, findet die Buchhaltung die neue Zeile im Chat und kann sie im Original prüfen."
+        ],
+        [
+          "Die Rechnung vor dem Versand prüfen",
+          "Im zweiten Schritt bezieht die Buchhaltung einen Rechnungsauszug aus dem ERP-System Abacus ein. Anhand der Nummer auf dem Waagschein ordnet sie die Rechnungsposition der Lieferung zu. Fehlt die Muldengrösse, fragt sie die Disposition im Teamchat nach dem Transportauftrag. Erst mit dieser Angabe lässt sich zwischen den drei Tarifen wählen.",
+          "Ein KMU mit bexio kann für dieselbe Prüfung eine Rechnung als PDF exportieren und mit dem Waagschein in den Chat legen. Dafür braucht Kisuno keinen Zugang zur Buchhaltung. Die zuständige Person prüft die Abweichung und korrigiert den Beleg in bexio."
+        ]
+      ]
+    }
   }
 }

@@ -16,15 +16,32 @@ for (const locale of ['de', 'en', 'fr', 'it', 'es']) {
       const report = page.split('<article class="wrap case-page">')[1].split('</article>')[0];
       assert.ok(long.includes(c.title) && long.includes(c.cardTitle) && long.includes(data.labels.explain));
       assert.ok(page.includes('<title>' + c.seo + ' | Kisuno</title>') && page.includes('href="/assets/cases.css"'));
-      for (const text of [c.summary,...c.why,c.context,c.evidence.caption,...c.guard.flatMap(t=>t.split('\n\n')),...c.outcomes,c.follow,data.labels.month]) {
+      for (const text of [c.summary,...c.why,c.context,c.ask,c.result,c.setup.title,...c.setup.sections.flat(),c.evidence.caption,...c.guard.flatMap(t=>t.split('\n\n')),...c.outcomes,c.follow,data.labels.month]) {
         assert.ok(report.includes(text) && long.includes(text), text);
       }
-      for (const title of [c.title,c.workflow,c.rights,c.decision,c.detail,c.workload,c.cardTitle]) {
+      for (const title of [c.title,c.workflow,c.setup.title,...c.setup.sections.map(([heading])=>heading),c.rights,c.decision,c.detail,c.workload,c.cardTitle]) {
         assert.doesNotMatch(title, /[?¿]|CHF/);
       }
       assert.doesNotMatch(report, /report-industry|<input|<output|data-estimate/);
       assert.doesNotMatch(page, /assets\/cases\.js/);
       assert.ok(report.indexOf('id="ablauf"') < report.indexOf('<aside class="report-facts"'));
+      const setupSection = report.split('id="einrichtung"')[1].split('</section>')[0];
+      assert.ok(setupSection.includes('<h2 id="datenquellen">' + c.setup.title + '</h2>'));
+      assert.equal(setupSection.match(/<h3>/g)?.length, c.setup.sections.length);
+      const terms = {
+        recycling: ['SharePoint', 'Microsoft Graph', '15', 'Abacus', 'bexio', 'PDF'],
+        spital: ['DFS', 'E-24'],
+        gemeinde: ['DFS', 'W-18', 'SharePoint']
+      };
+      for (const term of terms[slug]) assert.ok(setupSection.includes(term), term);
+      if (slug === 'recycling') assert.ok(report.includes('RAG'));
+      if (slug === 'spital') {
+        assert.doesNotMatch(report, /Aargau|Argovie|Argovia/);
+        const file = c.evidence.caption.split(' · ')[0];
+        assert.ok(file.endsWith('.xlsx') && c.result.includes(file) && setupSection.includes(file));
+        assert.doesNotMatch(c.ask, /12|xlsx/);
+        assert.ok(c.result.includes('12'));
+      }
       const map = report.split('<figure class="access-map"')[1].split('</figure>')[0];
       assert.equal(map.match(/class="access-line/g)?.length, 3);
       assert.ok(map.includes('<figcaption class="access-more"><a class="textlink" href="/' + dir + 'betrieb">' + data.labels.more));

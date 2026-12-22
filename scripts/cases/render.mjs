@@ -106,6 +106,14 @@ function workflow(c,l,slug){
    </div>
   </section>`;
 }
+function setup({title,sections}){
+  return `<section class="report-section report-setup" id="einrichtung" aria-labelledby="datenquellen">
+   <div class="report-heading"><h2 id="datenquellen">${title}</h2></div>
+   <div>${sections.map(([heading,...paragraphs])=>
+    `<h3>${heading}</h3>${paragraphs.map(text=>`<p>${text}</p>`).join('')}`
+   ).join('\n')}</div>
+  </section>`;
+}
 function report(c,l,slug,prefix,photo){
  const [source,url]=references[slug];
  const decision=`<section class="report-section" aria-labelledby="entscheidung">
@@ -129,6 +137,7 @@ function report(c,l,slug,prefix,photo){
   <figure>${image}</figure>
  </header>
  ${story.join('\n ')}
+ ${setup(c.setup)}
  ${facts}
  ${access}
  <section class="report-section" aria-labelledby="monat">
