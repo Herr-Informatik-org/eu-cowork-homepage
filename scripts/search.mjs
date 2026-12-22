@@ -132,7 +132,7 @@ assert(pages.size===80);
 for(const lang of languages){
  const c=copy[lang],prefix=lang==='de'?'':'/'+lang;
  const summary=prefix.slice(1)+(prefix?'/':'')+'llms.txt';
- const guide=[['funktionen',pages.get(prefix+'/funktionen').title],['betrieb',c.models],['betrieb#vergleich',c.compare],['daten',c.data],['wissen',c.rights],['preise',c.money],['handbuch',c.docs],['blog','Kisuno Blog']];
+ const guide=[['funktionen',pages.get(prefix+'/funktionen').title],['betrieb',c.models],['betrieb#vergleich',c.compare],['daten',c.data],['wissen',c.rights],['preise',c.money],['handbuch',c.docs],...['gemeinde','spital','recycling'].map(key=>[key,pages.get(prefix+'/'+key).title]),['blog','Kisuno Blog']];
  const text='# Kisuno\n\n> '+c.answer+' '+c.host+'\n\n- ['+c.home+']('+origin+(prefix||'/')+')\n'+guide.map(([path,label])=>'- ['+label+']('+origin+prefix+'/'+path+')').join('\n')+'\n\n';
  const current=read(summary);
  assert(current.includes('\n## '));

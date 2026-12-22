@@ -68,8 +68,15 @@ Kisuno selbst betreiben
 Kisuno ist in Rust entwickelt und nutzt PostgreSQL als Datenbank. Die Veröffentlichung als Open Source unter der MIT-Lizenz ist geplant.
 Zum Schnellstart
 Kisuno in der Praxis
-Gemeinde Beschlüsse zum Schulweg umsetzen
-Kisuno findet zwei Beschlüsse zum Schulweg im Protokoll. Die Gemeinde prüft die Fundstellen und teilt dem Werkdienst die Aufgaben zu.
+Gemeindeverwaltung · Beschlüsse zum Schulweg umsetzen
+Kisuno gleicht das Protokoll mit dem Markierungsplan ab. Die Kanzlei sieht, welche Aufträge sie weitergeben kann und wo eine Freigabe fehlt.
+https://kisuno.ai/gemeinde
+Spitalverwaltung · Den ersten Arbeitstag vorbereiten
+HR, IT und Empfang gleichen ihre Eintrittslisten ab. Kisuno zeigt, welche Freigabe am zweiten Standort fehlt und wer sie einholen muss.
+https://kisuno.ai/spital
+Recyclingbetrieb · Waagscheine richtig abrechnen
+Für 2,4 Tonnen Altholz kommen drei Tarife infrage. Kisuno findet die gültige Vertragszeile und zeigt der Buchhaltung, wie sich der Betrag zusammensetzt.
+https://kisuno.ai/recycling
 Zum Beispiel
 Weitere Branchen im Blog
 Häufige Fragen
@@ -102,7 +109,7 @@ Beispiel · Recycling Woher kommen die 20 Tonnen mehr?
 Der Betriebsleiter möchte unterwegs die Mengen aus zwei Monatslisten vergleichen. Bei Aluminium sieht er ein Plus von 18 Tonnen, bei Glas 6 Tonnen mehr und bei PET 4 Tonnen weniger.
 Mit dem Diagramm kann er dem Team zeigen, welche Mengen sich verändert haben. Vor der Besprechung prüft er die Zahlen gegen die Originale.
 Monatlicher Mengenvergleich auf dem iPhone.
-Beispiel im Detail
+Zur Preisprüfung im Recycling
 App-Zugang Die App einrichten
 Die Testversionen für iOS und Android sind über die zuständige IT erhältlich. Die verfügbaren Funktionen hängen vom Gerät und den Freigaben ab.
 Bestehendes Konto verbinden
@@ -137,86 +144,189 @@ Vor dem Senden lässt sich zwischen einem internen Modell und einem externen Anb
 Kurzdemo ansehen
 Hinweis zum Einsatz Zu einem vollständigen Überblick gehören auch die Berechtigungen, die angebundenen Dienste und die Vereinbarungen mit den Anbietern.
 
-## KI für Gemeinden – Aufgaben aus Sitzungsprotokollen | Kisuno
+## KI für Gemeinden – Beschlüsse und Fristen nachverfolgen | Kisuno
 https://kisuno.ai/gemeinde
 
-Gemeinde · Praxisbeispiel
-Wer kümmert sich um den Schulweg?
-Am nächsten Morgen braucht der Werkdienst eine kurze Liste der Beschlüsse aus der Gemeinderatssitzung. Zwei Punkte gehen ihn direkt an.
+Gemeindeverwaltung Vom Beschluss zum Auftrag
+Der Werkdienst soll vor Schulbeginn die Markierungen erneuern. Im Sitzungsprotokoll steht ein Termin, im Plan fehlt die Freigabe. Welche Arbeiten können schon beginnen?
 Zum Ablauf
-Fiktives Beispiel · KI-Illustration
-1 · Unterlagen bereitstellen Welche Beschlüsse betreffen den Werkdienst?
-Das Protokoll als PDF anhängen und nach Zuständigkeiten fragen.
-Auftrag an Kisuno
-Welche Beschlüsse aus dem Protokoll betreffen den Werkdienst? Nenne zu jedem Auftrag die Frist und die offene Frage. Verweise auf das Traktandum.
-2 · Antwort lesen Zwei Aufträge, eine offene Frage.
-Bis Ende Mai sollen die Markierungen am Schulweg erneuert werden. Die Bauverwaltung muss den Plan zuerst freigeben. Für die drei neuen Sitzbänke fehlt noch der Standort.
-Ansicht aus Kisuno mit Beispieldaten und gekürzter Frage
-3 · Ergebnis prüfen Die nächsten Schritte.
-Die Verwaltung prüft die Traktanden 4 und 7 und übernimmt die Aufgaben mit Frist in das Projekt.
-Die Bänke können erst nach dem Entscheid zum Standort bestellt werden. Für den zweiten Auftrag nennt das Protokoll keine Frist.
-Weitere Aufgaben entdecken
-Aufgaben zum Prüfen 0 von 3
-Traktandum 4 mit dem Originalprotokoll vergleichen Freigabe des Markierungsplans bei der Bauverwaltung einholen Standorte für die drei Sitzbänke auf dem Dorfplatz klären
-Nur in dieser Vorschau
-Passender Beitrag Wo bleiben die Daten, wenn ein Team KI nutzt?
-Was soll Kisuno für Sie übernehmen?
-In einer kurzen Demo zeigen wir, wie Kisuno eine Aufgabe aus Ihrem Arbeitsalltag löst und welche Daten dafür nötig sind.
-Handbuch lesen
+Einsatzprofil und Planungsgrössen
+Teamgrösse 20–40 Personen
+Betrieb Eigener Server der Gemeinde
+KI-Modelle DeepSeek Flash in der Schweiz
+Datenquellen Ratsprotokolle, Planregister, Pendenzenliste
+Warum Kisuno? Wer braucht welchen Teil des Protokolls?
+Nach jeder Sitzung überträgt die Kanzlei Beschlüsse in die Pendenzenliste. Bei einer Planänderung muss sie zusätzlich alte Aufträge und den letzten genehmigten Stand finden. Eine Suche im jüngsten Protokoll allein kann dazu führen, dass dieselbe Arbeit zweimal in der Liste steht.
+Für den Eigenbetrieb sprechen die Kontrolle über die installierte Software und die Auswahl der Modelle. Als Alternative zu einer separaten Copilot-Abfrage in jedem Amt kann die Kanzlei die Prüfung in einem gemeinsamen Kisuno-Projekt bündeln. Der Werkdienst erhält anschliessend nur den freigegebenen Auszug.
+Arbeitsablauf Welche Fassung gilt am Schulweg?
+Ratsprotokoll · Traktandum 4 Beschluss und Bedingung trennen
+Die Markierung beim Schulhaus soll bis 31. Mai erneuert werden. Der Auftrag setzt eine Freigabe der Bauverwaltung voraus. Die Kanzlei lässt Frist, Bedingung und Fundstelle getrennt erfassen.
+Planregister · Revision B Die fehlende Freigabe zuordnen
+Für Revision A liegt eine Unterschrift vor. Revision B verschiebt die Querung und trägt den Vermerk «Entwurf». Der frühere Entscheid genügt für die geänderte Lage nicht. Die Bauverwaltung erhält eine Rückfrage mit beiden Planständen.
+Pendenzenliste · W-18 Den bestehenden Auftrag ergänzen
+W-18 betrifft dieselbe Querung. Nach dem Abgleich ergänzt die Kanzlei den Auftrag um die ausstehende Freigabe. Der Werkdienst kann Material reservieren. Die Ausführung bleibt bis zur Bestätigung gesperrt.
+Frage im Teamchat
+Vergleiche Traktandum 4 mit dem Planregister und den offenen Aufträgen. Welche Fassung ist freigegeben? Zeige die Fundstellen und markiere mögliche Doppelaufträge.
+Antwort mit Fundstellen
+W-18 ist bereits offen. Traktandum 4 nennt den 31. Mai als Ausführungsfrist. Im Register ist nur Revision A freigegeben. Für Revision B fehlt die Bestätigung. Nächster Schritt für die Bauverwaltung ist die Prüfung der neuen Lage.
+Fundstelle prüfen
+Planregister · Querung Schulhaus
+Stand Lage Freigabe
+A Bisherige Querung Bestätigt
+B 12 m weiter östlich Ausstehend
+Rollen und Zugriffe Ein Auszug für den Werkdienst
+Betrieb und Modelle
+Rolle Modellstandort Freigegebene Daten
+Rolle Kanzlei
+Modellstandort Schweiz
+Freigegebene Daten Genehmigte Protokolle und Pendenzen
+Rolle Bauverwaltung
+Modellstandort Schweiz
+Freigegebene Daten Planregister und Auftrag W-18
+Rolle Werkdienst
+Modellstandort Schweiz
+Freigegebene Daten Freigegebener Auftragsauszug
+Die Kanzlei legt den Auszug in einem eigenen Projekt ab. Der Werkdienst hat keinen Zugang zum Ratsarchiv. Vor der Einführung prüft die Gemeinde mit einem Testkonto, ob auch die Suche nach einem anderen Traktandum ohne Treffer bleibt.
+Der erste Monat Zeitersparnis berechnen
+Beschlüsse pro Monat 36
+Bisher je Fall 18 Min.
+Mit Prüfung je Fall 7 Min.
+Einrichtung im ersten Monat 2 h
+Bisheriger Aufwand 10 h 48 Min.
+Mit Kisuno inkl. Einrichtung 6 h 12 Min.
+Zeitgewinn im ersten Monat 4 h 36 Min.
+Hochrechnung mit veränderbaren Annahmen. Der Aufwand mit Kisuno umfasst die Prüfung jedes Falls sowie einmalig die Einrichtung und Schulung.
+Ziel für den ersten Monat
+Bei mindestens 32 von 36 Beschlüssen soll die Kanzlei nach der ersten Prüfung wissen, wer bis wann handeln muss. Fehlt eine Frist im Protokoll, zählt auch ein ausdrücklicher Hinweis darauf.
+Was lässt sich nach vier Wochen prüfen?
+Wie viele Beschlüsse enthalten beim ersten Durchgang eine Frist, eine zuständige Stelle und die Fundstelle?
+Wie oft wird ein offener Auftrag ergänzt, statt dieselbe Arbeit doppelt zu erfassen?
+Wie viele Rückfragen erreichen die Kanzlei erst nach der Übergabe an den Werkdienst?
+Für die Auswertung zwei Sitzungen mit ähnlich vielen Beschlüssen vergleichen. Die Zeit vom Öffnen des Protokolls bis zum geprüften Auftrag messen. Wartezeit für politische Entscheide separat erfassen.
+Branchenhintergrund · BFU ↗
 
-## KI im Spital – Personaleintritt in der Verwaltung | Kisuno
+## KI im Spital – Personaleintritte mit Schweizer Modellen planen | Kisuno
 https://kisuno.ai/spital
 
-Spitalverwaltung · Praxisbeispiel
-Was braucht das neue Teammitglied?
-In der Spitalverwaltung tritt eine neue Mitarbeiterin ein. Der Empfang braucht einen Badge, die IT eine Anfrage und das Team einen Termin für die Einführung.
+Spitalverwaltung Ein Eintritt, zwei Standorte
+Eine neue Mitarbeiterin beginnt am Montag in der Patientenadministration. Am Mittwoch wechselt sie an einen zweiten Standort. Der Badge ist bestellt, die Berechtigung für das zweite Haus noch offen.
 Zum Ablauf
-Fiktives Beispiel · KI-Illustration
-1 · Unterlagen bereitstellen Was ist beim Eintritt vorzubereiten?
-Die freigegebene Eintrittscheckliste auswählen. Für diesen Ablauf braucht es keine Patientendaten.
-Auftrag an Kisuno
-Was muss das Sekretariat für den Eintritt neuer Mitarbeitender vorbereiten? Ordne die einzelnen Schritte aus der Eintrittscheckliste den zuständigen Stellen zu.
-2 · Antwort lesen Drei Zuständigkeiten auf einen Blick.
-Das Personalbüro bestellt Badge und Schlüssel. Die IT richtet das Benutzerkonto ein. Das Sekretariat koordiniert die Einführung mit der Teamleitung.
-Ansicht aus Kisuno mit Beispieldaten und gekürzter Frage
-3 · Ergebnis prüfen Die nächsten Schritte.
-Das Sekretariat prüft die drei Zuständigkeiten und teilt den Plan mit den beteiligten Stellen.
-Vor der Weitergabe prüft die Verwaltung die drei Zuständigkeiten und Freigaben. Für die Planung genügen Verwaltungsunterlagen.
-Weitere Aufgaben entdecken
-Aufgaben zum Prüfen 0 von 3
-Personalbüro um Badge und Schlüssel bitten Benutzerkonto und freigegebene Zugriffsrechte bei der IT beantragen Einführungstermin mit der Teamleitung koordinieren
-Nur in dieser Vorschau
-Passender Beitrag Ist die Anfrage an die Versicherung vollständig?
-Was soll Kisuno für Sie übernehmen?
-In einer kurzen Demo zeigen wir, wie Kisuno eine Aufgabe aus Ihrem Arbeitsalltag löst und welche Daten dafür nötig sind.
-Handbuch lesen
+Einsatzprofil und Planungsgrössen
+Teamgrösse 50–80 Personen
+Betrieb Kisuno im Aargau
+KI-Modelle Ausschliesslich DeepSeek Flash in der Schweiz
+Datenquellen Eintrittscheckliste, Rollenmatrix, Einführungskalender
+Warum Kisuno? Eine Liste für HR, IT und Empfang
+HR führt die Eintrittsliste, die IT arbeitet mit einem Rollenverzeichnis und der Empfang organisiert die Badges. Eine Änderung des Einsatzorts erreicht oft nur eine dieser Stellen. Der Abgleich kostet vor allem dann Zeit, wenn mehrere Eintritte auf denselben Montag fallen.
+Die Spitalverwaltung braucht einen gemeinsamen Arbeitsort für Rückfragen und Aufgaben. Eine einheitliche Modellwahl und freigegebene Vorlagen geben dem Team eine Alternative zu privaten KI-Konten. Für diesen Ablauf sind weder Patientendossiers noch vollständige Personalakten erforderlich.
+Arbeitsablauf Was fehlt vor dem zweiten Einsatz?
+HR · Eintrittsliste E-24 Mit der Fallnummer beginnen
+HR stellt Eintrittstag, Funktion und Einsatzorte bereit. Kisuno gleicht diese Angaben mit der Checkliste ab. Den Namen führt HR im Personalsystem. Im Projekt genügt die Kennung E-24.
+IT · Rollenmatrix, Zeile 12 Bestellung und Genehmigung unterscheiden
+Die Standardrolle deckt den Empfang in Haus A ab. Für Haus B verlangt die Matrix eine separate Bestätigung der Standortleitung. Die IT erhält eine Prüfaufgabe. Ein als bestellt markierter Badge belegt keine Zutrittsfreigabe.
+Empfang · Einführungskalender Eine Terminüberschneidung auflösen
+Die Einführung in Haus B liegt am Mittwoch um 9 Uhr, die Pflichtschulung bis 10 Uhr. Das Sekretariat prüft den freien Termin um 11 Uhr und bestätigt ihn mit der Teamleitung. Eine Einladung geht erst nach dieser Prüfung hinaus.
+Frage im Teamchat
+Prüfe E-24 gegen die Eintrittscheckliste, Zeile 12 der Rollenmatrix und den Einführungskalender. Welche Voraussetzung fehlt je Standort? Schlage einen konfliktfreien Termin vor.
+Antwort mit Fundstellen
+Haus A ist in der Standardrolle enthalten. Für Haus B fehlt laut Zeile 12 die Bestätigung der Standortleitung. Am Mittwoch überschneidet sich die Einführung um 9 Uhr mit der Pflichtschulung. Im Kalender ist 11 Uhr frei.
+Fundstelle prüfen
+Rollenmatrix · Zeile 12
+Standort Profil Freigabe
+Haus A Empfang Standardrolle
+Haus B Empfang Standortleitung
+Rollen und Zugriffe Nur Modelle mit Standort Schweiz
+Betrieb und Modelle
+Rolle Modellstandort Freigegebene Daten
+Rolle Personalbüro
+Modellstandort Schweiz
+Freigegebene Daten Eintrittsliste mit Fallnummern
+Rolle IT-Service
+Modellstandort Schweiz
+Freigegebene Daten Rollenmatrix und freigegebene Anträge
+Rolle Empfang
+Modellstandort Schweiz
+Freigegebene Daten Badge-Status und Einführungstermine
+Für diese Installation werden nur Schweizer Modellendpunkte eingerichtet. Die freie Modellauswahl und Ausweichmodelle im Ausland bleiben ausgeschaltet. Es gibt keine Verbindung zum Klinikinformationssystem. Zutrittsrechte vergibt die zuständige Stelle im bestehenden System. Modellfreigabe und Datenzugriff werden getrennt festgelegt. Als Test fragt der Empfang nach einem Personaldossier. Der Zugriff muss bereits an der Datenquelle scheitern.
+Der erste Monat Zeitersparnis berechnen
+Eintritte pro Monat 24
+Bisher je Fall 45 Min.
+Mit Prüfung je Fall 20 Min.
+Einrichtung im ersten Monat 3 h
+Bisheriger Aufwand 18 h
+Mit Kisuno inkl. Einrichtung 11 h
+Zeitgewinn im ersten Monat 7 h
+Hochrechnung mit veränderbaren Annahmen. Der Aufwand mit Kisuno umfasst die Prüfung jedes Falls sowie einmalig die Einrichtung und Schulung.
+Ziel für den ersten Monat
+Bei mindestens 22 von 24 Eintritten sollen spätestens am Vortag alle Beteiligten wissen, wer die offenen Zugangsfragen klärt. Eine zugewiesene Aufgabe ersetzt keine Freigabe.
+Was lässt sich nach vier Wochen prüfen?
+Bei wie vielen Eintritten sind alle nötigen Freigaben am Vortag bestätigt?
+Wie oft werden Terminkollisionen vor dem Versand einer Einladung erkannt?
+Wie viele Nachfragen zu Badge oder Benutzerkonto treffen in der ersten Arbeitswoche ein?
+Für jeden Eintritt die Bearbeitungszeit aller drei Stellen addieren. Verschobene Eintritte getrennt auswerten. So zeigt sich, ob die Arbeit insgesamt sinkt oder lediglich von HR zur IT wandert.
+Branchenhintergrund · Kantonsspital Baden ↗
 
-## KI im Recycling – Wiegedaten und Mengen vergleichen | Kisuno
+## KI im Recycling – Waagscheine und Vertragspreise prüfen | Kisuno
 https://kisuno.ai/recycling
 
-Recyclingbetrieb · Praxisbeispiel
-Woher kommen die 20 Tonnen mehr?
-Die Waage meldet im November 366 Tonnen statt 346 im Oktober. Für die Teamsitzung möchte die Betriebsleitung wissen, woher der Unterschied kommt.
+Recyclingbetrieb Welcher Preis gilt an der Waage?
+Zwei Mulden mit demselben Material können pro Tonne unterschiedlich viel kosten. Entscheidend sind die Vereinbarung mit dem Kunden, der Liefertag und das Volumen der Mulde.
 Zum Ablauf
-Fiktives Beispiel · Foto von Tycho, CC0
-1 · Unterlagen bereitstellen Welches Material hat am stärksten zugelegt?
-Beide Monatslisten hochladen und die Mengen je Material vergleichen lassen.
-Auftrag an Kisuno
-Vergleiche die gewogenen Mengen mit dem Vormonat. Wo liegt die grösste Abweichung? Zeige die Differenz pro Material in Tonnen und kontrolliere die Summe.
-2 · Antwort lesen Welche Menge hat sich verändert?
-Beim Aluminium sind es 18 Tonnen mehr. Glas legt um 6 Tonnen zu, PET fällt um 4 Tonnen. Zusammen ergibt das 20 Tonnen mehr als im Oktober.
-Ansicht aus Kisuno mit Beispieldaten und gekürzter Frage
-3 · Ergebnis prüfen Die Zahlen abgleichen.
-Die Betriebsleitung erkennt den Zuwachs von 18 Tonnen beim Aluminium und prüft die Zahlen vor der Sitzung.
-Die Auswertung zeigt, welches Material zugelegt hat. Warum mehr Aluminium eingegangen ist, lässt sich erst mit zusätzlichen Angaben zu den Lieferungen klären.
-Einen Bericht erstellen
-Oktober November
-Aluminium · 102 t im Oktober, 120 t im November +18 t
-Alle drei Materialien +20 t
-Passender Beitrag Welcher Tonnenpreis gilt für diese Lieferung?
-Was soll Kisuno für Sie übernehmen?
-In einer kurzen Demo zeigen wir, wie Kisuno eine Aufgabe aus Ihrem Arbeitsalltag löst und welche Daten dafür nötig sind.
-Handbuch lesen
+Einsatzprofil und Planungsgrössen
+Teamgrösse 15–30 Personen
+Betrieb Kisuno im Aargau
+KI-Modelle DeepSeek Flash in der Schweiz, Claude in der EU für Entwicklung
+Datenquellen Waagscheine, Verträge, Abacus-Export
+Warum Kisuno? Den Preis bis zur Vertragszeile zurückverfolgen
+In einem Recyclingbetrieb musste der Mitarbeiter an der Waage für jede Lieferung die passende Kundenpreisliste suchen. Mehrere Fassungen lagen nebeneinander. Ein korrekt übertragener Preis aus der falschen Liste war auf der Rechnung kaum zu erkennen.
+Der Betrieb hat die Preislisten in einer Wissensbasis erfasst. Eine Suche nach Kundencode, Material und Lieferdatum führt direkt zur Vertragszeile. In Kisuno lassen sich Preisstaffel und Beleg im selben Chat prüfen. Die Buchhaltung kann eine Abweichung mit der Disposition klären, ohne den ganzen Vorgang ein zweites Mal nachzuschlagen.
+Arbeitsablauf Wie entstehen CHF 307.20?
+Waagschein · 12. November Gewicht und Volumen trennen
+Der Waagschein für K-17 nennt 2,4 Tonnen Altholz und eine 6-m³-Mulde. Das Volumen bestimmt die Preisstufe. Abgerechnet wird das Nettogewicht. Fehlt die Muldengrösse, geht der Beleg zur Klärung an die Disposition.
+Vertrag K-17 · Seite 3 Den Tarif am Liefertag bestimmen
+Die ab 1. Oktober gültige Fassung nennt CHF 140 pro Tonne unter 5 m³, CHF 128 ab 5 bis unter 10 m³ und CHF 115 ab 10 m³. Kisuno sucht die passende Zeile in den freigegebenen Dokumenten und zeigt sie neben der Antwort.
+Abacus · Rechnungsentwurf Nur die Abweichungen nachprüfen
+Im Export steht noch der alte Ansatz von CHF 140. Die Differenz beträgt CHF 28.80 für diese Lieferung. Die Buchhaltung prüft die Vertragsstelle und korrigiert den Entwurf im ERP. Transport und weitere Positionen bleiben separat.
+Frage im Teamchat
+Welche Preisstufe gilt für K-17 am 12. November bei 6 m³ Altholz und 2,4 t? Zeige Vertragsfassung, Seite, Rechenweg und die Differenz zum Abacus-Entwurf. Melde fehlende Angaben.
+Antwort mit Fundstellen
+Vertrag K-17, gültig ab 1. Oktober, Seite 3. Bei 6 m³ gilt der mittlere Tarif. 2,4 t × CHF 128 = CHF 307.20. Der Entwurf über CHF 336.00 liegt CHF 28.80 darüber.
+Fundstelle prüfen
+Vertrag K-17 · Seite 3
+Volumen CHF pro Tonne Betrag für 2,4 t
+unter 5 m³ 140 336.00
+5 bis unter 10 m³ 128 307.20
+ab 10 m³ 115 276.00
+Rollen und Zugriffe Verträge in der Schweiz, Skripte in der EU
+Betrieb und Modelle
+Rolle Modellstandort Freigegebene Daten
+Rolle Disposition
+Modellstandort Schweiz
+Freigegebene Daten Waagscheine und Vertragsauszüge
+Rolle Buchhaltung
+Modellstandort Schweiz
+Freigegebene Daten Verträge und Abacus-Export, nur lesend
+Rolle Entwicklung
+Modellstandort EU
+Freigegebene Daten Testdateien ohne ERP- oder Vertragszugriff
+Für Skripte erhält die Entwicklung eine getrennte Umgebung mit EU-Modell. Dort sind die internen Konnektoren nicht eingerichtet. Ein Entwickler testet den Import mit neutralen Spalten und Testwerten. Nur die Schweizer Umgebung erhält den freigegebenen Abacus-Export. Der Rückweg ins ERP bleibt manuell. Auch im EU-Projekt darf ein Wechsel des Modells keine Verbindung zu den Preislisten öffnen. Deshalb prüft die IT mit der Entwicklerrolle, ob die Suche nach K-17 leer bleibt und kein ERP-Werkzeug angeboten wird.
+Der erste Monat Zeitersparnis berechnen
+Waagscheine pro Monat 480
+Bisher je Fall 6 Min.
+Mit Prüfung je Fall 2 Min.
+Einrichtung im ersten Monat 6 h
+Bisheriger Aufwand 48 h
+Mit Kisuno inkl. Einrichtung 22 h
+Zeitgewinn im ersten Monat 26 h
+Hochrechnung mit veränderbaren Annahmen. Der Aufwand mit Kisuno umfasst die Prüfung jedes Falls sowie einmalig die Einrichtung und Schulung.
+Ziel für den ersten Monat
+Bei mindestens 450 von 480 Waagscheinen soll die Buchhaltung die gültige Vertragszeile ohne zweite Suche finden. Bei unklarer Preisstufe bleibt die Rechnung offen.
+Was lässt sich nach vier Wochen prüfen?
+Für wie viele Belege steht die gültige Preiszeile beim ersten Durchgang fest?
+Wie oft fehlen Volumen, Materialcode oder eine am Liefertag gültige Vereinbarung?
+Wie viele Entwürfe werden vor dem Versand korrigiert und welche Gutschriften fallen später an?
+Eine Woche mit und eine Woche ohne Kisuno vergleichen. Die Suche, die Sichtprüfung und die Rückfragen pro Beleg messen. Eine erkannte Preisdifferenz ist kein zusätzlicher Umsatz und zählt hier nicht als Zeitgewinn.
+Branchenhintergrund · Lindau Recycling ↗
 
 ## KI für interne Dokumente und SharePoint | Kisuno
 https://kisuno.ai/wissen
@@ -361,7 +471,7 @@ Ein Harness steuert, wie ein KI-Modell Werkzeuge einsetzt und einen Auftrag absc
 Lösungsquote und Kosten
 Keine Messwerte
 Gelöste Aufgaben (%) ↑
-Noch keine Messung Fiktive Werte veranschaulichen die Darstellung. Es liegen noch keine Messergebnisse vor.
+Noch keine Messung Es liegen noch keine Messergebnisse vor.
 Kosten pro Versuch (USD) →
 Die Grafik lesen
 Links oben bedeutet mehr gelöste Aufgaben bei weniger Aufwand. Die Linie verbindet die Punkte an der Pareto-Grenze.
@@ -378,7 +488,7 @@ Für den Fall «gemeinsamer Termin» zählt ein freies Zeitfenster für alle dre
 Gesamtkosten einschliesslich Wiederholungen durch alle Versuche teilen. Für die Dauer das 95. Perzentil aller Versuche verwenden. 95 Prozent der Versuche dauern höchstens so lange. Das Zeitlimit als Dauer für abgebrochene Versuche dokumentieren. Die Quote ergibt sich aus gelösten Versuchen geteilt durch alle Versuche.
 04   Vor Veröffentlichung
 Rohdaten, Quellversionen, Modellpreise, Prüfverfahren, Streuung und Konfidenzintervalle offenlegen. Kleine Unterschiede können Zufall sein. Die Linie zeigt allein den Vergleich der dargestellten Werte. Für Aussagen zum Arbeitsspeicher braucht es eine eigene, reproduzierbare Messung.
-Format der JSON-Datei Die Vorlage enthält ausschliesslich fiktive Daten und setzt example auf true . Eigene Daten bleiben als ungeprüfter Import markiert. Für alle Zeilen gelten derselbe Aufgabensatz und dasselbe Protokoll. Bis zu 32 Zeilen und 256 KiB.
+Format der JSON-Datei Die Vorlage enthält ausschliesslich Testdaten und setzt example auf true . Eigene Daten bleiben als ungeprüfter Import markiert. Für alle Zeilen gelten derselbe Aufgabensatz und dasselbe Protokoll. Bis zu 32 Zeilen und 256 KiB.
 model · suite · protocol Modellversion, Aufgabensatz und Versuchsaufbau mit Budget und Werkzeugen. tasks · repetitions Positive ganze Zahlen. Ihr Produkt ergibt die Anzahl Versuche je Zeile. rows[].name · version Eindeutige Kombination aus Name und genauer Version. solved · totalUsd · p95Seconds Gelöste Versuche, Gesamtkosten in US-Dollar und 95. Perzentil der Dauer in Sekunden. Als Zahlen ohne Einheiten.
 
 ## Kisuno Preise – KI für KMU und Teams in CHF
@@ -554,7 +664,7 @@ Nina bittet im Chat um einen neuen Termin. Im Projektplan verschiebt sich die Ab
 Luca sieht den geänderten Plan auf dem Handy und bestätigt im selben Chat, dass der 15. Juli passt.
 01 / 06 Projektstand abfragen
 Nina fragt im gemeinsamen Chat nach dem Umbau. Acht von zehn Aufgaben sind erledigt. Noch offen sind die Abnahme am 13. Juli und die Übergabe am 17. Juli.
-Stummer Produktfilm mit erfundenen Projektdaten. Im Beispiel stammen die Buchungen aus einer exportierten Abacus-Datei.
+Produktfilm ohne Ton. Die Buchungen stammen aus einem Abacus-Export.
 Weitere Beispiele
 Kosten aufschlüsseln
 Das Diagramm im Chat zeigt, wie sich die Kosten im Juni verteilen.
@@ -578,7 +688,7 @@ Aus «Die Marge hat sich verbessert» wird «Im Juni erreicht das Projekt 32 % M
 Die Beispielseite zeigt Umsatz, Kosten und Marge auf einen Blick. Das Team prüft die Zahlen, bevor es den Bericht weitergibt. Eine Datei wird in dieser Vorschau nie automatisch verschickt.
 01 / 06 Eine Frage zur Tabelle
 Livia öffnet den Chat im Projekt Seeblick und fragt, wie sich die Marge entwickelt hat. Als Grundlage dient die Excel-Datei mit den Zahlen von Januar bis Juni.
-Der Film zeigt eine Auswertung mit Beispieldaten und hat keinen Ton.
+Auswertung ohne Ton.
 Weitere Beispiele
 Die Excel-Datei öffnen
 Alle sechs Monate mit Formeln und Ergebnissen in einer Tabelle.
@@ -602,7 +712,7 @@ Livia prüft die Uhrzeit und die Erinnerung 15 Minuten vor Beginn. Danach übern
 Die gemeinsame Zeit ist gefunden. Die Aufgabe «Freien Termin fürs Team finden» wandert auf der Aufgabentafel von «In Arbeit» nach «Erledigt». Der Film endet mit dem Kisuno-Logo.
 01 / 06 Die Notiz unterwegs
 Nach einer Begehung hält Livia die nächsten Schritte für das Projekt Seeblick fest. Die Offerte ist bis Freitag fällig, Nina braucht den Raumplan. Für die Besprechung mit Nina und Luca fehlt noch ein freier Termin.
-Der Film zeigt die Weboberfläche und die iPhone-Testversion mit Beispieldaten. Der Kalenderabgleich setzt die Freigaben der Beteiligten voraus.
+Der Kalenderabgleich setzt die Freigaben der Beteiligten voraus.
 Weitere Beispiele
 Selbst entscheiden
 Um 10 Uhr hat Nina bereits einen Termin. Wann sind alle drei frei?
@@ -709,9 +819,9 @@ In diesem Beitrag
 Ein Waagschein, viele Preislisten
 In einem Recyclingbetrieb musste die Person an der Waage für jede Lieferung nachschlagen, welche Vereinbarung gilt. Einige Kunden hatten eigene Preislisten. Bei anderen gab es mehrere Fassungen desselben Vertrags. Wer nur den Materialnamen suchte, fand gleich mehrere plausible Preise.
 Die zeitaufwendige Arbeit begann nach dem Wiegen. Die richtige Liste finden, die passende Zeile lesen und den Preis in die Abrechnung übertragen. Ein Zahlendreher fiel vielleicht noch auf. Ein korrekt abgeschriebener Preis aus der falschen Liste war viel schwieriger zu erkennen.
-Der Ablauf stammt aus einem anonymisierten Einsatz. Kundencode, Material, Daten und Beträge sind für die Demo erfunden.
+Der Ablauf stammt aus einem anonymisierten Einsatz.
 Im Kisuno-Chat
-Anonymisierter Praxisfall. Die Demo verwendet Beispielwerte. 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina K-17 liefert 6 m³ Altholz. Was kosten 2,4 Tonnen?
 Kisuno Für 6 m³ gilt der mittlere Tarif von CHF 128 pro Tonne. 2,4 × CHF 128 ergibt CHF 307.20.
@@ -781,7 +891,7 @@ Das Gericht bemisst diese Summe ausdrücklich als Hälfte eines Jahresabonnement
 Das grösste Hindernis für künstliche Intelligenz in spanischen Unternehmen ist nach der Unternehmensbefragung der Banco de España trotzdem nicht die Regulierung, sondern fehlendes Fachpersonal, genannt von 45,8 % der befragten Unternehmen. 2
 Eine Quellenangabe macht eine Antwort prüfbar. Im Beispiel führt Kisuno von einer Aussage zur passenden Klausel. Ob die Klausel den konkreten Fall abdeckt, entscheidet die Fachperson.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Wie hoch ist die Hotelpauschale in Genf?
 Kisuno Die Richtlinie nennt für Genf eine Obergrenze von CHF 220 je Nacht. Eine feste Pauschale steht dort nicht.
@@ -891,7 +1001,7 @@ Beispiel mit bexio
 In einer Schweizer Schreinerei steht die Arbeitsplatte schon in der bexio-Offerte 214. «Welche Arbeitszeit fehlt im Entwurf?» Kisuno findet im Montagerapport zwei Personen mit je drei Stunden und schlägt sechs Montagestunden vor. Die Werkstattleitung prüft den Ansatz in Franken.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Was fehlt noch in der Offerte für die Küche?
 Kisuno Die Montage fehlt. Im Rapport stehen zwei Personen mit je drei Stunden. Das sind sechs Stunden Arbeit.
@@ -973,7 +1083,7 @@ EIT.swiss, gemeinsam mit Electrosuisse, ESTI, VSEK und VSE, Formular Sicherheits
 CRB und SIA, Norm SIA 451 als Rahmen für den Datenaustausch im Bauwesen; für Leistungsverzeichnisse gilt seit dem 1. Januar 2020 die CRB-Richtlinie IfA18 mit dem Format CRBX: crb.ch
 Zurück zum Blog Nach oben
 Wie passt Kisuno zum eigenen Betrieb?
-An einem fiktiven Baustellenrapport zeigen wir, wie das Büro die Angaben prüft und eine Offerte vorbereitet.
+An einem Baustellenrapport zeigen wir, wie das Büro die Angaben prüft und eine Offerte vorbereitet.
 Chat ausprobieren
 Weiterlesen
 Stumme Produktdemo mit Text im Bild 0:18
@@ -1003,7 +1113,7 @@ Acht Tage später, am 28. Juli 2026, erschien die neue Spezifikation des Model C
 Nur 6 % der Organisationen gelten nach Einschätzung ihrer eigenen Datenschutzbeauftragten als sehr gut auf die KI-Verordnung vorbereitet, bei 2'390 befragten Datenschutzbeauftragten. 3
 Die Grenze, offen benannt: Der französische Anforderungskatalog für besonders sensible Daten des Staates stammt von der ANSSI, der französischen Behörde für IT-Sicherheit, und lässt als Nachweis nur eine Qualifikation dieser Behörde zu oder eine von ihr als gleichwertig anerkannte Zertifizierung aus der Europäischen Union oder dem Europäischen Wirtschaftsraum. Die Schweiz ist weder das eine noch das andere. 4
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Sende die Bestellung 48 an den Lieferanten.
 Kisuno Der Entwurf ist fertig. Für den Versand fehlt die Freigabe des Einkaufs. Es wurde keine E-Mail gesendet.
@@ -1109,7 +1219,7 @@ Beispiel mit Elexis
 Für einen Test in einer Schweizer Praxis mit Elexis reichen eine interne Checkliste als PDF und ein Musterordner ohne Patientendaten. «Ist die Anfrage an die Versicherung vollständig?» Kisuno findet Formular und Begleitschreiben, aber keine unterschriebene Vollmacht. Das Sekretariat klärt den fehlenden Punkt vor dem Versand.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Was fehlt für die Anfrage an die Versicherung?
 Kisuno Laut interner Checkliste fehlt die unterschriebene Vollmacht. Das Formular und das Begleitschreiben liegen im Ordner.
@@ -1233,7 +1343,7 @@ Beispiel mit Abacus PPS
 Für das Audit legt die Qualitätsleitung eines Schweizer Werks den Auftrag aus Abacus PPS neben den Prüfplan 508 als PDF. «Welcher der drei Nachweise fehlt im Losordner?» Kisuno markiert das fehlende Messprotokoll und verweist auf Seite 2 der Version 4. Die Prüfstelle klärt, ob es separat abgelegt wurde.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Welche Nachweise fehlen für das Audit zu Los 508?
 Kisuno Der Prüfplan verlangt drei Belege. Das Messprotokoll fehlt im Ordner für Los 508. Die beiden anderen Belege liegen vor.
@@ -1344,7 +1454,7 @@ Beispiel mit GARAIO REM
 Bei einer Schweizer Liegenschaft steigen die Nebenkosten um CHF 180. «Welche Positionen erklären den Unterschied?» Kisuno vergleicht zwei anonymisierte Jahresabrechnungen aus GARAIO REM als PDF und weist CHF 150 für Heizung und CHF 30 für Wasser aus. Die Verwaltung prüft die Beträge auf Seite 2.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Warum sind die Nebenkosten um CHF 180 gestiegen?
 Kisuno Auf die Heizung entfallen CHF 150 und auf das Wasser CHF 30. Die Hauswartung ist gleich teuer geblieben.
@@ -1457,7 +1567,7 @@ Microsoft schreibt ausserdem selbst, dass es keine Administratorsteuerung gibt, 
 Das Brain von Kisuno ist ebenfalls persönlich, liegt aber auf Ihrer Instanz und folgt damit den Aufbewahrungs- und Löschregeln Ihres Betriebs. Jeder Eintrag trägt Gültigkeitszeitraum und Herkunft und lässt sich einzeln einsehen, richtigstellen und löschen. Ziel der Bauform ist ein Graph: Knoten für die Dinge, benannte Kanten für die Beziehungen. Damit sollen sich auch Fragen beantworten lassen, die über mehrere Schritte gehen.
 Der Bestand bleibt auf Ihrer Instanz. Zum Modell geht mit Ihrer Frage nur der Ausschnitt, den diese eine Antwort braucht. Klüger wird das Modell davon nicht; genauer wird die Frage.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Wie wollte ich die Wochenberichte aufbauen?
 Kisuno Du hast für Nord drei Punkte hinterlegt. Beginne mit den Entscheiden, dann folgen offene Fragen und Aufgaben.
@@ -1627,7 +1737,7 @@ Beispiel mit Vertec
 Eine Schweizer Kanzlei führt das Mandat in Vertec und stellt zwei anonymisierte Vertragsentwürfe als PDF bereit. «Was hat sich unter Ziffer 8 geändert?» Kisuno stellt die Zahlungsfristen von 30 und 20 Tagen mit beiden Fundstellen gegenüber. Die Mandatsleitung prüft, welche Fassung weitergeht.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Was hat sich in der zweiten Fassung geändert?
 Kisuno Die Zahlungsfrist wurde von 30 auf 20 Tage verkürzt. In beiden Fassungen steht sie unter Ziffer 8.
@@ -1866,7 +1976,7 @@ Beispiel mit Lexware Office
 Für die Baustelle West liegen das Angebot aus Lexware Office als PDF und die Sprachnotiz von 16.10 Uhr vor. «Was soll die Frühschicht zuerst klären?» Kisuno hält die montierten Fenster im Erdgeschoss fest und nennt die zwei fehlenden Griffe im ersten Stock. Die Bauleitung fragt beim Lieferanten nach dem Termin.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Fasse die Sprachnotiz für den Tagesrapport zusammen.
 Kisuno Die Fenster im Erdgeschoss sind montiert. Für den ersten Stock fehlen zwei Griffe. Die Lieferung ist offen.
@@ -2037,7 +2147,7 @@ Auch hier die Grenze, und sie ist grundsätzlich. Das System stellt keine mensch
 Grenzen: wo wir die Anforderung nicht erfüllen
 Eine Frage zur Datenhaltung lässt sich an einem Satz prüfen. Wer liest «Welcher Absatz gilt für dieses Gesuch?» und die mitgeschickte Aktenstelle? Bei einem kommerziellen Modell gehören Anbieter und Verarbeitungsort in die Antwort. Ein Beispiel ist der Weg zu Anthropic-Modellen über Amazon Bedrock . Für den in der Resolution von privatim beschriebenen Fall ist ausserdem entscheidend, dass das verantwortliche Organ die Daten selbst verschlüsselt und der Cloud-Anbieter keinen Zugriff auf den Schlüssel hat. 3 Diese alleinige Kontrolle sichern wir beim betreuten Schweizer Hosting nicht zu. Beim Eigenbetrieb kann die Behörde Schlüsselverwaltung, Sicherungen und ein lokal betriebenes Modell in derselben Umgebung prüfen.
 Ebenso ehrlich ist die Gegenrichtung, auch wenn sie uns hier nützt. Die Resolution richtet sich an öffentliche Organe, nicht an private Unternehmen. Sie ist eine gemeinsame Position der Datenschutzaufsichtsbehörden und keine Rechtsnorm; ein Gericht ist an sie nicht gebunden, und wer sie als Verbot zitiert, überzeichnet. Sie wird nicht einmal von allen mitgetragen: Der Kanton Glarus hat von der Möglichkeit zum Opting-out nach Artikel 18.2 der Statuten Gebrauch gemacht. 3 Wer sie umgekehrt ignoriert, unterschätzt, wie stark solche Positionen in Ausschreibungen und Fragebogen weiterwirken. Was in Ihrem Fall gilt, richtet sich nach dem anwendbaren kantonalen oder eidgenössischen Recht. Dieser Artikel ersetzt keine Rechtsberatung.
-Auch beim EDÖB gehört das Kleingedruckte dazu. Er schreibt von bundeseigenen KI-Systemen, also von Systemen des Bundes für den Bund, und er begleitet dazu die Vorbereitungen der Bundeskanzlei und des Bundesamts für Informatik und Telekommunikation. Er schreibt nicht von Anbietern wie uns, und wir lesen seine Aussage auch nicht als Empfehlung für uns. Brauchbar ist etwas Engeres: der Massstab, den er anlegt. Anfragen werden lokal bearbeitet, und Zugang haben nur die befugten Organisationseinheiten. 1 Für einen Test im Eigenbetrieb lässt sich mit einem lokalen Modell und einem fiktiven Gesuch prüfen, wer tatsächlich auf die Anfrage und die Antwort zugreifen kann.
+Auch beim EDÖB gehört das Kleingedruckte dazu. Er schreibt von bundeseigenen KI-Systemen, also von Systemen des Bundes für den Bund, und er begleitet dazu die Vorbereitungen der Bundeskanzlei und des Bundesamts für Informatik und Telekommunikation. Er schreibt nicht von Anbietern wie uns, und wir lesen seine Aussage auch nicht als Empfehlung für uns. Brauchbar ist etwas Engeres: der Massstab, den er anlegt. Anfragen werden lokal bearbeitet, und Zugang haben nur die befugten Organisationseinheiten. 1 Für einen Test im Eigenbetrieb lässt sich mit einem lokalen Modell und einem Testgesuch prüfen, wer tatsächlich auf die Anfrage und die Antwort zugreifen kann.
 Der vierte Punkt schwächt unser eigenes Marktargument, und er gehört trotzdem hierher. Über den KI-Einsatz in Schweizer Unternehmen gibt es keine amtliche Zahl. In der harmonisierten Erhebung von Eurostat, die für 2025 Werte für die EU insgesamt, für jeden Mitgliedstaat sowie für Norwegen, die Türkei und mehrere Beitrittskandidaten ausweist, fehlt die Schweiz vollständig. 6 Was für die Schweiz kursiert, etwa eine Nutzungsquote von 57 %, stammt aus Befragungen im Auftrag von Anbietern, im genannten Fall von Amazon Web Services, und die Stichprobengrösse wird in der Berichterstattung nicht einheitlich angegeben. 7 Solche Anbieterstudien sind nicht wertlos, aber sie ersetzen keine amtliche Statistik, und wir führen sie hier nur, um die Lücke zu benennen. Belastbar ist daneben die österreichische Erhebung: 30 % der Unternehmen ab zehn Beschäftigten setzen KI ein, und von den Unternehmen ohne KI-Einsatz haben 77 % eine Nutzung gar nie in Erwägung gezogen. 8 Das Hindernis ist dort also nicht Ablehnung, sondern Nichtbefassung.
 Zuletzt Österreich, weil dort gerade zwei Dinge gleichzeitig laufen. Das Netz- und Informationssystemsicherheitsgesetz 2026 ist am 1. Oktober 2026 in Kraft getreten. Betroffene Einrichtungen müssen sich ab diesem Tag und spätestens bis zum 31. Dezember 2026 registrieren, und es geht um rund 4'000 Unternehmen aus 18 Sektoren statt wie bisher um rund hundert Betreiber kritischer Infrastruktur. 9 Gleichzeitig stand eine förmliche Benennung nach Artikel 70 des europäischen KI-Rechtsakts bis Juni 2026 aus, obwohl die Frist dafür der 2. August 2025 war; vorbereitend besteht seit 2024 die KI-Servicestelle bei der RTR. Eine parlamentarische Anfrage stellt dazu fünfzehn Fragen, 10 und die Beantwortung vom 2. Juni 2026 verweist lediglich auf die fehlende Zuständigkeit des befragten Ressorts. 11 Für Unternehmen heisst das: Die Cybersicherheitspflichten haben ein Datum, die KI-Aufsicht hat keines. Wer planen muss, plant nach dem Kalender, den es gibt. Auch dieser Abschnitt ersetzt keine Rechtsberatung.
 Häufige Fragen
@@ -2064,7 +2174,7 @@ Parlament der Republik Österreich, parlamentarische Anfrage 5638/J der XXVIII. 
 Parlament der Republik Österreich, Anfragebeantwortung 5062/AB der XXVIII. Gesetzgebungsperiode vom 2. Juni 2026: parlament.gv.at
 Zurück zum Blog Nach oben
 Wie passt Kisuno zum eigenen Betrieb?
-An einem fiktiven Gesuch zeigen wir den Weg der Anfrage vom Reglement zum Modell. So lassen sich Schweizer Hosting und Eigenbetrieb vergleichen.
+An einem Testgesuch zeigen wir den Weg der Anfrage vom Reglement zum Modell. So lassen sich Schweizer Hosting und Eigenbetrieb vergleichen.
 Chat ausprobieren
 Weiterlesen
 Modelle und Betrieb
@@ -2090,7 +2200,7 @@ Beispiel mit DATEV
 Die Kanzlei legt für den Test drei Buchungen aus einem DATEV-Export als CSV neben den freigegebenen Belegordner. «Welcher Beleg fehlt?» Kisuno findet zu den Nummern 111 und 113 passende Belege und markiert Buchung 112 über 420 EUR. Die Sachbearbeitung prüft den Ordner vor der Rückfrage beim Mandanten.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Zu welcher Buchung im DATEV-Export fehlt der Beleg?
 Kisuno Zur Buchung 112 über 420 EUR fehlt der Beleg im Mandatsordner. Die anderen beiden sind zugeordnet.
@@ -2212,7 +2322,7 @@ Beispiel mit casavi
 Im casavi-Portal liegt das Protokoll der Eigentümerversammlung vom 12. November. «Dürfen wir den Fahrradständer im Hof schon bestellen?» In der bereitgestellten PDF-Kopie zeigt Kisuno Punkt 4. Die Verwaltung darf Angebote einholen und legt den Kauf im März zur Abstimmung vor.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Wurde der neue Veloständer schon genehmigt?
 Kisuno Die Versammlung hat nur die Offerten freigegeben. Über den Kauf stimmt sie im März ab.
@@ -2331,7 +2441,7 @@ Beispiel mit IXOS
 Für eine Apotheke mit IXOS genügt der aktuelle Aushang als PDF. «Welche Zeiten stehen für Samstag und für Feiertage im Dokument?» Kisuno übernimmt die Samstagszeit von 8 bis 12 Uhr in die deutsche, französische und italienische Fassung und lässt die Feiertage offen. Die Apothekenleitung prüft die drei Entwürfe vor dem Druck.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Wann ist die Apotheke am Samstag geöffnet?
 Kisuno Laut Aushang ist am Samstag von 8 bis 12 Uhr geöffnet. Für Feiertage steht dort keine Zeit.
@@ -2452,7 +2562,7 @@ Beispiel mit weclapp
 Für die Übergabe an Linie 3 legt die Schichtleitung den Fertigungsauftrag aus weclapp und die freigegebene Arbeitsanweisung A3 als PDF bereit. «Was braucht die nächste Schicht?» Kisuno verweist auf Abschnitt 4 und bietet drei Felder für Losnummer, offene Prüfungen und letzten Zählerstand an. Die Schichtleitung trägt die aktuellen Werte ein.
 Das Beispiel nutzt bereitgestellte Unterlagen. Eine automatische Verbindung zur Fachsoftware muss separat eingerichtet werden.
 Im Kisuno-Chat
-Beispiel mit fiktiven Daten 18 s
+Produktdemo 18 s
 Chatverlauf und Ergebnis lesen
 Nina Wo steht, wie wir eine Schicht übergeben?
 Kisuno In der Arbeitsanweisung A3, Abschnitt 4. Die nächste Schicht braucht die Losnummer, offene Prüfungen und den letzten Zählerstand.
@@ -2718,7 +2828,7 @@ Die IT prüft zuerst, wo die Anwendung läuft und wer sie betreut. Für jedes ne
 Die Grenze: Die Prüfung entfällt nicht, sie wird kleiner und sie verschiebt sich. Jedes neue Modell im Katalog und jeder neue Konnektor bleibt prüfpflichtig, und die Verantwortung für den Einsatz bleibt beim Betreiber. Wir liefern die Unterlagen an einer Stelle, im Auftragsverarbeitungsvertrag und in der Subprozessorenliste . Wer daraus liest, die Anforderungen seien damit erledigt, liest falsch.
 Anwendungsfall 3: den Ausstieg vorbereiten, bevor er gebraucht wird
 Nehmen Sie den Vertrag Ihres heutigen Cloud- oder KI-Dienstes und lesen Sie ihn gegen die Artikel 23 und 25 des Data Act. Steht dort eine maximale Kündigungsfrist für die Einleitung des Wechsels, die zwei Monate nicht überschreitet? Eine Übergangsfrist von höchstens 30 Kalendertagen? Eine abschliessende Aufzählung der Daten, die sich ausleiten lassen? Ein Abrufzeitraum von mindestens 30 Kalendertagen nach dem Übergang? 18 Wo eine dieser Angaben fehlt, haben Sie Ihre Frage für den 12. Januar 2027 bereits gefunden.
-Für einen Probelauf wählt das Team einen fiktiven Vorgang mit Chat, Anhang und Freigabe. Was lässt sich exportieren, in einer zweiten Installation öffnen und nach dem Wechsel noch zuordnen? Kisuno plant die Veröffentlichung unter der MIT-Lizenz. Das GitHub-Repository ist derzeit privat. Für den Eigenbetrieb gehören neben der Plattform auch Server, Betreuung und KI-Nutzung in die Kostenrechnung.
+Für einen Probelauf wählt das Team einen Testvorgang mit Chat, Anhang und Freigabe. Was lässt sich exportieren, in einer zweiten Installation öffnen und nach dem Wechsel noch zuordnen? Kisuno plant die Veröffentlichung unter der MIT-Lizenz. Das GitHub-Repository ist derzeit privat. Für den Eigenbetrieb gehören neben der Plattform auch Server, Betreuung und KI-Nutzung in die Kostenrechnung.
 Die Grenze: Ein geglückter Export ist eine technische Aussage und keine rechtliche. Der Data Act verbietet Entgelte, er verbietet keinen Aufwand, und er macht aus zwei Systemen keine gleiche Funktion. Was ein Wechsel wirklich kostet, steht in Arbeitstagen und nicht in einer Rechnungsposition.
 Grenzen, Gegenrede und was hier nicht steht
 Zuerst die Unterscheidung, an der dieser Artikel scheitern würde, wenn er sie nicht sauber macht. Artikel 50 Absatz 2 ist eine Anbieterpflicht, ebenso Absatz 1. Die Betreiberpflichten stehen in den Absätzen 3 und 4. 17 Die Frist am 2. Dezember 2026 aus Artikel 111 Absatz 4 trifft daher Anbieter von Bestandssystemen und nicht die Unternehmen, die diese Systeme einsetzen. Auch die beiden neuen Verbote treffen Betreiber nur in einem engen Fall: Nach Artikel 5 Absatz 1a Buchstabe b ist die Verwendung nur dann verboten, wenn der Betreiber das System zum Zweck der Erzeugung oder Manipulation solchen Materials einsetzt. 7 Wer diesen Unterschied verwischt, verkauft Angst statt Auskunft.

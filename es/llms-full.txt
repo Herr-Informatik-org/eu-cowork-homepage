@@ -68,8 +68,15 @@ Alojar Kisuno en un servidor propio
 Kisuno está desarrollado en Rust y utiliza PostgreSQL como base de datos. Tenemos previsto publicar el código fuente bajo la licencia MIT.
 Guía rápida
 Kisuno en la práctica
-Ayuntamiento Un camino al colegio más seguro
-Kisuno localiza en el acta dos acuerdos sobre el camino al colegio. El ayuntamiento revisa los pasajes y asigna las tareas al equipo de mantenimiento.
+Administración municipal · Aplicar los acuerdos sobre el camino escolar
+Kisuno compara el acta con el registro de planos. Secretaría ve qué órdenes puede enviar y cuáles requieren una autorización.
+https://kisuno.ai/es/gemeinde
+Administración hospitalaria · Preparar el primer día
+Personal, informática y recepción cotejan sus listas. Kisuno identifica qué permiso falta para el segundo centro y quién debe solicitarlo.
+https://kisuno.ai/es/spital
+Reciclaje · Comprobar el importe de cada pesaje
+Para 2,4 toneladas de madera usada hay tres tarifas posibles. Kisuno localiza la fila del contrato y muestra el cálculo a contabilidad.
+https://kisuno.ai/es/recycling
 Ver el ejemplo
 Más sectores en el blog
 Preguntas frecuentes
@@ -102,7 +109,7 @@ Ejemplo · Reciclaje ¿De dónde salen las 20 toneladas de más?
 Durante el viaje, el responsable de la planta compara los registros de dos meses. El aluminio aumenta 18 toneladas y el vidrio 6, mientras que el PET baja 4 toneladas.
 El gráfico le permite mostrar los cambios al equipo. Antes de la reunión, contrasta los datos con los registros originales.
 Comparativa mensual de pesos en el iPhone.
-Ver el ejemplo completo
+Comprobar tarifas de reciclaje
 Acceso a la aplicación Configurar la aplicación
 El equipo de TI facilita las versiones de prueba para iOS y Android. Las funciones disponibles dependen del dispositivo y los permisos.
 Vincular una cuenta existente
@@ -137,86 +144,189 @@ Antes de enviar el mensaje, se puede elegir entre un modelo interno y un proveed
 Ver la demo
 Antes de empezar Para conocer todo el recorrido de los datos hay que revisar también los permisos, los servicios conectados y los acuerdos con los proveedores.
 
-## IA para ayuntamientos – Del acta a las tareas | Kisuno
+## IA para ayuntamientos – Seguimiento de acuerdos y plazos | Kisuno
 https://kisuno.ai/es/gemeinde
 
-Ayuntamiento · Caso práctico
-¿Quién se ocupa del camino al colegio?
-A la mañana siguiente del pleno municipal, el servicio de obras necesita una lista breve de los acuerdos. Dos puntos le afectan directamente.
-Ver los pasos
-Ejemplo ficticio · Ilustración generada con IA
-1 · Preparar los documentos ¿Qué acuerdos afectan al servicio de obras?
-Adjuntar el acta en PDF y preguntar quién se encarga de cada tarea.
-Petición a Kisuno
-¿Qué acuerdos del acta afectan al servicio de obras? Para cada tarea, indica el plazo, la cuestión pendiente y el punto del orden del día.
-2 · Leer la respuesta Dos tareas y una cuestión pendiente.
-Hay que renovar las marcas viales del camino al colegio antes de que acabe mayo. Primero, el departamento de urbanismo debe aprobar el plano. Falta decidir dónde colocar los tres bancos nuevos.
-Vista de Kisuno con datos de ejemplo y una pregunta abreviada
-3 · Comprobar el resultado Próximos pasos
-La administración revisa los puntos 4 y 7 del orden del día y añade las tareas al proyecto con los plazos que constan en el acta.
-Los bancos se podrán encargar cuando se decida dónde colocarlos. El acta no indica ningún plazo para esta segunda tarea.
-Explorar otras tareas
-Tareas por revisar 0 de 3
-Contrastar el punto 4 con el acta original Pedir a urbanismo que apruebe el plano de las marcas viales Concretar la ubicación de los tres bancos en la plaza del pueblo
-Solo en esta vista previa
-Artículo relacionado ¿Adónde van los datos cuando un equipo usa IA?
-¿Qué puede hacer Kisuno por ti?
-En una breve demo mostramos cómo resuelve Kisuno una tarea de tu día a día y qué datos necesita.
-Leer la guía
+Administración municipal Del acuerdo a la orden de trabajo
+La brigada municipal debe renovar la señalización antes de que empiecen las clases. El acta fija una fecha, pero el plano revisado sigue sin aprobarse. ¿Qué tareas pueden empezar?
+Ver el proceso
+Perfil y supuestos de trabajo
+Equipo 20–40 personas
+Alojamiento Servidor del ayuntamiento
+Modelos de IA DeepSeek Flash en Suiza
+Fuentes Actas, registro de planos y órdenes abiertas
+¿Por qué Kisuno? ¿Quién necesita el acta completa?
+Tras cada sesión, secretaría incorpora los acuerdos a la lista de tareas. Si cambia un plano, también debe buscar las órdenes abiertas y la última versión aprobada. Consultar solo el acta más reciente puede duplicar un encargo.
+El alojamiento propio permite controlar el software instalado y elegir los modelos. Como alternativa a las consultas independientes en Copilot, secretaría puede centralizar la revisión en un proyecto compartido de Kisuno. La brigada recibe solo el extracto aprobado.
+Proceso ¿Qué plano se aplica junto a la escuela?
+Acta · Punto 4 Separar el plazo de la condición
+Hay que renovar las marcas viales antes del 31 de mayo. Primero se necesita el visto bueno de la oficina técnica. Secretaría pide extraer por separado la fecha, la condición y la referencia.
+Registro de planos · Revisión B Localizar la autorización pendiente
+La revisión A está firmada. La B desplaza el paso de peatones y figura como borrador. La autorización anterior no cubre la nueva ubicación. La oficina técnica recibe ambas versiones para revisarlas.
+Órdenes abiertas · W-18 Actualizar la orden existente
+W-18 se refiere al mismo paso. Secretaría anota la aprobación pendiente. La brigada puede reservar el material y espera la confirmación para iniciar las obras.
+Pregunta en el chat del equipo
+Compara el punto 4 con el registro de planos y las órdenes abiertas. ¿Qué versión está aprobada? Cita las fuentes y señala posibles duplicados.
+Respuesta con referencias
+W-18 sigue abierta. El punto 4 fija el plazo del 31 de mayo. El registro solo recoge la aprobación de la revisión A. La oficina técnica debe confirmar la nueva ubicación de la B.
+Consultar la fuente
+Registro de planos · Escuela
+Versión Ubicación Permiso
+A Paso actual Confirmado
+B 12 m al este Pendiente
+Funciones y accesos Un extracto para la brigada
+Alojamiento y modelos
+Función Ubicación del modelo Datos autorizados
+Función Secretaría
+Ubicación del modelo Suiza
+Datos autorizados Actas aprobadas y tareas pendientes
+Función Oficina técnica
+Ubicación del modelo Suiza
+Datos autorizados Registro de planos y orden W-18
+Función Brigada
+Ubicación del modelo Suiza
+Datos autorizados Extracto aprobado de la orden
+Secretaría guarda el extracto en un proyecto separado. La brigada no tiene acceso al archivo del pleno. Antes de empezar, el ayuntamiento comprueba con una cuenta de prueba que la búsqueda de otro punto del acta no devuelva resultados.
+El primer mes Calcular el tiempo ahorrado
+Acuerdos al mes 36
+Antes, por caso 18 min
+Con revisión, por caso 7 min
+Puesta en marcha el primer mes 2 h
+Tiempo anterior 10 h 48 min
+Con Kisuno y puesta en marcha 6 h 12 min
+Tiempo ahorrado el primer mes 4 h 36 min
+Estimación con supuestos ajustables. El tiempo de configuración y formación se descuenta una vez del ahorro total.
+Objetivo del primer mes
+En al menos 32 de 36 acuerdos, secretaría debería conocer el responsable y el plazo en la primera revisión. También cuenta señalar expresamente que falta una fecha.
+¿Qué revisar al cabo de cuatro semanas?
+¿Cuántos acuerdos incluyen plazo, responsable y fuente en la primera revisión?
+¿Cuántas veces se actualiza una orden abierta en lugar de crear un duplicado?
+¿Cuántas consultas llegan a secretaría solo después de entregar la orden a la brigada?
+Comparar dos sesiones con un número similar de acuerdos. Medir el trabajo desde la apertura del acta hasta la revisión de la orden. Registrar por separado las esperas por decisiones políticas.
+Contexto del sector · BFU ↗
 
-## IA en hospitales – Incorporación del personal | Kisuno
+## IA en hospitales – Incorporaciones con modelos suizos | Kisuno
 https://kisuno.ai/es/spital
 
-Administración hospitalaria · Caso práctico
-¿Qué necesita una nueva empleada?
-Una nueva compañera se incorpora a la administración del hospital. Recepción necesita una tarjeta, TI una solicitud de acceso y el equipo una fecha para la acogida.
-Ver los pasos
-Ejemplo ficticio · Ilustración generada con IA
-1 · Preparar los documentos ¿Qué hay que preparar para el primer día?
-Elegir la lista aprobada para nuevas incorporaciones. No hacen falta datos de pacientes.
-Petición a Kisuno
-¿Qué debe preparar la secretaría para la llegada de personal nuevo? Asigna cada paso de la lista de incorporación al departamento responsable.
-2 · Leer la respuesta Las tres responsabilidades de un vistazo.
-Recursos humanos encarga la tarjeta y las llaves. TI crea la cuenta. La secretaría organiza la acogida con la persona responsable del equipo.
-Vista de Kisuno con datos de ejemplo y una pregunta abreviada
-3 · Comprobar el resultado Próximos pasos
-La secretaría revisa el reparto de tareas y comparte el plan con los departamentos implicados.
-Antes de compartir el plan, la administración comprueba las responsabilidades y los permisos. Para organizar la incorporación basta con documentos administrativos.
-Explorar otras tareas
-Tareas por revisar 0 de 3
-Pedir la tarjeta y las llaves a recursos humanos Solicitar a TI la cuenta y los permisos autorizados Acordar la fecha de acogida con la persona responsable del equipo
-Solo en esta vista previa
-Artículo relacionado ¿Está completa la solicitud para el seguro?
-¿Qué puede hacer Kisuno por ti?
-En una breve demo mostramos cómo resuelve Kisuno una tarea de tu día a día y qué datos necesita.
-Leer la guía
+Administración hospitalaria Una incorporación en dos centros
+Una administrativa empieza el lunes en admisiones y el miércoles se traslada a otro centro. La tarjeta está solicitada, pero falta el permiso de acceso al segundo edificio.
+Ver el proceso
+Perfil y supuestos de trabajo
+Equipo 50–80 personas
+Alojamiento Kisuno en el cantón de Argovia
+Modelos de IA Solo DeepSeek Flash en Suiza
+Fuentes Lista de incorporación, matriz de funciones y calendario
+¿Por qué Kisuno? Una lista común para tres servicios
+Personal mantiene la lista de incorporaciones, informática gestiona los perfiles y recepción prepara las tarjetas. Un cambio de centro a veces solo llega a uno de los servicios. El cotejo lleva tiempo cuando varias personas empiezan el mismo lunes.
+La administración busca un lugar compartido para consultas y tareas. Las plantillas aprobadas y una selección común de modelos ofrecen una alternativa a las cuentas privadas de IA. El proceso no necesita historias clínicas ni expedientes laborales completos.
+Proceso ¿Qué falta para el segundo centro?
+Personal · Expediente E-24 Usar un número de referencia
+Personal indica fecha, puesto y centros. Kisuno los compara con la lista de incorporación. El nombre permanece en el sistema de personal. Para el proyecto basta con E-24.
+Informática · Matriz, fila 12 Distinguir solicitud y permiso
+El perfil estándar cubre la recepción del edificio A. El B requiere una confirmación de la dirección local. Informática recibe una tarea de revisión. Pedir la tarjeta no acredita el permiso.
+Recepción · Calendario Resolver un conflicto de horarios
+La visita al edificio B está prevista el miércoles a las 9. La formación obligatoria termina a las 10. Secretaría confirma con la responsable la disponibilidad de las 11 antes de enviar la invitación.
+Pregunta en el chat del equipo
+Comprueba E-24 con la lista de incorporación, la fila 12 de la matriz y el calendario. ¿Qué falta en cada centro? Propón un horario sin conflictos.
+Respuesta con referencias
+El perfil estándar cubre el edificio A. Según la fila 12, falta el permiso de la dirección del B. La visita del miércoles a las 9 coincide con la formación. Las 11 están libres en el calendario.
+Consultar la fuente
+Matriz · Fila 12
+Centro Perfil Permiso
+Centro A Recepción Perfil estándar
+Centro B Recepción Dirección local
+Funciones y accesos Solo modelos alojados en Suiza
+Alojamiento y modelos
+Función Ubicación del modelo Datos autorizados
+Función Personal
+Ubicación del modelo Suiza
+Datos autorizados Lista de incorporaciones por referencia
+Función Informática
+Ubicación del modelo Suiza
+Datos autorizados Matriz y solicitudes aprobadas
+Función Recepción
+Ubicación del modelo Suiza
+Datos autorizados Estado de las tarjetas y horarios
+La instalación solo tiene configurados servicios de modelos en Suiza. La selección libre y los modelos de respaldo en otros países están desactivados. El sistema clínico queda desconectado. El servicio competente concede los permisos en su herramienta habitual. La selección de modelos y el acceso a datos se configuran por separado. Para probarlo, recepción solicita un expediente laboral. La fuente debe denegar el acceso.
+El primer mes Calcular el tiempo ahorrado
+Incorporaciones al mes 24
+Antes, por caso 45 min
+Con revisión, por caso 20 min
+Puesta en marcha el primer mes 3 h
+Tiempo anterior 18 h
+Con Kisuno y puesta en marcha 11 h
+Tiempo ahorrado el primer mes 7 h
+Estimación con supuestos ajustables. El tiempo de configuración y formación se descuenta una vez del ahorro total.
+Objetivo del primer mes
+En al menos 22 de 24 incorporaciones, cada duda sobre accesos debería tener responsable el día anterior. Asignar una tarea no concede ningún permiso.
+¿Qué revisar al cabo de cuatro semanas?
+¿Cuántas incorporaciones cuentan con todos los permisos el día anterior?
+¿Cuántos conflictos se detectan antes de enviar las invitaciones?
+¿Cuántas dudas sobre tarjetas o cuentas se reciben la primera semana?
+Sumar el tiempo de los tres servicios por cada incorporación. Separar los inicios aplazados para comprobar si la carga total disminuye o simplemente pasa de personal a informática.
+Contexto del sector · Kantonsspital Baden ↗
 
-## IA para el reciclaje – Comparar datos de pesaje | Kisuno
+## IA para reciclaje – Verificar pesajes y tarifas de contrato | Kisuno
 https://kisuno.ai/es/recycling
 
-Reciclaje · Caso práctico
-¿De dónde salen las 20 toneladas de más?
-La báscula registró 366 toneladas en noviembre frente a 346 en octubre. Antes de la reunión del equipo, la dirección quiere saber a qué se debe la diferencia.
-Ver los pasos
-Ejemplo ficticio · Foto de Tycho, CC0
-1 · Preparar los documentos ¿Qué material registró el mayor aumento?
-Subir los dos registros mensuales y comparar el peso por material.
-Petición a Kisuno
-Compara los pesos registrados con los del mes anterior. ¿Dónde está la mayor diferencia? Muestra la variación en toneladas por material y comprueba el total.
-2 · Leer la respuesta ¿Qué cantidades han cambiado?
-El aluminio subió 18 toneladas y el vidrio 6. El PET bajó 4 toneladas. En total son 20 toneladas más que en octubre.
-Vista de Kisuno con datos de ejemplo y una pregunta abreviada
-3 · Comprobar el resultado Comprobar las cifras
-La dirección identifica el aumento de 18 toneladas de aluminio y verifica las cifras antes de la reunión.
-El análisis identifica qué material ha aumentado. Para saber por qué llegó más aluminio, hace falta más información sobre las entregas.
-Crear un informe
-Octubre Noviembre
-Aluminio · 102 t en octubre y 120 t en noviembre +18 t
-Los tres materiales +20 t
-Artículo relacionado ¿Qué tarifa por tonelada corresponde a esta entrega?
-¿Qué puede hacer Kisuno por ti?
-En una breve demo mostramos cómo resuelve Kisuno una tarea de tu día a día y qué datos necesita.
-Leer la guía
+Reciclaje ¿Qué tarifa se aplica en la báscula?
+Dos contenedores del mismo material pueden tener distintos precios por tonelada. Influyen el contrato del cliente, la fecha de entrega y el volumen del contenedor.
+Ver el proceso
+Perfil y supuestos de trabajo
+Equipo 15–30 personas
+Alojamiento Kisuno en el cantón de Argovia
+Modelos de IA DeepSeek Flash en Suiza, Claude en la UE para desarrollo
+Fuentes Tiques de pesaje, contratos y exportación de Abacus
+¿Por qué Kisuno? Rastrear el precio hasta la fila del contrato
+En una empresa de reciclaje, el operario de báscula tenía que buscar la tarifa del cliente para cada entrega. Convivían varias versiones. Un precio bien copiado de la lista equivocada era difícil de detectar en la factura.
+La empresa indexó los contratos para localizar el pasaje relevante. En Kisuno se pueden revisar el tramo de precios y el tique en el mismo chat. Contabilidad puede consultar una diferencia con logística sin repetir la búsqueda.
+Proceso ¿Cómo se llega a CHF 307.20?
+Tique · 12 de noviembre Separar el peso del volumen
+El tique de K-17 indica 2,4 toneladas de madera usada en un contenedor de 6 m³. El volumen determina el tramo y el peso neto fija el importe. Si falta el tamaño, logística debe confirmarlo.
+Contrato K-17 · Página 3 Buscar la tarifa vigente en la entrega
+La versión del 1 de octubre indica CHF 140 por tonelada por debajo de 5 m³, CHF 128 desde 5 hasta menos de 10 m³ y CHF 115 a partir de 10 m³. Kisuno encuentra la fila en los documentos autorizados y la muestra junto a la respuesta.
+Abacus · Borrador de factura Revisar las diferencias
+La exportación sigue aplicando CHF 140. La diferencia asciende a CHF 28.80 por esta entrega. Contabilidad revisa la cláusula y corrige el borrador en el ERP. El transporte figura aparte.
+Pregunta en el chat del equipo
+¿Qué tarifa corresponde a K-17 el 12 de noviembre por 6 m³ de madera usada y 2,4 t? Indica versión, página, cálculo y diferencia con el borrador de Abacus. Señala los datos que falten.
+Respuesta con referencias
+Contrato K-17, vigente desde el 1 de octubre, página 3. Con 6 m³ se aplica el tramo intermedio. 2,4 t × CHF 128 = CHF 307.20. El borrador de CHF 336.00 supera esa cifra en CHF 28.80.
+Consultar la fuente
+Contrato K-17 · Página 3
+Volumen CHF por tonelada Precio para 2,4 t
+Menos de 5 m³ 140 336.00
+De 5 a menos de 10 m³ 128 307.20
+Desde 10 m³ 115 276.00
+Funciones y accesos Contratos en Suiza, scripts en la UE
+Alojamiento y modelos
+Función Ubicación del modelo Datos autorizados
+Función Logística
+Ubicación del modelo Suiza
+Datos autorizados Tiques y extractos de contratos
+Función Contabilidad
+Ubicación del modelo Suiza
+Datos autorizados Contratos y exportación de Abacus en modo lectura
+Función Desarrollo
+Ubicación del modelo UE
+Datos autorizados Archivos de prueba sin acceso al ERP ni a contratos
+Para los scripts se usa un entorno separado con un modelo en la UE y sin conectores internos. El equipo prueba la importación con encabezados neutros y valores de prueba. Solo el entorno suizo recibe la exportación autorizada de Abacus. El ERP se actualiza manualmente. Cambiar de modelo en el proyecto europeo no debe abrir las tarifas. Informática comprueba con el perfil de desarrollo que buscar K-17 no devuelve resultados y que no hay herramientas del ERP disponibles.
+El primer mes Calcular el tiempo ahorrado
+Tiques al mes 480
+Antes, por caso 6 min
+Con revisión, por caso 2 min
+Puesta en marcha el primer mes 6 h
+Tiempo anterior 48 h
+Con Kisuno y puesta en marcha 22 h
+Tiempo ahorrado el primer mes 26 h
+Estimación con supuestos ajustables. El tiempo de configuración y formación se descuenta una vez del ahorro total.
+Objetivo del primer mes
+En al menos 450 de 480 tiques, contabilidad debería localizar la tarifa aplicable sin repetir la búsqueda. Si el tramo no está claro, la factura queda pendiente.
+¿Qué revisar al cabo de cuatro semanas?
+¿En cuántos tiques se encuentra la tarifa correcta en la primera revisión?
+¿Cuántas veces falta el volumen, el código de material o el contrato vigente?
+¿Cuántos borradores se corrigen antes del envío y cuántos abonos se emiten después?
+Comparar una semana con Kisuno y otra sin él. Incluir búsquedas, controles y consultas por tique. Una diferencia de precio no representa un ingreso adicional ni tiempo ahorrado.
+Contexto del sector · Lindau Recycling ↗
 
 ## Búsqueda con IA en documentos internos y SharePoint | Kisuno
 https://kisuno.ai/es/wissen
@@ -361,7 +471,7 @@ Un sistema de control determina cómo utiliza las herramientas un modelo de IA p
 Tasa de éxito y coste
 Sin mediciones
 Tareas resueltas (%) ↑
-Aún no hay resultados Los datos ficticios ilustran el funcionamiento de la gráfica. Aún no hay mediciones disponibles.
+Aún no hay resultados Aún no hay mediciones disponibles.
 Coste por intento (USD) →
 Cómo leer la gráfica
 Arriba a la izquierda se resuelven más tareas con menor coste o en menos tiempo. La línea une los puntos de la frontera de Pareto.
@@ -378,7 +488,7 @@ Para concertar una reunión, el resultado válido es un hueco libre en los tres 
 Dividir el coste total, incluidas las repeticiones, entre el número de intentos. Para la duración, usar el percentil 95, el tiempo en el que acaba el 95 % de los intentos. En los intentos interrumpidos, anotar el tiempo límite. Dividir los intentos resueltos entre el total para calcular la tasa de éxito.
 04   Antes de publicar
 Publicar datos brutos, versiones de las fuentes, precios de los modelos, método de evaluación, dispersión e intervalos de confianza. Las diferencias pequeñas pueden ser aleatorias. La línea solo compara los valores mostrados. El uso de memoria requiere una medición aparte y reproducible.
-Formato del archivo JSON La plantilla solo contiene datos ficticios y fija example en true . Los datos importados figuran como no verificados. Todas las filas deben usar las mismas tareas y el mismo protocolo. Máximo 32 filas y 256 KiB.
+Formato del archivo JSON La plantilla solo contiene datos de prueba y fija example en true . Los datos importados figuran como no verificados. Todas las filas deben usar las mismas tareas y el mismo protocolo. Máximo 32 filas y 256 KiB.
 model · suite · protocol Versión del modelo, conjunto de tareas y condiciones de prueba con presupuesto y herramientas. tasks · repetitions Enteros positivos. Su producto indica el número de intentos por fila. rows[].name · version Combinación única de nombre y versión exacta. solved · totalUsd · p95Seconds Intentos resueltos, coste total en dólares estadounidenses y percentil 95 de la duración en segundos. Usar números sin unidades.
 
 ## Precios de Kisuno – Coste de la IA para pymes en CHF
@@ -554,7 +664,7 @@ Nina pide otra fecha en el chat. La inspección pasa del 13 al 15 de julio en el
 Luca ve el plan actualizado en el móvil y confirma en el mismo chat que el 15 de julio le viene bien.
 01 / 06 Ver el avance del proyecto
 Nina pregunta en el chat compartido cómo va la reforma. Se han completado ocho de diez tareas. Quedan la inspección del 13 de julio y la entrega del 17 de julio.
-Vídeo sin audio con datos ficticios. Los asientos proceden de una exportación de ejemplo de Abacus.
+Vídeo sin audio. Los asientos proceden de una exportación de Abacus.
 Más ejemplos
 Desglosar costes
 El gráfico del chat muestra el reparto de los costes de junio.
@@ -578,7 +688,7 @@ Livia pide un informe para el equipo. Nina añade en el chat que el margen debe 
 La página reúne ingresos, costes y margen. El equipo comprueba las cifras antes de compartir el informe. Esta vista previa no envía archivos automáticamente.
 01 / 06 Una pregunta sobre la tabla
 Livia abre el chat de Seeblick y pregunta cómo ha evolucionado el margen. Las cifras de enero a junio están en un archivo de Excel.
-El vídeo sin audio muestra un análisis de datos de ejemplo.
+Análisis sin audio.
 Más ejemplos
 Abrir el ejemplo de Excel
 Los seis meses con fórmulas y resultados en una misma tabla.
@@ -602,7 +712,7 @@ Livia revisa la hora y el recordatorio de 15 minutos antes de la reunión. Añad
 Ya hay hora. La tarea «Buscar un hueco para el equipo» pasa de «En curso» a «Hecho» en el tablero. El vídeo termina con el logotipo de Kisuno.
 01 / 06 Una nota sobre la marcha
 Tras visitar la obra, Livia dicta los próximos pasos de Seeblick. El presupuesto debe estar listo el viernes y Nina necesita el plano. Falta fijar la reunión con Nina y Luca.
-El vídeo muestra la interfaz web y la versión de prueba para iPhone con datos de ejemplo. Para comparar calendarios se necesita el permiso de los participantes.
+Para comparar calendarios se necesita el permiso de los participantes.
 Más ejemplos
 Elige una opción
 Nina ya tiene una cita a las 10:00. ¿Cuándo están libres los tres?
@@ -709,9 +819,9 @@ En este artículo
 Un tique y muchas listas de precios
 En una empresa de reciclaje, la persona que atendía la báscula tenía que buscar el acuerdo de cada cliente con cada entrega. Algunos tenían tarifas propias. En otros casos coexistían varias versiones del mismo contrato. Al buscar solo el material aparecían varios precios plausibles.
 La parte más lenta venía después del pesaje. Había que encontrar la lista correcta, localizar la fila y pasar el precio a la factura. Un error al teclear podía llamar la atención. Una cifra bien copiada de una lista equivocada era mucho más difícil de detectar.
-Es un caso real anonimizado. Para la demostración hemos inventado el código de cliente, el material, las fechas y los importes.
+Es un caso real anonimizado.
 En el chat de Kisuno
-Caso anonimizado. La demo utiliza cifras de ejemplo. 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina K-17 entrega 6 m³ de madera usada. ¿Cuánto cuestan 2,4 toneladas?
 Kisuno Para 6 m³ se aplica la tarifa de 128 CHF por tonelada. El importe por 2,4 toneladas es de 307,20 CHF.
@@ -781,7 +891,7 @@ El tribunal fija expresamente esa cuantía en la mitad de una suscripción anual
 Aun así, el mayor obstáculo para la inteligencia artificial en las empresas españolas no es la regulación: según la encuesta a empresas del Banco de España es la falta de personal cualificado, señalada por el 45,8 % de las empresas consultadas. 2
 Una referencia permite comprobar una respuesta. En el ejemplo, Kisuno enlaza una afirmación con la cláusula pertinente. El especialista decide si esa cláusula cubre el caso concreto.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Cuál es la dieta fija para hoteles en Ginebra?
 Kisuno La política fija un máximo de 220 CHF por noche en Ginebra. No indica una dieta fija.
@@ -891,7 +1001,7 @@ Ejemplo con bexio
 En una carpintería de Suiza, el presupuesto 214 de bexio incluye la encimera. «¿Y la mano de obra?» Al comparar el PDF con el parte, Kisuno propone añadir seis horas de montaje, tres por persona. El encargado revisa la tarifa en francos suizos.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Qué falta en el presupuesto de la cocina?
 Kisuno Falta el montaje. Según el parte, dos personas trabajaron tres horas cada una. Son seis horas en total.
@@ -973,7 +1083,7 @@ EIT.swiss, junto con Electrosuisse, ESTI, VSEK y VSE, formulario del certificado
 CRB y SIA, norma SIA 451 como marco del intercambio de datos en la construcción; para los presupuestos de obra rige desde el 1 de enero de 2020 la directriz CRB IfA18 con el formato CRBX: crb.ch
 Volver al blog Volver arriba
 ¿Cómo encaja Kisuno en tu empresa?
-Con un parte de obra ficticio mostramos cómo la oficina revisa los datos y prepara un presupuesto.
+Con un parte de obra mostramos cómo la oficina revisa los datos y prepara un presupuesto.
 Probar el chat
 Sigue leyendo
 Demo sin audio con texto en pantalla 0:18
@@ -1003,7 +1113,7 @@ Ocho días después, el 28 de julio de 2026, apareció la nueva especificación 
 Según la valoración de sus propios delegados de protección de datos, solo el 6 % de las organizaciones está muy bien preparado para el reglamento de IA, sobre 2.390 delegados encuestados. 3
 El límite, dicho abiertamente: el catálogo de requisitos francés para los datos especialmente sensibles del Estado solo admite como prueba una cualificación de la ANSSI o una certificación expedida en la Unión Europea o en el Espacio Económico Europeo y reconocida como equivalente por la agencia. Suiza no es ni lo uno ni lo otro. 4
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina Envía el pedido 48 al proveedor.
 Kisuno El borrador está listo. Falta la autorización de Compras para el envío. No se ha enviado ningún correo.
@@ -1109,7 +1219,7 @@ Ejemplo con Elexis
 Para hacer una prueba en una consulta suiza que usa Elexis basta una lista interna en PDF y una carpeta de ejemplo sin datos de pacientes. «¿Qué falta para enviar la solicitud a la aseguradora?» Kisuno encuentra el formulario y la carta, pero falta la autorización firmada. Recepción revisa ese punto antes del envío.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Qué falta para la solicitud al seguro?
 Kisuno Según la lista interna falta la autorización firmada. El formulario y la carta están en la carpeta.
@@ -1180,7 +1290,7 @@ Protección de datos y secreto profesional: la sección más estricta
 El artículo 321 del Código Penal suizo (CP) nombra expresamente a los médicos y a los farmacéuticos. Alcanza también a sus auxiliares. Según la ley revisada de protección de datos, los datos de salud son datos personales especialmente dignos de protección. En la UE, el artículo 9 del Reglamento General de Protección de Datos los sitúa entre las categorías especiales de datos personales: su tratamiento está prohibido por principio y solo se permite bajo las excepciones allí enumeradas, por ejemplo con consentimiento explícito o con fines de asistencia sanitaria. 11 Todo ello junto significa que una herramienta que trata tales datos no se introduce de pasada. Este artículo no sustituye al asesoramiento jurídico.
 El primer paso es, por tanto, el más sencillo: dos de los tres casos de uso de este artículo no necesitan dato alguno de pacientes. La base de conocimiento vive del manual de la consulta, del manual de gestión de la calidad y de los procedimientos internos; las hojas informativas son sus propios textos. Con eso se puede empezar sin que un solo expediente salga de la empresa.
 La secretaría puede empezar con una plantilla de informe vacía. Antes de usar datos reales, la consulta comprueba qué información puede tratar y quién tiene acceso. Kisuno aloja la aplicación en Suiza o el centro la instala en su propio servidor. Incluso entonces, un modelo externo puede recibir fragmentos. Conviene revisar el acuerdo de encargo de tratamiento , la lista de subencargados y las condiciones del modelo elegido.
-Eliminar el nombre no siempre basta para anonimizar un informe. Un suceso poco común o una combinación de fecha y lugar pueden identificar a una persona. Para la demo conviene usar casos ficticios.
+Eliminar el nombre no siempre basta para anonimizar un informe. Un suceso poco común o una combinación de fecha y lugar pueden identificar a una persona. Para la demo conviene usar casos de prueba.
 En las organizaciones de atención a domicilio y en las instituciones se añade que se tratan datos de personas incapaces de discernimiento. También el contacto con la KESB forma parte del trabajo. El concepto de eliminación y el registro de accesos deben fijarse allí de forma más estricta que en una consulta individual. Las clasificaciones según BESA o RAI, los instrumentos reconocidos para determinar la necesidad de cuidados, quedan al margen: surgen en el software del sector y allí se responde de ellas. Los justificantes sobre la operación están en el Trust Center .
 Preguntas frecuentes
 ¿Pueden entrar realmente datos de pacientes en un sistema de IA? La consulta o farmacia debe evaluarlo para cada tarea. Los ejercicios descritos solo requieren plantillas vacías y documentos autorizados sin datos de pacientes. Antes de usar datos reales hay que revisar el secreto profesional, la finalidad, los accesos, los contratos y los servicios implicados. Esta respuesta no sustituye al asesoramiento jurídico.
@@ -1233,7 +1343,7 @@ Ejemplo con Abacus PPS
 Una fábrica suiza toma de Abacus PPS la referencia del lote 508. «¿Están en la carpeta los tres documentos que exige el plan de control en PDF?» Kisuno señala que falta el informe de mediciones y cita la página 2 de la versión 4. El equipo de calidad comprueba el archivo del laboratorio.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Qué documentos faltan para la auditoría del lote 508?
 Kisuno El plan exige tres documentos. En la carpeta del lote 508 falta el informe de mediciones. Los otros dos están disponibles.
@@ -1344,7 +1454,7 @@ Ejemplo con GARAIO REM
 Una gestora inmobiliaria suiza aporta dos liquidaciones anuales de GARAIO REM en PDF sin datos personales. «¿Qué explica el aumento de 180 CHF?» Kisuno desglosa 150 CHF de calefacción y 30 CHF de agua. Antes de responder, la gestora verifica en la página 2 que la conserjería sigue costando lo mismo.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Por qué han subido los gastos 180 CHF?
 Kisuno La calefacción ha subido 150 CHF y el agua 30 CHF. El coste de conserjería se ha mantenido estable.
@@ -1457,7 +1567,7 @@ Microsoft escribe además por su cuenta que no existe un control de administraci
 El Brain de Kisuno también es personal, pero reside en su instancia y sigue así las reglas de conservación y de borrado de su empresa. Cada entrada lleva periodo de validez y procedencia y se puede consultar, rectificar y borrar por separado. El objetivo de la forma de construcción es un grafo: nodos para las cosas, aristas con nombre para las relaciones. Así se podrán responder también preguntas que recorren varios pasos.
 El fondo permanece en su instancia. Al modelo solo llega, junto con su pregunta, el fragmento que necesita esa única respuesta. El modelo no se vuelve más listo con ello; la que gana precisión es la pregunta.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Cómo quería estructurar los informes semanales?
 Kisuno Guardaste tres puntos para Norte. Primero van las decisiones, luego las preguntas abiertas y las tareas.
@@ -1627,7 +1737,7 @@ Ejemplo con Vertec
 Un despacho suizo gestiona el expediente en Vertec y compara dos borradores de contrato en PDF sin datos identificativos. «¿Qué ha cambiado en la cláusula 8?» Kisuno muestra ambos fragmentos y destaca que el plazo de pago baja de 30 a 20 días. La abogada revisa la redacción antes del envío.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Qué ha cambiado en el segundo borrador?
 Kisuno El plazo de pago ha pasado de 30 a 20 días. En ambos borradores figura en la cláusula 8.
@@ -1866,7 +1976,7 @@ Ejemplo con Holded
 El encargado compara el presupuesto de Holded en PDF con la nota de voz de las 16:10. «¿Qué queda pendiente para la cuadrilla de mañana?» Kisuno da por terminadas las ventanas de la planta baja y señala que faltan dos manillas en la primera. El encargado confirma la entrega con el proveedor.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina Resume la nota de voz para el parte de obra.
 Kisuno Las ventanas de la planta baja están instaladas. Faltan dos manillas en la primera planta. La entrega sigue pendiente.
@@ -2037,7 +2147,7 @@ También aquí el límite, y es de fondo. El sistema no crea la supervisión hum
 Límites: dónde no cumplimos el requisito
 Una frase concreta ayuda a plantear la cuestión. ¿Quién puede leer «¿Qué apartado se aplica a esta solicitud?» y el extracto del expediente que la acompaña? Si se utiliza un modelo comercial, hay que identificar al proveedor y el lugar de procesamiento. Un ejemplo es el recorrido hasta los modelos de Anthropic a través de Amazon Bedrock . En el supuesto descrito en la resolución de privatim, el órgano responsable debe además cifrar los datos por sí mismo e impedir que el proveedor de nube acceda a la clave. 3 No garantizamos ese control exclusivo con el alojamiento gestionado en Suiza. Con alojamiento propio , la administración puede revisar en el mismo entorno la gestión de las claves, las copias de seguridad y un modelo local.
 Igual de honesto es el sentido contrario, aunque aquí nos favorezca. La resolución se dirige a los organismos públicos, no a las empresas privadas. Es una posición común de las autoridades de control en materia de protección de datos y no una norma jurídica; un tribunal no queda vinculado por ella, y quien la cita como prohibición exagera. Ni siquiera la suscriben todos: el cantón de Glaris hizo uso de la posibilidad de opting out del artículo 18.2 de los estatutos. 3 Quien, al revés, la ignora subestima la fuerza con la que posiciones así siguen actuando en licitaciones y cuestionarios. Lo que rige en su caso depende del derecho cantonal o federal aplicable. Este artículo no sustituye al asesoramiento jurídico.
-También en el EDÖB la letra pequeña forma parte del asunto. Escribe de sistemas de IA propios de la Confederación, o sea de sistemas de la Confederación para la Confederación, y para ello acompaña los preparativos de la Cancillería Federal y de la Oficina Federal de Informática y Telecomunicación. No escribe de proveedores como nosotros, y tampoco leemos su afirmación como una recomendación a nuestro favor. Útil es algo más estrecho: el criterio que aplica. Las consultas se tratan localmente y el acceso solo lo tienen las unidades organizativas autorizadas. 1 En un servidor propio, un modelo local y una solicitud ficticia permiten comprobar quién puede acceder realmente a la pregunta y a la respuesta.
+También en el EDÖB la letra pequeña forma parte del asunto. Escribe de sistemas de IA propios de la Confederación, o sea de sistemas de la Confederación para la Confederación, y para ello acompaña los preparativos de la Cancillería Federal y de la Oficina Federal de Informática y Telecomunicación. No escribe de proveedores como nosotros, y tampoco leemos su afirmación como una recomendación a nuestro favor. Útil es algo más estrecho: el criterio que aplica. Las consultas se tratan localmente y el acceso solo lo tienen las unidades organizativas autorizadas. 1 En un servidor propio, un modelo local y una solicitud de prueba permiten comprobar quién puede acceder realmente a la pregunta y a la respuesta.
 El cuarto punto debilita nuestro propio argumento comercial, y aun así pertenece aquí. Sobre el uso de la IA en las empresas suizas no hay una cifra oficial. En la encuesta armonizada de Eurostat, que para 2025 da valores para la UE en conjunto, para cada Estado miembro y además para Noruega, Turquía y varios países candidatos, Suiza falta por completo. 6 Lo que circula sobre Suiza, por ejemplo una tasa de uso del 57 %, procede de encuestas hechas por encargo de proveedores, en el caso citado de Amazon Web Services, y el tamaño de la muestra no se indica de forma uniforme en las noticias. 7 Estudios de proveedor así no carecen de valor, pero no sustituyen a una estadística oficial, y aquí los citamos solo para nombrar el hueco. Sólido es, al lado, el dato austríaco: el 30 % de las empresas con diez o más empleados usa IA, y de las empresas sin uso de IA, el 77 % nunca llegó a planteárselo. 8 El obstáculo allí no es, por tanto, el rechazo, sino el no haberse ocupado del asunto.
 Por último Austria, porque allí corren dos cosas a la vez. La Ley de seguridad de las redes y los sistemas de información de 2026 entró en vigor el 1 de octubre de 2026. Las entidades afectadas tienen que registrarse a partir de ese día y como muy tarde el 31 de diciembre de 2026, y se trata de unas 4.000 empresas de 18 sectores en lugar de los aproximadamente cien operadores de infraestructura crítica de hasta ahora. 9 Al mismo tiempo, una designación formal conforme al artículo 70 del Reglamento europeo de inteligencia artificial seguía pendiente en junio de 2026, pese a que el plazo terminaba el 2 de agosto de 2025; con carácter preparatorio existe desde 2024 el servicio de IA de la RTR. Una pregunta parlamentaria plantea quince cuestiones al respecto, 10 y la respuesta de 2 de junio de 2026 se limita a señalar la falta de competencia del ministerio preguntado. 11 Para las empresas eso significa: las obligaciones de ciberseguridad tienen fecha y la supervisión de la IA no la tiene. Quien tiene que planificar planifica con el calendario que existe. Este apartado no sustituye al asesoramiento jurídico.
 Preguntas frecuentes
@@ -2064,7 +2174,7 @@ Parlamento de la República de Austria, pregunta parlamentaria 5638/J de la XXVI
 Parlamento de la República de Austria, respuesta a la pregunta 5062/AB de la XXVIII legislatura, de 2 de junio de 2026: parlament.gv.at
 Volver al blog Volver arriba
 ¿Cómo encaja Kisuno en tu empresa?
-Con una solicitud ficticia seguimos el recorrido de la consulta desde el reglamento hasta el modelo y comparamos el alojamiento en Suiza con el alojamiento propio.
+Con una solicitud de prueba seguimos el recorrido de la consulta desde el reglamento hasta el modelo y comparamos el alojamiento en Suiza con el alojamiento propio.
 Probar el chat
 Sigue leyendo
 Modelos y operación
@@ -2090,7 +2200,7 @@ Ejemplo con Holded
 La asesoría guarda tres asientos del diario de Holded en un CSV de prueba y aporta la carpeta de justificantes. «¿Qué documento falta?» Kisuno vincula los justificantes de los asientos 111 y 113 y marca el 112, de 420 EUR. La contable revisa la carpeta antes de pedir una copia al cliente.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Qué asiento de la exportación de Holded está sin justificar?
 Kisuno En la carpeta falta el justificante del asiento 112 de 420 EUR. Los otros dos asientos tienen justificante.
@@ -2212,7 +2322,7 @@ Ejemplo con Gesfincas
 La administradora aporta el acta del 12 de noviembre en PDF de una comunidad gestionada con Gesfincas. «¿Podemos encargar ya el aparcabicis del patio?» Kisuno localiza el punto 4, que solo permite pedir presupuestos. La administradora deja la compra para la votación de marzo.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Se ha aprobado el nuevo aparcabicis?
 Kisuno La junta solo ha autorizado pedir presupuestos. La compra se votará en marzo.
@@ -2331,7 +2441,7 @@ Ejemplo con Farmatic
 Una farmacia que trabaja con Farmatic solo necesita el cartel de horarios en PDF. «¿Qué horario figura para los festivos?» Kisuno prepara el texto en español, francés e inglés con la apertura del sábado de 8 a 12 h y deja los festivos sin confirmar. La responsable revisa el calendario antes de imprimir.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿A qué hora abre la farmacia los sábados?
 Kisuno Según el cartel, la farmacia abre los sábados de 8 a 12 h. No se indica el horario de los festivos.
@@ -2452,7 +2562,7 @@ Ejemplo con Solmicro ERP
 Junto a la orden de fabricación de Solmicro ERP, el encargado aporta la instrucción A3 en PDF, revisión 3. «¿Qué hay que comunicar al siguiente turno de la línea 3?» Kisuno señala el apartado 4 de la página 6 y prepara tres campos para el lote, los controles pendientes y la última lectura del contador. El jefe de turno verifica los valores.
 El ejemplo usa archivos aportados por el equipo. El acceso automático al programa requiere una conexión aparte.
 En el chat de Kisuno
-Ejemplo con datos ficticios 18 s
+Demostración del producto 18 s
 Leer el chat y el resultado
 Nina ¿Dónde está el procedimiento de cambio de turno?
 Kisuno En la instrucción A3, sección 4. El siguiente turno necesita el número de lote, los controles pendientes y la última lectura del contador.
@@ -2718,7 +2828,7 @@ El equipo de TI comprueba primero dónde se ejecuta la aplicación y quién la g
 El límite: la comprobación no desaparece, se hace más pequeña y se desplaza. Cada modelo nuevo del catálogo y cada conector nuevo siguen sujetos a comprobación, y la responsabilidad por el uso sigue estando en el responsable del despliegue. Nosotros entregamos la documentación en un solo sitio, en el acuerdo de encargo de tratamiento y en la lista de subencargados . Quien lea de ahí que los requisitos quedan así resueltos, lee mal.
 Caso de uso 3: preparar la salida antes de necesitarla
 Tome el contrato de su servicio actual de nube o de IA y contrástelo con los artículos 23 y 25 del Data Act. ¿Figura un plazo máximo de preaviso para el inicio del proceso de cambio no superior a dos meses? ¿Un período de transición no superior a 30 días naturales? ¿Una enumeración exhaustiva de los datos que se pueden extraer? ¿Un período de recuperación de al menos 30 días naturales tras el traslado? 18 Donde falte alguno de esos datos, ya ha encontrado su pregunta para el 12 de enero de 2027.
-Para ensayar la migración, el equipo elige un expediente ficticio con un chat, un adjunto y una aprobación. ¿Qué se puede exportar, abrir en otra instalación y volver a asociar al expediente? Kisuno prevé publicar el código bajo licencia MIT. El repositorio de GitHub es privado por ahora. El presupuesto del alojamiento propio debe incluir el servidor, el mantenimiento y el uso de la IA además de la plataforma.
+Para ensayar la migración, el equipo elige un expediente de prueba con un chat, un adjunto y una aprobación. ¿Qué se puede exportar, abrir en otra instalación y volver a asociar al expediente? Kisuno prevé publicar el código bajo licencia MIT. El repositorio de GitHub es privado por ahora. El presupuesto del alojamiento propio debe incluir el servidor, el mantenimiento y el uso de la IA además de la plataforma.
 El límite: una exportación lograda es una afirmación técnica y no jurídica. El Data Act prohíbe los cobros, no prohíbe el trabajo, y de dos sistemas no hace una misma funcionalidad. Lo que cuesta de verdad un cambio se cuenta en jornadas de trabajo y no en una partida de factura.
 Límites, objeciones y lo que aquí no se dice
 Primero la distinción con la que este artículo fracasaría si no la hiciera con limpieza. El artículo 50, apartado 2, es una obligación del proveedor, igual que el apartado 1. Las obligaciones del responsable del despliegue están en los apartados 3 y 4. 17 El plazo del 2 de diciembre de 2026 del artículo 111, apartado 4, alcanza por tanto a los proveedores de sistemas ya existentes y no a las empresas que emplean esos sistemas. También las dos nuevas prohibiciones alcanzan al responsable del despliegue solo en un caso estrecho: según el artículo 5, apartado 1a, letra b, el uso solo está prohibido si el responsable del despliegue emplea el sistema con la finalidad de generar o manipular ese material. 7 Quien difumina esa diferencia vende miedo en lugar de información.

@@ -1,21 +1,6 @@
-# Kisuno: die Werkstatt-Startseite
+# Kisuno-Wartungsseite
 
-Temporäre Startseite vom 11. September 2026. Das bestehende Website-Projekt
-liefert sie auf `kisuno.ai` aus. Die Vercel-Domainweiterleitungen von
-`eucowork.ai`, `www.eucowork.ai` und `www.kisuno.ai` bleiben bestehen.
-
-## Gestaltung und Bedienung
-
-Das vom Auftraggeber gelieferte Urahara-Bild wurde mit dem eingebauten
-Bildgenerator erweitert. Das fertige Webmotiv liegt in
-`assets/maintenance/urahara-workshop.webp` (1536 × 1024, rund 254 KiB).
-Manrope wird lokal eingebunden; die OFL-Lizenz liegt daneben.
-
-Die Szene besteht seit der zweiten Fassung aus drei unabhängig bewegten
-Bildebenen: `background.webp`, `kisuke-cutout.webp` und
-`foreground-flowers.webp`. Alle behalten dieselbe Zeichenfläche von
-1536 × 1024 Pixeln. Kisuke bewegt sich stärker als der Garten, die vorderen
-Blüten nochmals stärker. Auf schmalen Bildschirmen wird der Ausschnitt angepasst.
+Die Wartungsseite liegt unter `/wartung`. Für den Hintergrund und das Vorschaubild wird `assets/maintenance/background.webp` verwendet. Im Vordergrund bewegt sich die zweite Ebene `foreground-flowers.webp`. Die Schrift Manrope wird lokal geladen.
 
 Die Sprechblase nutzt `bankai-frame.webp`: ein gezeichneter Rahmen mit roten
 Nähten, Schnüren und Tusche. Text, Rollenbezeichnung und Schaltfläche bleiben

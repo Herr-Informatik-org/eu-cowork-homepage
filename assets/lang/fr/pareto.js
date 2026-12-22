@@ -4,7 +4,7 @@
 (() => {
  'use strict';
  const example={
-  example:true,model:"Modèle fictif M",suite:"Tâches de démonstration 01",protocol:"Comparaison fictive à outils et budget identiques.",
+  example:true,model:"Modèle de test M",suite:"Tâches de démonstration 01",protocol:"Comparaison à outils et budget identiques.",
   tasks:50,repetitions:2,
   rows:[['A',47,4,15],['B',78,11,44],['C',60,16,18],['D',91,23,39],['E',69,26,21],['F',82,34,23]].map(([letter,solved,totalUsd,p95Seconds])=>({name:'Variante '+letter,version:"Démo",solved,totalUsd,p95Seconds}))
  };
@@ -79,12 +79,12 @@
    const y=make('span',String(100-25*t),'y-tick');y.style.top=t*25+'%';labels.append(y);
    const x=make('span',data?fmt(max*t/4,6):'','x-tick');x.style.left=t*25+'%';labels.append(x);
   }
-  state.textContent=data?(data.example?"Données fictives · aucune mesure":"Import personnel · non vérifié"):"Aucune mesure";
+  state.textContent=data?(data.example?"Données de test · aucune mesure":"Import personnel · non vérifié"):"Aucune mesure";
   container.classList.toggle('has-rows',!!data);
   if(!data)return;
   const context=$('.context');
   context.append(make('strong',data.model+' · '+data.suite),make('span',data.tasks+" tâches × "+data.repetitions+" répétitions"),make('p',data.protocol));
-  $('caption').textContent=data.example?"Exemples fictifs sans rapport avec des produits réels":"Données importées, chiffres non vérifiés";
+  $('caption').textContent=data.example?"Aperçu du graphique avec les données de test":"Données importées, chiffres non vérifiés";
   front=frontier(data.rows,axis);
   const posX=r=>100*r[axis]/max,posY=r=>100-r.rate;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -138,7 +138,7 @@
  };
  $('[data-download]').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(example,null,2)+'\n'],{type:'application/json'}));
-  const a=make('a');a.href=url;a.download="Kisuno-modele-fictif.json";container.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const a=make('a');a.href=url;a.download="Kisuno-modele.json";container.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
  };
  render()
 })();

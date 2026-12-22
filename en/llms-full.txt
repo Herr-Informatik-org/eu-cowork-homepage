@@ -68,8 +68,15 @@ Self-hosting Kisuno
 Kisuno is written in Rust and uses PostgreSQL. We plan to release the source code under the MIT licence.
 Quick start
 Kisuno in practice
-Local government Making the route to school safer
-Kisuno finds two decisions about the route to school in the meeting minutes. Municipal staff check the passages and assign the work to the maintenance team.
+Local government · Putting council decisions into practice
+Kisuno checks the minutes against the plan register. The clerk sees which work orders can go out and which still need approval.
+https://kisuno.ai/en/gemeinde
+Hospital administration · Getting ready for the first day
+HR, IT and reception compare their onboarding lists. Kisuno identifies the missing approval at the second site and who needs to request it.
+https://kisuno.ai/en/spital
+Recycling · Check charges against weighbridge tickets
+Three rates could apply to 2.4 tonnes of waste wood. Kisuno finds the contract row and shows accounts how the charge is calculated.
+https://kisuno.ai/en/recycling
 Read the example
 More industries on the blog
 Frequently asked questions
@@ -102,7 +109,7 @@ Example · Recycling What explains the extra 20 tonnes?
 On the way to a meeting, the plant manager compares two months of weighbridge records. Aluminium is up 18 tonnes and glass is up 6, while PET is down 4.
 He can use the chart to show the team what changed. Before the meeting, he checks the figures against the original records.
 Monthly weights compared on iPhone.
-See the full example
+Check recycling rates
 App access Set up the app
 The IT team provides access to test versions for iOS and Android. Available features depend on the device and permissions.
 Link an existing account
@@ -137,86 +144,189 @@ Choose an in-house model or an external provider before sending a message. The l
 Watch a short demo
 Before using Kisuno For a complete picture, also review access permissions, connected services and agreements with each provider.
 
-## AI for local government – From minutes to tasks | Kisuno
+## AI for local government – Tracking council decisions and deadlines | Kisuno
 https://kisuno.ai/en/gemeinde
 
-Local government · Use case
-Who looks after the route to school?
-The morning after a council meeting, the public works team needs a short list of decisions. Two items concern the team directly.
-See the steps
-Fictional example · AI-generated illustration
-1 · Prepare the documents Which decisions affect the public works team?
-Attach the minutes as a PDF and ask who needs to do what.
-Prompt for Kisuno
-Which decisions in the minutes affect the public works team? For each task, give the deadline, any open question and the agenda item.
-2 · Read the answer Two tasks and one open question.
-The road markings on the route to school need repainting by the end of May. The planning department must approve the plan first. The location of three new benches is still undecided.
-Kisuno example with sample data and a shortened question
-3 · Check the result Next steps
-The council office checks agenda items 4 and 7 and adds the tasks and any deadlines to the project.
-The benches can be ordered once their location is confirmed. The minutes give no deadline for this second task.
-Explore more tasks
-Tasks to review 0 of 3
-Check item 4 against the original minutes Get the planning department’s approval for the markings Confirm where to place the three benches in the village square
-In this preview only
-Related reading Where does the data go when a team uses AI?
-What can Kisuno do for you?
-In a short demo, we’ll show how Kisuno handles a task from your working day and what data it needs.
-Read the guide
+Local government From council decision to work order
+The maintenance crew needs to renew road markings before school starts. The minutes set a deadline, yet the revised plan lacks approval. Which work can begin?
+View workflow
+Deployment profile and planning assumptions
+Team size 20–40 people
+Hosting Municipal server
+AI models DeepSeek Flash in Switzerland
+Sources Council minutes, plan register, open work orders
+Why Kisuno? Who needs to see the full minutes?
+After each meeting, the clerk turns decisions into work orders. If a plan changes, the clerk also has to find previous orders and the last approved drawing. Searching only the latest minutes can easily lead to duplicate work.
+Self-hosting gives the municipality control over the software it runs and its choice of models. Instead of each office making its own Copilot request, the clerk can coordinate the review in a shared Kisuno project. The maintenance crew receives only the approved extract.
+Workflow Which plan applies to the school route?
+Council minutes · Item 4 Separate the deadline from the condition
+The markings outside the school are due for renewal by 31 May. The planning office must approve the drawing first. The clerk asks for the date, condition and supporting passage as separate fields.
+Plan register · Revision B Trace the missing approval
+Revision A carries a signature. Revision B moves the crossing and is marked “Draft”. The earlier approval does not cover the new location. The planning office receives a query with both revisions.
+Open work orders · W-18 Update the existing order
+W-18 covers the same crossing. The clerk adds the missing approval to that order. The crew can reserve materials while work on site remains on hold.
+Question in the team chat
+Check item 4 against the plan register and open orders. Which revision is approved? Cite each source and flag potential duplicates.
+Answer with sources
+W-18 is already open. Item 4 sets a deadline of 31 May. Only revision A has been approved in the register. The planning office needs to confirm the new location in revision B.
+Check the source
+Plan register · School crossing
+Revision Location Approval
+A Existing crossing Confirmed
+B 12 m further east Pending
+Roles and access An extract for the maintenance crew
+Hosting and models
+Role Model location Approved sources
+Role Clerk’s office
+Model location Switzerland
+Approved sources Approved minutes and open orders
+Role Planning office
+Model location Switzerland
+Approved sources Plan register and order W-18
+Role Maintenance
+Model location Switzerland
+Approved sources Approved extract of the order
+The clerk saves the extract in a separate project. The crew has no access to the council archive. Before rollout, the municipality uses a test account to check that a search for an unrelated agenda item returns nothing.
+The first month Estimate time saved
+Decisions per month 36
+Previous time per case 18 min
+Including review 7 min
+First-month setup 2 h
+Previous workload 10 h 48 min
+With Kisuno and setup 6 h 12 min
+Time saved in month one 4 h 36 min
+Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.
+First-month target
+For at least 32 of 36 decisions, the clerk should know who acts by when after the first review. An explicit flag for an absent deadline also counts.
+What to check after four weeks
+How many decisions include a deadline, an owner and a source on the first pass?
+How often does the clerk update an existing order instead of creating a duplicate?
+How many questions reach the clerk only after handover to the crew?
+Compare two meetings with similar numbers of decisions. Time the work from opening the minutes to checking the work order. Record time spent waiting for council decisions separately.
+Industry background · BFU ↗
 
-## AI in hospital administration – Staff onboarding | Kisuno
+## AI in hospital administration – Staff onboarding with Swiss models | Kisuno
 https://kisuno.ai/en/spital
 
-Hospital administration · Use case
-What does a new employee need?
-A new colleague is joining the hospital administration team. Reception needs a badge, IT needs an account request and the team needs a date for induction.
-See the steps
-Fictional example · AI-generated illustration
-1 · Prepare the documents What needs to be ready for the first day?
-Select the approved onboarding checklist. No patient data is needed.
-Prompt for Kisuno
-What does the office need to prepare for new employees? Use the onboarding checklist to match each step to the responsible department.
-2 · Read the answer Three teams and their roles at a glance.
-HR orders the badge and keys. IT sets up the account. The office arranges induction with the team lead.
-Kisuno example with sample data and a shortened question
-3 · Check the result Next steps
-The office checks the three assignments and shares the plan with the departments involved.
-Before sharing, the administration checks each assignment and approval. Administrative documents are enough to plan the first day.
-Explore more tasks
-Tasks to review 0 of 3
-Ask HR for the badge and keys Request an account and the approved permissions from IT Arrange induction with the team lead
-In this preview only
-Related reading Is the paperwork for the insurer complete?
-What can Kisuno do for you?
-In a short demo, we’ll show how Kisuno handles a task from your working day and what data it needs.
-Read the guide
+Hospital administration One new hire, two sites
+A new administrator starts on Monday. On Wednesday she moves to a second site. Her badge is on order, but access to the second building is still pending.
+View workflow
+Deployment profile and planning assumptions
+Team size 50–80 people
+Hosting Hosted by Kisuno in Aargau
+AI models DeepSeek Flash in Switzerland only
+Sources Onboarding checklist, role matrix, induction calendar
+Why Kisuno? One checklist for HR, IT and reception
+HR maintains the starter list, IT works from a role matrix and reception handles badges. A site change may reach just one of them. Reconciling the lists is especially time-consuming when several people start on the same Monday.
+A shared workspace keeps questions and tasks together. Approved templates and a consistent choice of models give staff an alternative to personal AI accounts. This process requires no patient records or complete personnel files.
+Workflow What is missing for the second site?
+HR · Record E-24 Start with a reference number
+HR supplies the start date, job function and sites. Kisuno checks the details against the onboarding list. The name stays in the HR system. The project uses E-24.
+IT · Role matrix, row 12 Distinguish a request from an approval
+The standard role covers reception in building A. Building B needs separate confirmation from the site manager. IT receives a review task. An order for a badge is no proof of access.
+Reception · Induction calendar Resolve a scheduling clash
+The induction in building B is set for Wednesday at 9 am, but mandatory training runs until 10. The office checks the 11 am slot with the team lead before sending an invitation.
+Question in the team chat
+Check E-24 against the onboarding list, row 12 of the role matrix and the induction calendar. Which requirements are outstanding at each site? Suggest a time that works.
+Answer with sources
+The standard role covers building A. Row 12 requires approval from the site manager for building B. Wednesday’s 9 am induction overlaps with training. The calendar shows an opening at 11 am.
+Check the source
+Role matrix · Row 12
+Site Profile Approval
+Building A Reception Standard role
+Building B Reception Site manager
+Roles and access Swiss-hosted models only
+Hosting and models
+Role Model location Approved sources
+Role HR
+Model location Switzerland
+Approved sources Starter list with reference numbers
+Role IT services
+Model location Switzerland
+Approved sources Role matrix and approved requests
+Role Reception
+Model location Switzerland
+Approved sources Badge status and induction dates
+This installation uses only Swiss model endpoints. Unrestricted model selection and overseas fallbacks are disabled. The clinical information system is disconnected. The authorised team grants access through the existing system. Model permissions and data access are configured separately. In a test, reception requests a personnel file. Access must be denied at the source.
+The first month Estimate time saved
+New hires per month 24
+Previous time per case 45 min
+Including review 20 min
+First-month setup 3 h
+Previous workload 18 h
+With Kisuno and setup 11 h
+Time saved in month one 7 h
+Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.
+First-month target
+For at least 22 of 24 starters, every outstanding access question should have an owner by the day before arrival. Assigning a task does not grant access.
+What to check after four weeks
+How many starters have all required approvals the day before they arrive?
+How many scheduling conflicts are spotted before invitations go out?
+How many questions about badges or accounts arise during the first week?
+Add up processing time across all three teams for each hire. Track postponed starts separately to see if overall work falls or simply moves from HR to IT.
+Industry background · Kantonsspital Baden ↗
 
-## AI in recycling – Comparing weighbridge records | Kisuno
+## AI for recycling – Checking weighbridge tickets against contract rates | Kisuno
 https://kisuno.ai/en/recycling
 
-Recycling · Use case
-What explains the extra 20 tonnes?
-The weighbridge recorded 366 tonnes in November, up from 346 in October. Before the team meeting, the site manager needs to know what changed.
-See the steps
-Fictional example · Photo by Tycho, CC0
-1 · Prepare the documents Which material saw the largest increase?
-Upload both monthly lists and compare the weights by material.
-Prompt for Kisuno
-Compare the recorded weights with the previous month. Where is the biggest change? Show the difference in tonnes for each material and check the total.
-2 · Read the answer Which weights changed?
-Aluminium rose by 18 tonnes and glass by 6. PET fell by 4 tonnes. The total was 20 tonnes higher than in October.
-Kisuno example with sample data and a shortened question
-3 · Check the result Check the figures
-The site manager sees the 18-tonne increase in aluminium and verifies the figures before the meeting.
-The comparison identifies the material behind the increase. To find out why more aluminium arrived, the team needs additional delivery records.
-Create a report
-October November
-Aluminium · 102 t in October, 120 t in November +18 t
-All three materials +20 t
-Related reading Which rate per tonne applies to this load?
-What can Kisuno do for you?
-In a short demo, we’ll show how Kisuno handles a task from your working day and what data it needs.
-Read the guide
+Recycling Which rate applies at the weighbridge?
+Two skips containing the same material can have different rates per tonne. The customer agreement, delivery date and skip volume determine which rate applies.
+View workflow
+Deployment profile and planning assumptions
+Team size 15–30 people
+Hosting Hosted by Kisuno in Aargau
+AI models DeepSeek Flash in Switzerland, Claude in the EU for development
+Sources Weighbridge tickets, contracts, Abacus export
+Why Kisuno? Trace a charge back to the contract
+At a recycling company, the weighbridge operator had to find a customer price list for every delivery. Several versions sat side by side. An accurately copied rate from the wrong list was hard to spot on the invoice.
+The business indexed contracts so that searches return the source passage. The team can review the price band and the ticket in one Kisuno chat. Accounts can resolve a discrepancy with dispatch without starting the search again.
+Workflow How does the charge come to CHF 307.20?
+Ticket · 12 November Separate weight from volume
+Ticket K-17 shows 2.4 tonnes of waste wood in a 6 m³ skip. The volume selects the rate and the net weight sets the charge. If the skip size is missing, dispatch needs to clarify it.
+Contract K-17 · Page 3 Find the rate on the delivery date
+The version effective 1 October lists CHF 140 per tonne below 5 m³, CHF 128 from 5 to under 10 m³ and CHF 115 from 10 m³. Kisuno retrieves the matching row from the approved documents and shows it alongside the answer.
+Abacus · Draft invoice Review the exceptions
+The export still uses the previous CHF 140 rate. The difference is CHF 28.80 for this delivery. Accounts checks the clause and corrects the draft in the ERP system. Transport and other items stay separate.
+Question in the team chat
+Which rate applies to K-17 on 12 November for 6 m³ of waste wood weighing 2.4 t? Show the contract version, page, calculation and difference from the Abacus draft. Flag missing fields.
+Answer with sources
+Contract K-17, effective 1 October, page 3. At 6 m³ the middle band applies. 2.4 t × CHF 128 = CHF 307.20. The draft of CHF 336.00 is CHF 28.80 higher.
+Check the source
+Contract K-17 · Page 3
+Volume CHF per tonne Charge for 2.4 t
+Under 5 m³ 140 336.00
+5 to under 10 m³ 128 307.20
+From 10 m³ 115 276.00
+Roles and access Swiss contract data and EU development
+Hosting and models
+Role Model location Approved sources
+Role Dispatch
+Model location Switzerland
+Approved sources Tickets and contract extracts
+Role Accounts
+Model location Switzerland
+Approved sources Contracts and read-only Abacus export
+Role Development
+Model location EU
+Approved sources Test files without ERP or contract access
+Developers write scripts in a separate environment with an EU model and no internal connectors. They test the import with neutral column names and test values. Only the Swiss environment receives the approved Abacus export. Updates to the ERP remain manual. Switching models in the EU project must never open the price lists. IT checks that a search for K-17 as a developer returns no results and that no ERP tool is available.
+The first month Estimate time saved
+Tickets per month 480
+Previous time per case 6 min
+Including review 2 min
+First-month setup 6 h
+Previous workload 48 h
+With Kisuno and setup 22 h
+Time saved in month one 26 h
+Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.
+First-month target
+Accounts should find the applicable contract row without a second search for at least 450 of 480 tickets. If the rate is unclear, the invoice stays open.
+What to check after four weeks
+How many tickets have a valid price row on the first pass?
+How often is the volume, material code or applicable agreement missing?
+How many drafts are corrected before issue and how many credits are needed later?
+Compare one week with Kisuno to one without. Include searches, visual checks and follow-up queries per ticket. A price discrepancy is neither new revenue nor time saved.
+Industry background · Lindau Recycling ↗
 
 ## AI search for internal documents and SharePoint | Kisuno
 https://kisuno.ai/en/wissen
@@ -361,7 +471,7 @@ An agent harness controls how an AI model uses tools to complete a task. The cha
 Success rate and cost
 No measurements
 Tasks solved (%) ↑
-No results yet Fictional data illustrates how the chart works. No measurements are available yet.
+No results yet No measurements are available yet.
 Cost per attempt (USD) →
 How to read the chart
 Points near the top left represent more tasks solved at lower cost or in less time. The line connects the points on the Pareto frontier.
@@ -378,7 +488,7 @@ For the meeting task, success means finding a slot that is free on all three sha
 Divide the total cost, including retries, by the number of attempts. For duration use the 95th percentile. This is the time within which 95% of attempts finish. Record the time limit for cancelled attempts. Divide successful attempts by all attempts to calculate the success rate.
 04   Before publication
 Publish the raw data, source versions, model prices, evaluation method, variability and confidence intervals. Small differences may be random. The line only compares the plotted values. Memory use requires a separate, reproducible measurement.
-JSON file format The template contains only fictional data and sets example to true . Imported data is marked as unverified. Use the same task set and protocol for all rows. Maximum 32 rows and 256 KiB.
+JSON file format The template contains only test data and sets example to true . Imported data is marked as unverified. Use the same task set and protocol for all rows. Maximum 32 rows and 256 KiB.
 model · suite · protocol Model version, task set and test setup, including budget and tools. tasks · repetitions Positive integers. Multiply them to obtain the number of attempts per row. rows[].name · version A unique combination of name and exact version. solved · totalUsd · p95Seconds Successful attempts, total cost in US dollars and 95th percentile of duration in seconds. Use numbers without units.
 
 ## Kisuno pricing – Swiss AI hosting and self-hosting
@@ -554,7 +664,7 @@ Nina asks for a new date in the chat. The inspection moves from 13 to 15 July in
 Luca sees the new plan on his phone and confirms in the same chat that 15 July works for him.
 01 / 06 Check project progress
 Nina asks about the renovation in the shared chat. Eight of ten tasks are complete. The inspection on 13 July and handover on 17 July are still pending.
-Silent video with fictional project data. The entries come from a sample Abacus export.
+Video without audio. The entries come from an Abacus export.
 More examples
 Break down costs
 A chart in the chat shows the breakdown of June costs.
@@ -578,7 +688,7 @@ Livia requests a team report. Nina adds in the shared chat that the first senten
 The page shows revenue, costs and margin together. The team checks the numbers before sharing the report. No files are sent automatically in this preview.
 01 / 06 A question about the spreadsheet
 Livia opens the Seeblick project chat and asks how the margin has changed. The figures for January to June are in an Excel file.
-The video shows an analysis of sample data and has no audio.
+Analysis without audio.
 More examples
 Open the Excel example
 All six months with formulas and results in a single table.
@@ -602,7 +712,7 @@ Livia checks the time and the reminder set for 15 minutes before the meeting. Sh
 With a time agreed, “Find a time for the team” moves from “In progress” to “Done” on the task board. The video ends with the Kisuno logo.
 01 / 06 A note on the go
 After a site visit, Livia records the next steps for Seeblick. The quote is due on Friday and Nina needs the floor plan. They still need a time to meet with Luca.
-This video shows the web interface and the iPhone test version with sample data. Comparing calendars requires permission from everyone involved.
+Comparing calendars requires permission from everyone involved.
 More examples
 Make a choice
 Nina already has a meeting at 10 am. When are all three available?
@@ -709,9 +819,9 @@ In this article
 One ticket, many rate sheets
 At one recycling business, the weighbridge operator had to look up the agreement for each delivery. Some customers had their own rate sheets. Others had several versions of the same contract. A search for the material alone turned up several plausible prices.
 Most of the work came after weighing the load. Find the right sheet, locate the right row and transfer the rate to billing. A typo might stand out. A perfectly copied figure from the wrong sheet was harder to catch.
-This is an anonymised account of a real workflow. We invented the customer code, material, dates and figures for the demonstration.
+This is an anonymised account of a real workflow.
 In the Kisuno chat
-Anonymised case. The demo uses illustrative figures. 18 s
+Product demo 18 s
 Read the chat and result
 Nina K-17 delivers 6 m³ of waste wood. How much for 2.4 tonnes?
 Kisuno The 6 m³ load falls in the CHF 128 per tonne band. 2.4 × CHF 128 comes to CHF 307.20.
@@ -781,7 +891,7 @@ The court sets that sum expressly at half an annual subscription to an AI tool b
 The largest obstacle to artificial intelligence in Spanish companies is nevertheless not regulation but a shortage of skilled staff, named by 45.8% of the companies in the Banco de España business survey. 2
 A citation makes an answer easier to check. In the example, Kisuno links a claim to the relevant clause. A specialist decides whether that clause covers the case.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina What is the hotel allowance in Geneva?
 Kisuno The policy sets a limit of CHF 220 per night in Geneva. It does not specify a flat allowance.
@@ -891,7 +1001,7 @@ Example using bexio
 A Swiss joinery firm checks a PDF of bexio quote 214 against the fitters’ job sheet. “Have we allowed for both fitters?” Kisuno shows where the three hours per person come from and adds six hours to the draft. The estimator checks the hourly rate in CHF.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina What is missing from the kitchen quote?
 Kisuno Installation is missing. Two fitters logged three hours each on the job sheet. That is six hours of labour.
@@ -973,7 +1083,7 @@ EIT.swiss, together with Electrosuisse, ESTI, VSEK and VSE, form for the safety 
 CRB and SIA, standard SIA 451 as the framework for data exchange in construction; for bills of quantities the CRB directive IfA18 with the CRBX format has applied since 1 January 2020: crb.ch
 Back to the blog Back to top
 How would Kisuno work in your business?
-A fictional site report lets us show how the office can check the details and prepare a quote.
+A site report lets us show how the office can check the details and prepare a quote.
 Try the chat
 Related articles
 Product demo with on-screen text and no sound 0:18
@@ -1003,7 +1113,7 @@ Eight days later, on 28 July 2026, the new specification of the Model Context Pr
 Only 6% of organisations are rated very well prepared for the AI Act by their own data protection officers, out of 2,390 officers surveyed. 3
 The limit, named openly: the French requirements framework for particularly sensitive state data comes from ANSSI, the national cybersecurity agency, and accepts as proof only a qualification from ANSSI or a certification issued in the EU or the EEA and recognised as equivalent by the agency. Switzerland is neither one nor the other. 4
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Send order 48 to the supplier.
 Kisuno The draft is ready. Purchasing still needs to approve it. No email has been sent.
@@ -1109,7 +1219,7 @@ Example using Elexis
 A Swiss practice using Elexis can try this with a PDF checklist and a sample folder containing no patient data. “Is the request to the insurer complete?” Kisuno finds the form and cover letter, but no signed authorisation. Reception checks the missing item before sending anything.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina What is missing for the insurer’s request?
 Kisuno The internal checklist calls for a signed authorisation. The form and cover letter are in the folder, but the authorisation is missing.
@@ -1180,7 +1290,7 @@ Data protection and professional secrecy: the strictest section
 Article 321 of the Swiss Criminal Code names doctors and pharmacists explicitly. It covers their auxiliary staff as well. Under the revised Swiss Data Protection Act, health data counts as sensitive personal data. In the EU, Article 9 of the General Data Protection Regulation places it among the special categories of personal data: processing it is prohibited in principle and permitted only under the exceptions listed there, such as explicit consent or purposes of health care. 11 Taken together this means: a tool that processes such data is not introduced on the side. This article is not legal advice.
 The first step is therefore the easiest: two of the three use cases in this article need no patient data at all. The knowledge base lives on the practice manual, the quality manual and internal procedures; the fact sheets are your own texts. You can start there without a single file leaving the business.
 The office can test a blank report template first. Before using actual records, the practice checks which data it may process and who has access. Kisuno hosts the application in Switzerland, or the practice can run it on its own server. Even then, an external model may receive excerpts. Check the data processing agreement , the subprocessor list and the terms for the selected model.
-Removing a name may not anonymise a report. A rare event or a combination of dates and locations could still identify someone. Use fictional cases for the demo.
+Removing a name may not anonymise a report. A rare event or a combination of dates and locations could still identify someone. Use test cases for the demo.
 For Spitex organisations and institutions there is more: data of people lacking capacity is processed. Contact with the child and adult protection authority is part of the work as well. Deletion policies and access logging have to be set more strictly there than in a single practice. Care level assessments under BESA or RAI, the recognised instruments for determining care needs, are untouched by all this: they arise in the specialist system and are answered for there. The evidence on operations is available in the Trust Center .
 Frequently asked questions
 Is it even permissible to put patient data into an AI system? The practice or pharmacy needs to assess each workflow. Blank templates and approved documents without patient data are sufficient for the exercises here. Before using real records, review professional confidentiality, permitted purposes, access, contracts and all services involved. This answer is not legal advice.
@@ -1233,7 +1343,7 @@ Example using Abacus PPS
 A Swiss manufacturer pairs the job number from Abacus PPS with a PDF of inspection plan 508. “Which record is missing from the batch folder?” Kisuno points to page 2 of revision 4 and flags the missing test report. The quality lead checks whether the lab filed it elsewhere.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Which records are missing for the batch 508 audit?
 Kisuno The inspection plan calls for three records. The test report is missing from the batch 508 folder. Both other records are there.
@@ -1344,7 +1454,7 @@ Example using GARAIO REM
 A Swiss property manager compares two anonymised PDF statements from GARAIO REM. “Why did service charges rise by CHF 180?” Kisuno traces CHF 150 to heating and CHF 30 to water. Before replying, the manager checks page 2 and confirms that the caretaker fee stayed the same.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Why did service charges go up by CHF 180?
 Kisuno Heating accounts for CHF 150 of the increase and water for CHF 30. The caretaker fee stayed the same.
@@ -1457,7 +1567,7 @@ Microsoft also writes itself that there are no admin controls to enforce retenti
 Kisuno’s Brain is personal as well, but it sits on your instance and therefore follows the retention and erasure rules of your business. Every entry carries a validity period and provenance and can be viewed, corrected and deleted individually. The design aims at a graph: nodes for the things, named edges for the relationships. This is meant to make it possible to answer questions that run over several steps as well.
 The record stays on your instance. Only the excerpt that this one answer needs goes to the model together with your question. That does not make the model any cleverer; it makes the question more precise.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina How did I want to structure the weekly reports?
 Kisuno You saved three points for North. Start with decisions, then cover open questions and tasks.
@@ -1627,7 +1737,7 @@ Example using Vertec
 For a Swiss matter tracked in Vertec, a lawyer shares two redacted drafts as PDFs. “Has the payment term changed since 3 November?” Kisuno shows clause 8 in both drafts and highlights the change from 30 to 20 days. The lawyer checks the wording before circulating the next draft.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina What changed in the second draft?
 Kisuno The payment term went from 30 to 20 days. Both drafts state the term in clause 8.
@@ -1866,7 +1976,7 @@ Example using Tradify
 A window fitter adds the Tradify job sheet and a 4:10 pm voice note to the project chat. “What’s still open for tomorrow’s crew?” Kisuno separates the finished ground floor from the two missing handles upstairs. The site lead calls the supplier before confirming a return visit.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Summarise the voice note for the site log.
 Kisuno The ground floor windows are in. Two handles are missing upstairs. The delivery date is still open.
@@ -2037,7 +2147,7 @@ Here too the limit, and it is a fundamental one. The system does not create huma
 Limits: where we do not meet the requirement
 One sentence makes the issue concrete. Who can read “Which clause applies to this application?” and the accompanying excerpt from the case file? For a commercial model, identify the provider and processing location. One example is the route to Anthropic models on Amazon Bedrock . For the case covered by privatim’s resolution, the responsible authority must also encrypt the data itself and keep the cloud provider from accessing the key. 3 We do not guarantee that exclusive control with managed Swiss hosting. With self-hosting , the authority can assess key management, backups and a local model in the same environment.
 Just as honest is the other direction, even though it serves us here. The resolution addresses public bodies, not private companies. It is a joint position of the data protection supervisory authorities and not a legal norm; a court is not bound by it, and anyone quoting it as a ban overstates it. Not even all of them back it: the canton of Glarus made use of the opt-out under article 18.2 of the statutes. 3 Conversely, anyone who ignores it underestimates how strongly such positions carry over into tenders and questionnaires. What applies in your case follows from the cantonal or federal law that applies. This article is no substitute for legal advice.
-With the FDPIC too, the small print is part of it. It writes about federally owned AI systems, that is systems of the federal government for the federal government, and it accompanies the preparations of the Federal Chancellery and the Federal Office of Information Technology, Systems and Telecommunication. It does not write about providers like us, and we do not read its statement as a recommendation for us either. What is usable is something narrower: the yardstick it applies. Requests are processed locally, and only the authorised organisational units have access. 1 A local model and a fictional application provide a way to test who can actually access the question and answer in a self-hosted installation.
+With the FDPIC too, the small print is part of it. It writes about federally owned AI systems, that is systems of the federal government for the federal government, and it accompanies the preparations of the Federal Chancellery and the Federal Office of Information Technology, Systems and Telecommunication. It does not write about providers like us, and we do not read its statement as a recommendation for us either. What is usable is something narrower: the yardstick it applies. Requests are processed locally, and only the authorised organisational units have access. 1 A local model and a test application provide a way to test who can actually access the question and answer in a self-hosted installation.
 The fourth point weakens our own market argument, and it belongs here all the same. On the use of AI in Swiss companies there is no official figure. In the harmonised Eurostat survey, which for 2025 reports values for the EU as a whole, for every member state and for Norway, Turkey and several candidate countries, Switzerland is missing entirely. 6 What circulates for Switzerland, a usage rate of 57% for instance, comes from surveys commissioned by providers, in the case named by Amazon Web Services, and the sample size is not stated consistently across the reporting. 7 Such provider studies are not worthless, but they are no substitute for official statistics, and we carry them here only to name the gap. Solid alongside them is the Austrian survey: 30% of enterprises with ten or more employees use AI, and of the enterprises without AI, 77% have never even considered using it. 8 The obstacle there is therefore not rejection, but never having looked at it.
 Lastly Austria, because two things are running there at once. The Network and Information System Security Act 2026 entered into force on 1 October 2026. Affected entities have to register from that day and by 31 December 2026 at the latest, and it concerns some 4,000 companies from 18 sectors instead of the roughly one hundred operators of critical infrastructure as before. 9 At the same time a formal designation under article 70 of the European AI Act was still outstanding in June 2026, even though the deadline for it was 2 August 2025; by way of preparation, the AI service point at the RTR has been in place since 2024. A parliamentary question puts fifteen questions on the subject, 10 and the answer of 2 June 2026 merely points to the lack of competence of the ministry asked. 11 For companies that means: the cybersecurity duties have a date, AI supervision has none. If you have to plan, you plan by the calendar you have. This section is no substitute for legal advice.
 Frequently asked questions
@@ -2064,7 +2174,7 @@ Parliament of the Republic of Austria, parliamentary question 5638/J of the XXVI
 Parliament of the Republic of Austria, answer 5062/AB of the XXVIII legislative period of 2 June 2026: parlament.gv.at
 Back to the blog Back to top
 How would Kisuno work in your business?
-A fictional application lets us trace a question from the regulation to the model and compare Swiss hosting with self-hosting.
+A test application lets us trace a question from the regulation to the model and compare Swiss hosting with self-hosting.
 Try the chat
 Related articles
 Models and operation
@@ -2090,7 +2200,7 @@ Example using Xero
 A bookkeeper saves three entries from a Xero report in a sample CSV and shares the matching receipt folder. “Which entry still needs a receipt?” Kisuno matches 111 and 113 and flags entry 112 for EUR 420. The bookkeeper checks the source folder before asking the client for a copy.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Which entry in the Xero export is missing a receipt?
 Kisuno The client folder has no receipt for entry 112 for EUR 420. The other two entries match.
@@ -2212,7 +2322,7 @@ Example using Resident
 A property manager shares a PDF of the meeting minutes held in Resident. “Can we order the bike rack for the courtyard?” Kisuno opens item 4 and shows that the committee can ask for quotes. The manager checks the wording and leaves the purchase on the agenda for March.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Has the new bike rack been approved?
 Kisuno The meeting only authorised a request for quotes. The purchase goes to a vote in March.
@@ -2331,7 +2441,7 @@ Example using TITAN PMR
 A pharmacy using TITAN PMR can test the workflow with just a PDF of its opening hours. “Does the notice cover bank holidays?” Kisuno drafts English, French and Spanish versions with Saturday hours of 8 am to noon, leaving bank holidays open. The manager checks the local schedule before printing.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina What are the pharmacy’s Saturday hours?
 Kisuno The notice says the pharmacy opens from 8 am to noon on Saturdays. It gives no public holiday hours.
@@ -2452,7 +2562,7 @@ Example using MRPeasy
 The line lead pairs a job sheet from MRPeasy with the approved PDF of work instruction A3. “What needs to go in the handover for line 3?” Kisuno points to section 4 on page 6 and lists the batch number, outstanding checks and latest counter reading. The outgoing supervisor verifies the figures.
 This example uses files provided by the team. Automatic access to the software requires a separate connection.
 In the Kisuno chat
-Example with fictional data 18 s
+Product demo 18 s
 Read the chat and result
 Nina Where is the shift handover procedure?
 Kisuno Work instruction A3, section 4. The next shift needs the batch number, any outstanding checks and the latest counter reading.
@@ -2718,7 +2828,7 @@ IT first checks where the application runs and who operates it. For each new AI 
 The limit: the assessment does not fall away, it gets smaller and it moves. Every new model in the catalogue and every new connector still has to be assessed, and responsibility for the use stays with the deployer. We supply the documents in one place, in the data processing agreement and in the subprocessor list . Anyone who reads that as meaning the requirements are settled is reading it wrong.
 Use case 3: preparing the exit before it is needed
 Take the contract for your current cloud or AI service and read it against Articles 23 and 25 of the Data Act. Does it state a maximum notice period for the initiation of the switching process of no more than two months? A transitional period of no more than 30 calendar days? An exhaustive list of the data that can be exported? A retrieval period of at least 30 calendar days after the transition? 18 Wherever one of those points is missing, you have already found your question for 12 January 2027.
-For a trial migration, pick a fictional case with a chat, an attachment and an approval. What can the team export, open in a second installation and still trace back to the case? Kisuno plans to release its source code under the MIT licence. The GitHub repository is currently private. When budgeting for self-hosting , include infrastructure, maintenance and AI usage alongside the platform fee.
+For a trial migration, pick a test case with a chat, an attachment and an approval. What can the team export, open in a second installation and still trace back to the case? Kisuno plans to release its source code under the MIT licence. The GitHub repository is currently private. When budgeting for self-hosting , include infrastructure, maintenance and AI usage alongside the platform fee.
 The limit: a successful export is a technical statement and not a legal one. The Data Act prohibits charges, it does not prohibit effort, and it does not turn two systems into the same functionality. What a switch really costs is counted in working days and not in a line on an invoice.
 Limits, counterarguments and what does not stand here
 First the distinction this article would fail on if it did not draw it cleanly. Article 50(2) is a provider obligation, and so is paragraph 1. The deployer obligations sit in paragraphs 3 and 4. 17 The 2 December 2026 deadline in Article 111(4) therefore reaches providers of existing systems and not the companies that use those systems. The two new prohibitions also reach deployers only in one narrow case: under Article 5(1a), point (b), the use is prohibited only where the deployer uses the system for the purpose of generating or manipulating such material. 7 Anyone blurring that difference is selling fear instead of information.

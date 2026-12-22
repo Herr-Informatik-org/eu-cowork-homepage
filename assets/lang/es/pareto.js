@@ -4,7 +4,7 @@
 (() => {
  'use strict';
  const example={
-  example:true,model:"Modelo ficticio M",suite:"Tareas de ejemplo 01",protocol:"Ejemplo ficticio con las mismas herramientas y el mismo presupuesto.",
+  example:true,model:"Modelo de prueba M",suite:"Tareas de ejemplo 01",protocol:"Comparación con las mismas herramientas y el mismo presupuesto.",
   tasks:50,repetitions:2,
   rows:[['A',47,4,15],['B',78,11,44],['C',60,16,18],['D',91,23,39],['E',69,26,21],['F',82,34,23]].map(([letter,solved,totalUsd,p95Seconds])=>({name:'Variante '+letter,version:'Demo',solved,totalUsd,p95Seconds}))
  };
@@ -79,12 +79,12 @@
    const y=make('span',String(100-25*t),'y-tick');y.style.top=t*25+'%';labels.append(y);
    const x=make('span',data?fmt(max*t/4,6):'','x-tick');x.style.left=t*25+'%';labels.append(x);
   }
-  state.textContent=data?(data.example?"Datos ficticios · sin mediciones":"Datos importados · sin verificar"):"Sin mediciones";
+  state.textContent=data?(data.example?"Datos de prueba · sin mediciones":"Datos importados · sin verificar"):"Sin mediciones";
   container.classList.toggle('has-rows',!!data);
   if(!data)return;
   const context=$('.context');
   context.append(make('strong',data.model+' · '+data.suite),make('span',data.tasks+" tareas × "+data.repetitions+" repeticiones"),make('p',data.protocol));
-  $('caption').textContent=data.example?"Ejemplos ficticios sin relación con productos reales":"Datos importados, cifras sin verificar";
+  $('caption').textContent=data.example?"Vista previa de la gráfica con datos de prueba":"Datos importados, cifras sin verificar";
   front=frontier(data.rows,axis);
   const posX=r=>100*r[axis]/max,posY=r=>100-r.rate;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

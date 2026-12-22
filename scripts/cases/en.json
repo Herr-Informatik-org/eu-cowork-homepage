@@ -1,0 +1,297 @@
+{
+  "labels": {
+    "people": "Team size",
+    "hosting": "Hosting",
+    "models": "AI models",
+    "data": "Sources",
+    "motivation": "Why Kisuno?",
+    "process": "Workflow",
+    "prompt": "Question in the team chat",
+    "copy": "Copy",
+    "answer": "Answer with sources",
+    "roles": "Roles and access",
+    "role": "Role",
+    "model": "Model location",
+    "scope": "Approved sources",
+    "month": "The first month",
+    "calculation": "Estimate time saved",
+    "time": "Previous time per case",
+    "after": "Including review",
+    "setup": "First-month setup",
+    "net": "Time saved in month one",
+    "reset": "Reset",
+    "explain": "Estimate based on adjustable assumptions. The total deducts the time spent on setup and training once in the first month.",
+    "check": "What to check after four weeks",
+    "read": "View workflow",
+    "overview": "Deployment profile and planning assumptions",
+    "sources": "Industry background",
+    "more": "Hosting and models",
+    "flow": "Access paths",
+    "unit": "min",
+    "now": "Previous workload",
+    "pilot": "With Kisuno and setup",
+    "goal": "First-month target",
+    "recyclingLink": "Check recycling rates",
+    "source": "Check the source"
+  },
+  "gemeinde": {
+    "industry": "Local government",
+    "seo": "AI for local government – Tracking council decisions and deadlines",
+    "title": "From council decision to work order",
+    "summary": "The maintenance crew needs to renew road markings before school starts. The minutes set a deadline, yet the revised plan lacks approval. Which work can begin?",
+    "cardTitle": "Putting council decisions into practice",
+    "cardBody": "Kisuno checks the minutes against the plan register. The clerk sees which work orders can go out and which still need approval.",
+    "menu": "Check decisions and deadlines",
+    "size": "20–40 people",
+    "hosting": "Municipal server",
+    "models": "DeepSeek Flash in Switzerland",
+    "data": "Council minutes, plan register, open work orders",
+    "decision": "Who needs to see the full minutes?",
+    "why": [
+      "After each meeting, the clerk turns decisions into work orders. If a plan changes, the clerk also has to find previous orders and the last approved drawing. Searching only the latest minutes can easily lead to duplicate work.",
+      "Self-hosting gives the municipality control over the software it runs and its choice of models. Instead of each office making its own Copilot request, the clerk can coordinate the review in a shared Kisuno project. The maintenance crew receives only the approved extract."
+    ],
+    "question": "Which plan applies to the school route?",
+    "steps": [
+      [
+        "Council minutes · Item 4",
+        "Separate the deadline from the condition",
+        "The markings outside the school are due for renewal by 31 May. The planning office must approve the drawing first. The clerk asks for the date, condition and supporting passage as separate fields."
+      ],
+      [
+        "Plan register · Revision B",
+        "Trace the missing approval",
+        "Revision A carries a signature. Revision B moves the crossing and is marked “Draft”. The earlier approval does not cover the new location. The planning office receives a query with both revisions."
+      ],
+      [
+        "Open work orders · W-18",
+        "Update the existing order",
+        "W-18 covers the same crossing. The clerk adds the missing approval to that order. The crew can reserve materials while work on site remains on hold."
+      ]
+    ],
+    "ask": "Check item 4 against the plan register and open orders. Which revision is approved? Cite each source and flag potential duplicates.",
+    "result": "W-18 is already open. Item 4 sets a deadline of 31 May. Only revision A has been approved in the register. The planning office needs to confirm the new location in revision B.",
+    "rights": "An extract for the maintenance crew",
+    "access": [
+      [
+        "Clerk’s office",
+        "Switzerland",
+        "Approved minutes and open orders"
+      ],
+      [
+        "Planning office",
+        "Switzerland",
+        "Plan register and order W-18"
+      ],
+      [
+        "Maintenance",
+        "Switzerland",
+        "Approved extract of the order"
+      ]
+    ],
+    "guard": "The clerk saves the extract in a separate project. The crew has no access to the council archive. Before rollout, the municipality uses a test account to check that a search for an unrelated agenda item returns nothing.",
+    "volume": "Decisions per month",
+    "checks": [
+      "How many decisions include a deadline, an owner and a source on the first pass?",
+      "How often does the clerk update an existing order instead of creating a duplicate?",
+      "How many questions reach the clerk only after handover to the crew?"
+    ],
+    "follow": "Compare two meetings with similar numbers of decisions. Time the work from opening the minutes to checking the work order. Record time spent waiting for council decisions separately.",
+    "goal": "For at least 32 of 36 decisions, the clerk should know who acts by when after the first review. An explicit flag for an absent deadline also counts.",
+    "evidence": {
+      "caption": "Plan register · School crossing",
+      "columns": [
+        "Revision",
+        "Location",
+        "Approval"
+      ],
+      "rows": [
+        [
+          "A",
+          "Existing crossing",
+          "Confirmed"
+        ],
+        [
+          "B",
+          "12 m further east",
+          "Pending"
+        ]
+      ]
+    }
+  },
+  "spital": {
+    "industry": "Hospital administration",
+    "seo": "AI in hospital administration – Staff onboarding with Swiss models",
+    "title": "One new hire, two sites",
+    "summary": "A new administrator starts on Monday. On Wednesday she moves to a second site. Her badge is on order, but access to the second building is still pending.",
+    "cardTitle": "Getting ready for the first day",
+    "cardBody": "HR, IT and reception compare their onboarding lists. Kisuno identifies the missing approval at the second site and who needs to request it.",
+    "menu": "Coordinate onboarding across sites",
+    "size": "50–80 people",
+    "hosting": "Hosted by Kisuno in Aargau",
+    "models": "DeepSeek Flash in Switzerland only",
+    "data": "Onboarding checklist, role matrix, induction calendar",
+    "decision": "One checklist for HR, IT and reception",
+    "why": [
+      "HR maintains the starter list, IT works from a role matrix and reception handles badges. A site change may reach just one of them. Reconciling the lists is especially time-consuming when several people start on the same Monday.",
+      "A shared workspace keeps questions and tasks together. Approved templates and a consistent choice of models give staff an alternative to personal AI accounts. This process requires no patient records or complete personnel files."
+    ],
+    "question": "What is missing for the second site?",
+    "steps": [
+      [
+        "HR · Record E-24",
+        "Start with a reference number",
+        "HR supplies the start date, job function and sites. Kisuno checks the details against the onboarding list. The name stays in the HR system. The project uses E-24."
+      ],
+      [
+        "IT · Role matrix, row 12",
+        "Distinguish a request from an approval",
+        "The standard role covers reception in building A. Building B needs separate confirmation from the site manager. IT receives a review task. An order for a badge is no proof of access."
+      ],
+      [
+        "Reception · Induction calendar",
+        "Resolve a scheduling clash",
+        "The induction in building B is set for Wednesday at 9 am, but mandatory training runs until 10. The office checks the 11 am slot with the team lead before sending an invitation."
+      ]
+    ],
+    "ask": "Check E-24 against the onboarding list, row 12 of the role matrix and the induction calendar. Which requirements are outstanding at each site? Suggest a time that works.",
+    "result": "The standard role covers building A. Row 12 requires approval from the site manager for building B. Wednesday’s 9 am induction overlaps with training. The calendar shows an opening at 11 am.",
+    "rights": "Swiss-hosted models only",
+    "access": [
+      [
+        "HR",
+        "Switzerland",
+        "Starter list with reference numbers"
+      ],
+      [
+        "IT services",
+        "Switzerland",
+        "Role matrix and approved requests"
+      ],
+      [
+        "Reception",
+        "Switzerland",
+        "Badge status and induction dates"
+      ]
+    ],
+    "guard": "This installation uses only Swiss model endpoints. Unrestricted model selection and overseas fallbacks are disabled. The clinical information system is disconnected. The authorised team grants access through the existing system. Model permissions and data access are configured separately. In a test, reception requests a personnel file. Access must be denied at the source.",
+    "volume": "New hires per month",
+    "checks": [
+      "How many starters have all required approvals the day before they arrive?",
+      "How many scheduling conflicts are spotted before invitations go out?",
+      "How many questions about badges or accounts arise during the first week?"
+    ],
+    "follow": "Add up processing time across all three teams for each hire. Track postponed starts separately to see if overall work falls or simply moves from HR to IT.",
+    "goal": "For at least 22 of 24 starters, every outstanding access question should have an owner by the day before arrival. Assigning a task does not grant access.",
+    "evidence": {
+      "caption": "Role matrix · Row 12",
+      "columns": [
+        "Site",
+        "Profile",
+        "Approval"
+      ],
+      "rows": [
+        [
+          "Building A",
+          "Reception",
+          "Standard role"
+        ],
+        [
+          "Building B",
+          "Reception",
+          "Site manager"
+        ]
+      ]
+    }
+  },
+  "recycling": {
+    "industry": "Recycling",
+    "seo": "AI for recycling – Checking weighbridge tickets against contract rates",
+    "title": "Which rate applies at the weighbridge?",
+    "summary": "Two skips containing the same material can have different rates per tonne. The customer agreement, delivery date and skip volume determine which rate applies.",
+    "cardTitle": "Check charges against weighbridge tickets",
+    "cardBody": "Three rates could apply to 2.4 tonnes of waste wood. Kisuno finds the contract row and shows accounts how the charge is calculated.",
+    "menu": "Check tickets and rates",
+    "size": "15–30 people",
+    "hosting": "Hosted by Kisuno in Aargau",
+    "models": "DeepSeek Flash in Switzerland, Claude in the EU for development",
+    "data": "Weighbridge tickets, contracts, Abacus export",
+    "decision": "Trace a charge back to the contract",
+    "why": [
+      "At a recycling company, the weighbridge operator had to find a customer price list for every delivery. Several versions sat side by side. An accurately copied rate from the wrong list was hard to spot on the invoice.",
+      "The business indexed contracts so that searches return the source passage. The team can review the price band and the ticket in one Kisuno chat. Accounts can resolve a discrepancy with dispatch without starting the search again."
+    ],
+    "question": "How does the charge come to CHF 307.20?",
+    "steps": [
+      [
+        "Ticket · 12 November",
+        "Separate weight from volume",
+        "Ticket K-17 shows 2.4 tonnes of waste wood in a 6 m³ skip. The volume selects the rate and the net weight sets the charge. If the skip size is missing, dispatch needs to clarify it."
+      ],
+      [
+        "Contract K-17 · Page 3",
+        "Find the rate on the delivery date",
+        "The version effective 1 October lists CHF 140 per tonne below 5 m³, CHF 128 from 5 to under 10 m³ and CHF 115 from 10 m³. Kisuno retrieves the matching row from the approved documents and shows it alongside the answer."
+      ],
+      [
+        "Abacus · Draft invoice",
+        "Review the exceptions",
+        "The export still uses the previous CHF 140 rate. The difference is CHF 28.80 for this delivery. Accounts checks the clause and corrects the draft in the ERP system. Transport and other items stay separate."
+      ]
+    ],
+    "ask": "Which rate applies to K-17 on 12 November for 6 m³ of waste wood weighing 2.4 t? Show the contract version, page, calculation and difference from the Abacus draft. Flag missing fields.",
+    "result": "Contract K-17, effective 1 October, page 3. At 6 m³ the middle band applies. 2.4 t × CHF 128 = CHF 307.20. The draft of CHF 336.00 is CHF 28.80 higher.",
+    "rights": "Swiss contract data and EU development",
+    "access": [
+      [
+        "Dispatch",
+        "Switzerland",
+        "Tickets and contract extracts"
+      ],
+      [
+        "Accounts",
+        "Switzerland",
+        "Contracts and read-only Abacus export"
+      ],
+      [
+        "Development",
+        "EU",
+        "Test files without ERP or contract access"
+      ]
+    ],
+    "guard": "Developers write scripts in a separate environment with an EU model and no internal connectors. They test the import with neutral column names and test values. Only the Swiss environment receives the approved Abacus export. Updates to the ERP remain manual. Switching models in the EU project must never open the price lists. IT checks that a search for K-17 as a developer returns no results and that no ERP tool is available.",
+    "volume": "Tickets per month",
+    "checks": [
+      "How many tickets have a valid price row on the first pass?",
+      "How often is the volume, material code or applicable agreement missing?",
+      "How many drafts are corrected before issue and how many credits are needed later?"
+    ],
+    "follow": "Compare one week with Kisuno to one without. Include searches, visual checks and follow-up queries per ticket. A price discrepancy is neither new revenue nor time saved.",
+    "goal": "Accounts should find the applicable contract row without a second search for at least 450 of 480 tickets. If the rate is unclear, the invoice stays open.",
+    "evidence": {
+      "caption": "Contract K-17 · Page 3",
+      "columns": [
+        "Volume",
+        "CHF per tonne",
+        "Charge for 2.4 t"
+      ],
+      "rows": [
+        [
+          "Under 5 m³",
+          "140",
+          "336.00"
+        ],
+        [
+          "5 to under 10 m³",
+          "128",
+          "307.20"
+        ],
+        [
+          "From 10 m³",
+          "115",
+          "276.00"
+        ]
+      ]
+    }
+  }
+}

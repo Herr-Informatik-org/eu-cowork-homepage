@@ -4,7 +4,7 @@
 (() => {
  'use strict';
  const example={
-  example:true,model:"Fictional model M",suite:"Sample tasks 01",protocol:"Illustrative comparison using the same tools and budget.",
+  example:true,model:"Test model M",suite:"Sample tasks 01",protocol:"Illustrative comparison using the same tools and budget.",
   tasks:50,repetitions:2,
   rows:[['A',47,4,15],['B',78,11,44],['C',60,16,18],['D',91,23,39],['E',69,26,21],['F',82,34,23]].map(([letter,solved,totalUsd,p95Seconds])=>({name:"Variant "+letter,version:'Demo',solved,totalUsd,p95Seconds}))
  };
@@ -79,12 +79,12 @@
    const y=make('span',String(100-25*t),'y-tick');y.style.top=t*25+'%';labels.append(y);
    const x=make('span',data?fmt(max*t/4,6):'','x-tick');x.style.left=t*25+'%';labels.append(x);
   }
-  state.textContent=data?(data.example?"Fictional data · no measurements":"Imported data · unverified"):"No measurements";
+  state.textContent=data?(data.example?"Test data · no measurements":"Imported data · unverified"):"No measurements";
   container.classList.toggle('has-rows',!!data);
   if(!data)return;
   const context=$('.context');
   context.append(make('strong',data.model+' · '+data.suite),make('span',data.tasks+" tasks × "+data.repetitions+" repetitions"),make('p',data.protocol));
-  $('caption').textContent=data.example?"Fictional examples unrelated to real products":"Imported data, unverified figures";
+  $('caption').textContent=data.example?"Chart preview with test data":"Imported data, unverified figures";
   front=frontier(data.rows,axis);
   const posX=r=>100*r[axis]/max,posY=r=>100-r.rate;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

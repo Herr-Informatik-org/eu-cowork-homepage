@@ -4,7 +4,7 @@
 (() => {
  'use strict';
  const example={
-  example:true,model:'Fiktives Modell M',suite:'Demoaufgaben 01',protocol:'Erfundenes Beispiel mit derselben Werkzeugauswahl und demselben Budget.',
+  example:true,model:'Testmodell M',suite:'Demoaufgaben 01',protocol:'Testlauf mit derselben Werkzeugauswahl und demselben Budget.',
   tasks:50,repetitions:2,
   rows:[['A',47,4,15],['B',78,11,44],['C',60,16,18],['D',91,23,39],['E',69,26,21],['F',82,34,23]].map(([letter,solved,totalUsd,p95Seconds])=>({name:'Variante '+letter,version:'Demo',solved,totalUsd,p95Seconds}))
  };
@@ -79,12 +79,12 @@
    const y=make('span',String(100-25*t),'y-tick');y.style.top=t*25+'%';labels.append(y);
    const x=make('span',data?fmt(max*t/4,6):'','x-tick');x.style.left=t*25+'%';labels.append(x);
   }
-  state.textContent=data?(data.example?'Fiktive Beispieldaten · keine Messung':'Eigener Import · ungeprüft'):'Keine Messwerte';
+  state.textContent=data?(data.example?'Testdaten · keine Messung':'Eigener Import · ungeprüft'):'Keine Messwerte';
   container.classList.toggle('has-rows',!!data);
   if(!data)return;
   const context=$('.context');
   context.append(make('strong',data.model+' · '+data.suite),make('span',data.tasks+' Aufgaben × '+data.repetitions+' Wiederholungen'),make('p',data.protocol));
-  $('caption').textContent=data.example?'Fiktive Beispiele, ohne Bezug zu realen Produkten':'Eigener Import, ungeprüfte Zahlen';
+  $('caption').textContent=data.example?'Diagrammvorschau mit Testdaten':'Eigener Import, ungeprüfte Zahlen';
   front=frontier(data.rows,axis);
   const posX=r=>100*r[axis]/max,posY=r=>100-r.rate;
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -138,7 +138,7 @@
  };
  $('[data-download]').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(example,null,2)+'\n'],{type:'application/json'}));
-  const a=make('a');a.href=url;a.download='Kisuno-Vorlage-fiktiv.json';container.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const a=make('a');a.href=url;a.download='Kisuno-Vorlage.json';container.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
  };
  render()
 })();
