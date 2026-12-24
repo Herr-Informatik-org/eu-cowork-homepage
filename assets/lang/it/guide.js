@@ -15,7 +15,7 @@
    const q=raw(search.value);
    let count=0;
    for(const item of rows){
-    item.hidden=!(current==='alle'||current===item.dataset.type)||!!q&&!keys.get(item).includes(q);
+    item.hidden=!(current==='alle'||item.dataset.type.split(' ').includes(current))||!!q&&!keys.get(item).includes(q);
     if(!item.hidden)count++;
    }
    select.value=current;
